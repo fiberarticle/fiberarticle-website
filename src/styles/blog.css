@@ -3,9 +3,10 @@
 
    Everything under /blogs sits on a warm desk. Blogs are napkins and
    notebook pages laid on it, drawn in fountain-pen ink with coloured-pencil
-   hatching. Bricolage Grotesque still carries the reading text, the way it
-   does across the whole site; Kalam is the handwriting for headings, notes
-   and captions, and Courier Prime is the typewriter for small print.
+   hatching. Bricolage Grotesque carries the reading text of the blog (the
+   rest of the site is Google Sans; .blog-desk below keeps the blog on
+   Bricolage); Kalam is the handwriting for headings, notes and captions,
+   and Courier Prime is the typewriter for small print.
 
    Textures are generated SVG noise, not images. Nothing here uses an em
    dash or an emoji, in the copy or in generated content.
@@ -65,6 +66,16 @@ html[data-surface='paper'] body {
   background-color: var(--desk);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
+}
+
+/* The blog keeps its own type: Bricolage Grotesque, not the site's Google
+   Sans. Set on the blog index and post wrappers only, so the legal pages and
+   the 404 page on the same desk follow the site font. The Radix variables
+   are reset here too, so buttons inside a blog stay on Bricolage. */
+.blog-desk {
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --default-font-family: var(--font-display);
+  --heading-font-family: var(--font-display);
 }
 
 .desk ::selection {

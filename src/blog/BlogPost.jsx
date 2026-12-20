@@ -97,7 +97,7 @@ function PostLayout({ post, content }) {
   const related = relatedPosts(post.slug, 3)
 
   return (
-    <div className={`desk tone-${topic.tone}`}>
+    <div className={`desk blog-desk tone-${topic.tone}`}>
       <InkDefs />
       <div ref={barRef} className="read-progress" aria-hidden="true" />
 

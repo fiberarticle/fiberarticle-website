@@ -34,7 +34,7 @@ body { margin: 0; background: #e7e1d6; }
 .og-foot .tag { align-self: flex-start; font-size: 22px; }
 .og-brand { display: flex; align-items: center; gap: 12px; }
 .og-brand img { height: 42px; width: auto; }
-.og-brand strong { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; background: linear-gradient(90deg, #b3782d 0%, #c2842b 62%, #fca91e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.og-brand strong { font-family: 'Google Sans', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em; background: linear-gradient(90deg, #b3782d 0%, #c2842b 62%, #fca91e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .og-brand span { font-family: 'Courier Prime', monospace; font-size: 18px; color: #978b7f; margin-left: 6px; }
 .og-art { position: relative; }
 .og-art .ink-frame { padding: 16px; transform: rotate(1.2deg); }

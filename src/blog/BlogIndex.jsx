@@ -42,7 +42,7 @@ export default function BlogIndex() {
   const counts = Object.fromEntries(TOPICS.map((t) => [t.id, POSTS.filter((p) => p.topic === t.id).length]))
 
   return (
-    <div className="desk">
+    <div className="desk blog-desk">
       <InkDefs />
 
       <main className="desk-inner">
