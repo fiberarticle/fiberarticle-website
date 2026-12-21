@@ -4,7 +4,6 @@ import { Route, Routes, useLocation, useParams } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import HomeHero from './components/home/HomeHero.jsx'
 import HomeTrusted from './components/home/HomeTrusted.jsx'
-import HomeFeatures from './components/home/HomeFeatures.jsx'
 import HomeAgents from './components/home/HomeAgents.jsx'
 import HomeClosing from './components/home/HomeClosing.jsx'
 import Pricing from './components/Pricing.jsx'
@@ -70,7 +69,6 @@ function HomePage() {
       <main className="home-main">
         <HomeHero />
         <HomeTrusted />
-        <HomeFeatures />
         <HomeAgents />
         <HomeClosing />
       </main>

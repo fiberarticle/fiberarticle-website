@@ -3030,9 +3030,8 @@ h3 {
 }
 
 /* Light cards like the "Everything your paper needs" cards above: warm paper,
-   big rounded corners, and a dotted board in the agent's own colour. The
-   drawing sits on the board as a dark screen, the way the screenshots sit
-   on theirs. */
+   big rounded corners, and a dotted board in the agent's own colour with real
+   logos, papers and app screens lying on it (AgentArt.jsx). */
 .home-agent {
   display: flex;
   flex-direction: column;
@@ -3051,11 +3050,10 @@ h3 {
 
 .home-agent-art {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 260px;
-  padding: clamp(14px, 2vw, 22px);
+  container-type: inline-size;
+  /* Off screen the picture is not painted and the lens stops moving. */
+  content-visibility: auto;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -3068,13 +3066,270 @@ h3 {
     );
 }
 
-.home-agent-art svg {
-  height: 100%;
-  border-radius: 12px;
-  background: #121115;
+.agent-stage {
+  position: absolute;
+  inset: 0;
+  --lift: 0 0 0 0.5px rgba(40, 30, 20, 0.12), 0 1px 2px rgba(40, 30, 20, 0.1), 0 12px 24px -10px rgba(40, 30, 20, 0.38);
+}
+
+.agent-stage img {
+  max-width: none;
+  user-select: none;
+}
+
+/* Logo tiles: solid white cards, laid down at slight angles. */
+.agent-tile {
+  position: absolute;
+  padding: 4cqw 4.6cqw;
+  border-radius: 3.4cqw;
+  background: #fff;
+  box-shadow: var(--lift);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.agent-tile img {
+  width: var(--w);
+  height: auto;
+}
+
+.home-agent:hover .agent-tile {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Paper pages */
+.agent-page {
+  position: absolute;
+  height: auto;
+  background: #fff;
+  border-radius: 0.6cqw;
+  box-shadow: var(--lift);
+}
+
+.agent-page-front {
+  left: 4cqw;
+  top: 5cqw;
+  width: 60cqw;
+  transform: rotate(-2deg);
+}
+
+.agent-page-back {
+  left: 38cqw;
+  top: 5cqw;
+  width: 54cqw;
+  transform: rotate(5deg);
+}
+
+.agent-cite {
+  position: absolute;
+  right: 3cqw;
+  top: 19cqw;
+  width: 39.5cqw;
+  padding: 2.8cqw 3.4cqw;
+  border-radius: 3cqw;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.agent-cite-n {
+  font-size: 3cqw;
+  font-weight: 600;
+  color: #c93a78;
+}
+
+.agent-cite-title {
+  margin: 0.6cqw 0 1cqw;
+  font-size: 3.1cqw;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #1a1714;
+}
+
+.agent-cite-meta {
+  font-size: 2.7cqw;
+  line-height: 1.35;
+  color: #6b635a;
+}
+
+.agent-paper {
+  position: absolute;
+  width: 29cqw;
+  height: auto;
+  background: #fff;
+  border-radius: 0.4cqw;
+  box-shadow: var(--lift);
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+
+/* The magnifying glass. --cx, --cy is the point it looks at. */
+@property --cx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 46;
+}
+
+@property --cy {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 31;
+}
+
+.agent-lens {
+  --cx: 46;
+  --cy: 31;
+  --zoom: 2.3;
+  --size: 38;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--size) * 1cqw);
+  height: calc(var(--size) * 1cqw);
+  transform: translate(calc((var(--cx) - var(--size) / 2) * 1cqw), calc((var(--cy) - var(--size) / 2) * 1cqw));
+  animation: agent-lens-read 22s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.agent-lens-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #cfe9d2;
+}
+
+.agent-lens-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.7cqw solid #3b3532;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.08),
-    0 18px 40px -18px rgba(40, 30, 20, 0.45);
+    inset 0 0 0 0.35cqw rgba(255, 255, 255, 0.55),
+    inset 0 1.6cqw 3cqw rgba(30, 24, 20, 0.28);
+}
+
+.agent-lens-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100cqw;
+  height: 66.667cqw;
+  transform-origin: 0 0;
+  transform:
+    translate(
+      calc((var(--size) / 2 - var(--cx) * var(--zoom)) * 1cqw),
+      calc((var(--size) / 2 - var(--cy) * var(--zoom)) * 1cqw)
+    )
+    scale(var(--zoom));
+}
+
+/* The whole handle sits outside the rim: a metal collar, then the grip. */
+.agent-lens-handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.2cqw;
+  height: 20cqw;
+  margin-left: -2.1cqw;
+  border-radius: 0.7cqw 0.7cqw 2.1cqw 2.1cqw;
+  background:
+    linear-gradient(90deg, #8f867e, #e9e4de 38%, #a39a91 70%, #6f675f) 0 0 / 100% 3.6cqw no-repeat,
+    linear-gradient(90deg, #5d5550, #2f2926 55%, #1d1917);
+  box-shadow: 0 1.4cqw 2.4cqw -0.6cqw rgba(40, 30, 20, 0.5);
+  transform: rotate(-45deg) translateY(calc((var(--size) / 2 - 0.5) * 1cqw));
+  transform-origin: 50% 0;
+}
+
+@keyframes agent-lens-read {
+  0%, 16% { --cx: 46; --cy: 31; }
+  25%, 41% { --cx: 69; --cy: 26; }
+  50%, 66% { --cx: 46; --cy: 31; }
+  75%, 91% { --cx: 25; --cy: 26; }
+  100% { --cx: 46; --cy: 31; }
+}
+
+.agent-chat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92cqw;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1.6cqw 2.4cqw rgba(30, 50, 90, 0.16));
+}
+
+.agent-fulltext {
+  left: 3cqw;
+  top: -20cqw;
+  width: 57cqw;
+  transform: rotate(-1deg);
+}
+
+.agent-findings {
+  position: absolute;
+  right: 3cqw;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  width: 36cqw;
+  transform: translateY(-50%);
+}
+
+.agent-finding {
+  padding: 2.6cqw 3.2cqw;
+  border-radius: 2.6cqw;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.agent-finding-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.7cqw;
+  line-height: 1.4;
+  color: #6b635a;
+}
+
+.agent-finding-page {
+  color: #9a5b06;
+  font-weight: 500;
+}
+
+.agent-finding-value {
+  margin-top: 0.4cqw;
+  font-size: 3.1cqw;
+  font-weight: 500;
+  line-height: 1.32;
+  color: #1a1714;
+}
+
+/* Provider logos lie straight on the board, with nothing around them. */
+.agent-mark {
+  position: absolute;
+  width: var(--w);
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+
+.agent-key {
+  position: absolute;
+  left: 50%;
+  top: 37.5cqw;
+  width: 49cqw;
+  height: auto;
+  border-radius: 3cqw;
+  box-shadow: var(--lift);
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-lens {
+    animation: none;
+  }
+
+  .agent-tile {
+    transition: none;
+  }
 }
 
 .home-agent-body {

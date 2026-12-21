@@ -10,7 +10,7 @@ import {
 } from './AgentArt.jsx'
 
 /* Six cards: the four agents, then the two things that hold for all of them.
-   Each is a small animated drawing over a short list, with dots in the
+   Each is a picture made of real things over a short list, with dots in the
    card's colour. */
 const CARDS = [
   {
@@ -29,7 +29,7 @@ const CARDS = [
     title: 'A full article, written section by section',
     points: [
       'Article Writer researches first, then drafts each section',
-      'Every line carries a citation you can open and check',
+      'Citations you can open and check',
       'Formats to your target journal’s template and exports',
     ],
   },
