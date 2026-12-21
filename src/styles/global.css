@@ -2707,38 +2707,13 @@ h3 {
   color: var(--home-ink-soft);
 }
 
-/* The belt of logos softens at both ends: it blurs and fades into the
-   paper instead of stopping at a line. */
+/* The belt of logos fades out at both ends instead of stopping at a line.
+   A plain fade only: a blur here smears a grey copy around each logo. */
 .home-trusted-track {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
-}
-
-.home-trusted-track::before,
-.home-trusted-track::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 22%;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  pointer-events: none;
-}
-
-.home-trusted-track::before {
-  left: 0;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-}
-
-.home-trusted-track::after {
-  right: 0;
-  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 
 .home-trusted-belt {
