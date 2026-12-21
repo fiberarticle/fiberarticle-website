@@ -1,27 +1,24 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@radix-ui/themes'
-import { Link } from 'react-router-dom'
-import { Check, HandHelping, Info, Infinity as InfinityIcon, Mail, X } from 'lucide-react'
+import { Check, HandHelping, Info, Infinity as InfinityIcon, Mail, RefreshCw, X } from 'lucide-react'
 
 /**
- * Pricing page: two plans over the full-bleed backdrop.
+ * Pricing page: three plans on the blog's textured paper.
  *
- * Each card is built in two parts. The head is a lit, coloured panel (brown for
- * the plan you use yourself, green for the one we do for you) with a flame of
- * the same colour burning above it. Under the head sits a dark panel whose rim
+ * Each card is built in two parts. The head is a lit, coloured panel (blue for
+ * the subscription, brown for the lifetime plan, green for the work we do for
+ * you) with a flame of the same colour burning above it. Under the head sits a dark panel whose rim
  * glows in that colour and holds what the plan covers. Every colour, gradient,
  * blur and animation lives in global.css under "Pricing cards", keyed off the
  * card's data-tone, so this file only lays out the content.
  *
- * The pair stays side by side on phones rather than stacking. That is a
- * deliberate call: comparing two plans is the whole job of this page, and one
- * above the other means scrolling to compare. The cost is that every size below
- * sm has to come down hard, which global.css does for the phone width.
+ * On a phone the three cards stand one under the other at full size.
  *
- * The first card is the product itself. Every feature in the app is locked
- * until an account pays once; the payment happens inside the app (Razorpay),
- * so this card only sends people to sign up. The second card is work we do by
- * hand, so its call to action is an email.
+ * The first two cards are the product itself, by subscription or bought once.
+ * Every feature in the app is locked until an account has one of them; the
+ * payment happens inside the app (Razorpay), so these buttons go to its checkout. The third card is work we do by hand, so its call to action is an
+ * email.
  */
 
 const CONTACT_EMAIL = 'admin@fiberarticle.com'
@@ -78,15 +75,9 @@ const SERVICE_INCLUDED = [
   'We deliver all final files, ready for submission.',
 ]
 
-/* Every policy page, linked under the cards. All sales are final, so the
-   terms and the refund policy sit right next to the price. */
-const LEGAL_LINKS = [
-  ['/terms/', 'Terms'],
-  ['/privacy/', 'Privacy'],
-  ['/refund-policy/', 'Refunds'],
-  ['/shipping-policy/', 'Delivery'],
-  ['/contact/', 'Contact'],
-]
+/* Straight to paying: the app asks a new visitor to sign up first, then opens
+   Razorpay with this plan already chosen. */
+const checkoutHref = (plan) => `https://app.fiberarticle.com/checkout?plan=${plan}`
 
 /* The tongues of the flame above each card, left to right. Each has its own
    height and flicker timing (negative delays start them mid-cycle), so the
@@ -160,7 +151,7 @@ function Flame({ icon: Icon, label, accent }) {
 
 /* One plan: the lit head with the price and the call to action, then the
    glowing panel with what the plan covers (passed in as children). */
-function Plan({ tone, flame, title, price, caption, action, note, panelIcon: PanelIcon, panelLabel, children }) {
+function Plan({ tone, flame, title, periods, price, caption, action, note, panelIcon: PanelIcon, panelLabel, children }) {
   return (
     <article className="fa-plan" data-tone={tone}>
       <Flame {...flame} />
@@ -176,7 +167,8 @@ function Plan({ tone, flame, title, price, caption, action, note, panelIcon: Pan
           <div className="fa-plan-art-crisp" />
         </div>
 
-        <h2 className="fa-plan-title">{title}</h2>
+        <h2 className={`fa-plan-title${periods ? ' fa-plan-title-short' : ''}`}>{title}</h2>
+        {periods}
 
         <p className="fa-plan-price">
           <span className="fa-plan-amount">{price}</span>
@@ -214,7 +206,62 @@ function Plan({ tone, flame, title, price, caption, action, note, panelIcon: Pan
   )
 }
 
+/* What both plans you drive yourself cover. extra is the one line in which
+   they differ: how many research tasks you get. */
+function SelfPlan({ extra }) {
+  return (
+    <>
+    <section className="fa-plan-group">
+      <ul className="fa-plan-list">
+        <li className="fa-plan-row">
+          <Check className="fa-plan-tick" aria-hidden="true" />
+          <span>
+            <strong className="fa-plan-feature">{extra[0]}</strong> {extra[1]}
+          </span>
+        </li>
+        {SELF_INCLUDED.map(([name, text, colour]) => (
+          <li key={text} className="fa-plan-row">
+            <Check className="fa-plan-tick" aria-hidden="true" />
+            {/* One span, so the bold name and its sentence wrap as
+                one line of text beside the tick. */}
+            <span>
+              {name ? (
+                <strong className="fa-plan-feature" style={{ color: colour }}>
+                  {name}
+                </strong>
+              ) : null}
+              {name ? ' ' : null}
+              {text}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+      <section className="fa-plan-group">
+      <h3 className="fa-plan-group-title">Not included</h3>
+      <ul className="fa-plan-list">
+        {SELF_EXCLUDED.map((item) => (
+          <li key={item} className="fa-plan-row fa-plan-row-out">
+            <X className="fa-plan-tick" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+    </>
+  )
+}
+
+/* The subscription's prices. Kept in step with apps/api/config.py in the app
+   repo, which is what is actually charged. */
+const PERIODS = {
+  monthly: { price: '₹999', caption: 'a month', note: 'Renews every month. Pay by UPI or card' },
+  yearly: { price: '₹4,799', caption: 'a year', note: 'About ₹400 a month, paid once a year' },
+}
+
 export default function Pricing() {
+  const [period, setPeriod] = useState('monthly')
   const reduce = useReducedMotion()
 
   const rise = (delay) =>
@@ -228,78 +275,77 @@ export default function Pricing() {
         }
 
   return (
-    <section className="fa-pricing w-full isolate min-h-screen overflow-hidden relative bg-[#050406]">
-      {/* Served from public/ rather than the reference's remote URL, so the page
-          does not depend on a third-party bucket staying up and no visitor IP
-          is handed to it. bg-[#050406] above is the colour behind it while the
-          image loads, so there is no white flash. */}
-      <img
-        src="/pricing/pricing-bg.jpg"
-        alt=""
-        className="w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0"
-      />
-      <div className="pointer-events-none absolute inset-0 ring-1 ring-black/30" />
-
+    <section className="fa-pricing w-full isolate min-h-screen overflow-hidden relative">
       {/* pt clears the fixed navbar, which floats over the page rather than
           taking up space in the flow. */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-3 pt-28 pb-8 sm:px-6 sm:pt-36 sm:pb-12">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-3 pt-28 pb-24 sm:px-6 sm:pt-36 sm:pb-28">
         {/* No page heading. The two plan names on the cards say what the page
-            is about, and the backdrop carries the top of the page. */}
+            is about. */}
 
         <div className="fa-plans">
           <motion.div className="fa-plan-slot" {...rise(0)}>
             <Plan
-              tone="brown"
-              flame={{ icon: InfinityIcon, label: 'Pay once', accent: 'use it yourself' }}
-              title="Use it yourself, pay now"
-              price="₹19,999"
-              caption="one-time"
+              tone="blue"
+              flame={{ icon: RefreshCw, label: 'Full access', accent: 'every agent included' }}
+              title="Subscribe"
+              periods={
+                <div className="fa-plan-periods" role="group" aria-label="Billing period">
+                  <button
+                    type="button"
+                    className="fa-plan-period"
+                    aria-pressed={period === 'monthly'}
+                    onClick={() => setPeriod('monthly')}
+                  >
+                    Monthly
+                  </button>
+                  <button
+                    type="button"
+                    className="fa-plan-period"
+                    aria-pressed={period === 'yearly'}
+                    onClick={() => setPeriod('yearly')}
+                  >
+                    Yearly <span className="fa-plan-save">Save 60%</span>
+                  </button>
+                </div>
+              }
+              price={PERIODS[period].price}
+              caption={PERIODS[period].caption}
               action={
-                <PlanButton href="https://app.fiberarticle.com">
-                  Sign up
+                <PlanButton href={checkoutHref(period)}>
+                  Subscribe
                   <Chevrons />
                 </PlanButton>
               }
-              note="Pay by UPI, card, netbanking or wallet"
-              panelIcon={InfinityIcon}
+              note={PERIODS[period].note}
+              panelIcon={RefreshCw}
               panelLabel="What you get"
             >
-              <section className="fa-plan-group">
-                <ul className="fa-plan-list">
-                  {SELF_INCLUDED.map(([name, text, colour]) => (
-                    <li key={text} className="fa-plan-row">
-                      <Check className="fa-plan-tick" aria-hidden="true" />
-                      {/* One span, so the bold name and its sentence wrap as
-                          one line of text beside the tick. */}
-                      <span>
-                        {name ? (
-                          <strong className="fa-plan-feature" style={{ color: colour }}>
-                            {name}
-                          </strong>
-                        ) : null}
-                        {name ? ' ' : null}
-                        {text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="fa-plan-group">
-                <h3 className="fa-plan-group-title">Not included</h3>
-                <ul className="fa-plan-list">
-                  {SELF_EXCLUDED.map((item) => (
-                    <li key={item} className="fa-plan-row fa-plan-row-out">
-                      <X className="fa-plan-tick" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <SelfPlan extra={['30 research tasks', 'a month.']} />
             </Plan>
           </motion.div>
 
-          <motion.div className="fa-plan-slot" {...rise(0.12)}>
+          <motion.div className="fa-plan-slot" {...rise(0.08)}>
+            <Plan
+              tone="brown"
+              flame={{ icon: InfinityIcon, label: 'Pay once', accent: 'yours forever' }}
+              title="Pay once, use it forever"
+              price="₹19,999"
+              caption="one-time"
+              action={
+                <PlanButton href={checkoutHref('lifetime')}>
+                  Buy lifetime access
+                  <Chevrons />
+                </PlanButton>
+              }
+              note="Gateway charges are added at checkout"
+              panelIcon={InfinityIcon}
+              panelLabel="What you get"
+            >
+              <SelfPlan extra={['Unlimited research tasks.', 'Pay once, nothing renews.']} />
+            </Plan>
+          </motion.div>
+
+          <motion.div className="fa-plan-slot" {...rise(0.16)}>
             <Plan
               tone="green"
               flame={{ icon: HandHelping, label: 'Done for you', accent: 'start to finish' }}
@@ -347,25 +393,6 @@ export default function Pricing() {
             </Plan>
           </motion.div>
         </div>
-
-        {/* What the one-time price means, under both cards so the two header
-            panels stay the same height. */}
-        <p className="mt-8 max-w-xl text-center text-[0.7rem] leading-relaxed text-white/60 sm:mt-12 sm:text-sm">
-          The ₹19,999 is paid once and opens every feature. Payment
-          gateway charges are added at checkout.
-        </p>
-
-        {/* The policies a buyer agrees to, one tap away from the price. */}
-        <nav
-          aria-label="Policies"
-          className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[0.7rem] text-white/50 sm:mt-5 sm:gap-x-6 sm:text-xs"
-        >
-          {LEGAL_LINKS.map(([to, label]) => (
-            <Link key={to} to={to} className="underline-offset-4 transition-colors hover:text-white/85 hover:underline">
-              {label}
-            </Link>
-          ))}
-        </nav>
       </div>
     </section>
   )

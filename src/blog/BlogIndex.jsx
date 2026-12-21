@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import DeskScene from './art/DeskScene.jsx'
 import InkDefs from './ink/defs.jsx'
 import { useStage } from './ink/stage.jsx'
-import PaperFooter from './PaperFooter.jsx'
+import Footer from '../components/Footer.jsx'
 import { POSTS } from './registry.js'
 import StoryCard from './StoryCard.jsx'
 import { TOPICS, TOPICS_BY_ID } from './topics.js'
@@ -42,6 +42,7 @@ export default function BlogIndex() {
   const counts = Object.fromEntries(TOPICS.map((t) => [t.id, POSTS.filter((p) => p.topic === t.id).length]))
 
   return (
+    <>
     <div className="desk blog-desk">
       <InkDefs />
 
@@ -94,7 +95,9 @@ export default function BlogIndex() {
         </div>
       </main>
 
-      <PaperFooter />
     </div>
+    {/* Outside the desk, so it keeps the site font and looks as it does at home. */}
+    <Footer />
+    </>
   )
 }

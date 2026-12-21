@@ -77,16 +77,18 @@ function HomePage() {
   )
 }
 
-/* Pricing carries no footer: the page is one full-bleed image and the two
-   cards, and the paper wordmark under it broke that. The route owns its own
-   footer rather than the shell rendering one for every page. */
+/* Each route owns its footer rather than the shell rendering one for every
+   page, because the policy pages end in the paper wordmark instead. */
 function PricingPage() {
   useHead(headFor('/pricing/'), 'pricing')
 
   return (
-    <main>
-      <Pricing />
-    </main>
+    <>
+      <main>
+        <Pricing />
+      </main>
+      <Footer />
+    </>
   )
 }
 

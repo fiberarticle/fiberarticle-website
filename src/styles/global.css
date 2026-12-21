@@ -1710,8 +1710,9 @@ h3 {
 
    Each plan is a lit head (title, price, call to action) over a dark panel
    whose rim glows in the plan's colour, with a flame of the same colour
-   burning above it. Brown is the plan you use yourself, green the one we do
-   for you, both from the logo; data-tone on .fa-plan picks the set.
+   burning above it. Blue is the subscription, brown the lifetime plan, green
+   the work we do for you, all from the logo; data-tone on .fa-plan picks the
+   set.
 
    The panel glow, the flame and the layout follow the reference design value
    for value; the colours are ours. The head's lit surface was a picture
@@ -1721,9 +1722,51 @@ h3 {
    It stays sharp at any size and costs no image download.
    ------------------------------------------------------------ */
 
+/* The textured paper of the blog's napkins (variables in blog.css). The cards
+   stay dark and lit; only the words above them, which sit on the paper, turn
+   dark. */
+.fa-pricing {
+  background-color: var(--napkin);
+  background-image: var(--fibre), var(--grain);
+}
+
+/* The head's soft lower edge was drawn to melt into a black page. On paper it
+   reads as a smudge, so here the lit surface ends in a clean edge. */
+.fa-pricing .fa-plan-art-blur {
+  display: none;
+}
+
+.fa-pricing .fa-plan-art-crisp {
+  left: 0;
+  right: 0;
+  border-radius: inherit;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.fa-pricing .fa-plan-art {
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.fa-pricing .fa-plan-head,
+.fa-pricing .fa-plan-panel {
+  box-shadow: 0 18px 36px -18px rgba(80, 60, 40, 0.45);
+}
+
+.fa-plan-flame-label {
+  color: #15120f;
+}
+
+.fa-plan-flame-label .fa-plan-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: color-mix(in srgb, var(--fa-accent) 62%, #15120f);
+}
+
 .fa-plans {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 22rem));
+  grid-template-columns: repeat(3, minmax(0, 22rem));
   justify-content: center;
   gap: 1rem;
   width: 100%;
@@ -1751,7 +1794,7 @@ h3 {
 
 /* Tones. --fa-accent is the flame, the icons and the ticks, --fa-accent-text
    the lit words, the --fa-panel-* set the glowing panel. The --fa-art-* set
-   below them paints the lit head. Both tones are the logo's own colours: the
+   below them paints the lit head. The tones are the logo's own colours: the
    brown card burns amber, the light at the top of the logo's brown. */
 .fa-plan[data-tone='brown'] {
   --fa-accent: #fca91e;
@@ -1767,6 +1810,14 @@ h3 {
   --fa-panel-burn: linear-gradient(180deg, #000 0%, #000 12.5%, #040f07 25%, #092210 37.5%, #0d3419 50%, #124621 62.5%, #16582a 75%, #1b6932 87.5%, #1f7a3a 100%);
   --fa-panel-fill: linear-gradient(0deg, #a6f0ae 0%, #3fa457 50%, #0f3a1d 100%);
   --fa-panel-inner: linear-gradient(180deg, #0f301a99 0%, #0009 100%);
+}
+
+.fa-plan[data-tone='blue'] {
+  --fa-accent: #4f90e4;
+  --fa-accent-text: linear-gradient(180deg, #9cd9ff 0%, #3e9fff 100%);
+  --fa-panel-burn: linear-gradient(180deg, #000 0%, #000 12.5%, #030914 25%, #071930 37.5%, #0c274a 50%, #103665 62.5%, #164580 75%, #1b5399 87.5%, #1f61b2 100%);
+  --fa-panel-fill: linear-gradient(0deg, #9cd9ff 0%, #3b87e8 50%, #0e2c53 100%);
+  --fa-panel-inner: linear-gradient(180deg, #0e254299 0%, #0009 100%);
 }
 
 .fa-plan[data-tone='brown'] {
@@ -1800,6 +1851,28 @@ h3 {
     radial-gradient(ellipse 44.471% 326.972% at 50% 0%, rgba(42, 170, 93, 0.127) 0%, rgba(42, 170, 93, 0.151) 50%, rgba(42, 170, 93, 0) 100%),
     linear-gradient(90deg, rgba(50, 175, 98, 0.029) 0px, rgba(50, 175, 98, 0) 27.5px, rgba(50, 175, 98, 0) calc(100% - 27.5px), rgba(50, 175, 98, 0.029) 100%),
     linear-gradient(180deg, rgb(59, 150, 90) 0%, rgb(49, 135, 79) 9.091%, rgb(38, 121, 68) 18.182%, rgb(31, 112, 62) 27.273%, rgb(27, 109, 59) 36.364%, rgb(24, 107, 57) 45.455%, rgb(20, 104, 54) 54.545%, rgb(17, 100, 51) 63.636%, rgb(19, 91, 48) 72.727%, rgb(20, 87, 46) 81.818%, rgb(23, 86, 46) 90.909%, rgb(25, 85, 47) 100%);
+  --fa-art-mask:
+    linear-gradient(to bottom, transparent -0.657px, #000 0.675px),
+    conic-gradient(from 0deg at -2.32px -128.003px, #000 0deg, #000 177.324deg, rgba(0, 0, 0, 0.941) 178.662deg, rgba(0, 0, 0, 0) 180deg, rgba(0, 0, 0, 0.115) 181.338deg, transparent 182.676deg),
+    conic-gradient(from 0deg at calc(100% + 2.679px) -128.003px, transparent 0deg, transparent 177.324deg, rgba(0, 0, 0, 0.115) 178.662deg, rgba(0, 0, 0, 0) 180deg, rgba(0, 0, 0, 0.941) 181.338deg, #000 182.676deg),
+    linear-gradient(to bottom, #000 calc(100% - 23.143px), transparent calc(100% - 3.143px));
+  --fa-art-band: linear-gradient(to bottom, transparent calc(100% - 319.734px), #000 calc(100% - 55.143px));
+  --fa-art-blur: 3.603px;
+  --fa-art-left: 0.763px;
+  --fa-art-right: -0.72px;
+  --fa-art-radius: 26.34px 26.34px 0 0 / 27.165px 27.165px 0 0;
+  --fa-art-blur-radius: 20.246px / 55.999px;
+}
+
+.fa-plan[data-tone='blue'] {
+  --fa-art-fill:
+    radial-gradient(ellipse 12.877% 34.39% at 0% 100%, rgba(9, 42, 83, 0.592) 0%, rgba(9, 42, 83, 0.27) 50%, rgba(9, 42, 83, 0) 100%),
+    radial-gradient(ellipse 12.877% 34.39% at 100% 100%, rgba(9, 42, 83, 0.592) 0%, rgba(9, 42, 83, 0.27) 50%, rgba(9, 42, 83, 0) 100%),
+    radial-gradient(ellipse 24.704% 52.53% at 37.454% 0%, rgba(63, 140, 239, 0.83) 0%, rgba(63, 140, 239, 0.52) 50%, rgba(63, 140, 239, 0) 100%),
+    radial-gradient(ellipse 29.76% 50.275% at 73.927% 0%, rgba(63, 140, 239, 0.775) 0%, rgba(63, 140, 239, 0.494) 50%, rgba(63, 140, 239, 0) 100%),
+    radial-gradient(ellipse 44.471% 326.972% at 50% 0%, rgba(55, 138, 243, 0.127) 0%, rgba(55, 138, 243, 0.151) 50%, rgba(55, 138, 243, 0) 100%),
+    linear-gradient(90deg, rgba(61, 143, 248, 0.029) 0px, rgba(61, 143, 248, 0) 27.5px, rgba(61, 143, 248, 0) calc(100% - 27.5px), rgba(61, 143, 248, 0.029) 100%),
+    linear-gradient(180deg, rgb(62, 125, 206) 0%, rgb(53, 111, 187) 9.091%, rgb(42, 98, 170) 18.182%, rgb(37, 90, 158) 27.273%, rgb(33, 87, 155) 36.364%, rgb(31, 85, 153) 45.455%, rgb(28, 82, 150) 54.545%, rgb(25, 78, 145) 63.636%, rgb(25, 72, 130) 72.727%, rgb(24, 68, 124) 81.818%, rgb(26, 68, 122) 90.909%, rgb(27, 68, 119) 100%);
   --fa-art-mask:
     linear-gradient(to bottom, transparent -0.657px, #000 0.675px),
     conic-gradient(from 0deg at -2.32px -128.003px, #000 0deg, #000 177.324deg, rgba(0, 0, 0, 0.941) 178.662deg, rgba(0, 0, 0, 0) 180deg, rgba(0, 0, 0, 0.115) 181.338deg, transparent 182.676deg),
@@ -2021,6 +2094,62 @@ h3 {
   letter-spacing: -0.015em;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Monthly or yearly, under the subscription's name. Together they take the
+   height the other cards give a two-line title, so the prices line up. */
+.fa-plan-title-short {
+  min-height: 0;
+}
+
+.fa-plan-periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  margin: 0.375rem 0 -0.625rem;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.fa-plan-period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.fa-plan-period:hover {
+  color: #fff;
+}
+
+.fa-plan-period[aria-pressed='true'] {
+  background: #fff;
+  color: #14233b;
+}
+
+.fa-plan-period:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.fa-plan-save {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a9f0b4;
+}
+
+.fa-plan-period[aria-pressed='true'] .fa-plan-save {
+  color: #1c7a38;
 }
 
 .fa-plan-price {
@@ -2284,147 +2413,54 @@ h3 {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* Phones: the pair stays side by side (see Pricing.jsx), so everything comes
-   down to fit a column of roughly 170px. */
+/* Below a laptop's width three columns do not fit: the subscription takes a
+   row of its own and the other two sit side by side under it. */
+@media (max-width: 1023px) {
+  .fa-plans {
+    grid-template-columns: repeat(2, minmax(0, 22rem));
+    row-gap: 3.5rem;
+  }
+
+  .fa-plan-slot:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
+/* Phones: one card under the other, each at full size. Three plans do not
+   fit side by side at a size anyone can read. */
 @media (max-width: 639px) {
   .fa-plans {
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 26rem);
+    row-gap: 3.25rem;
     margin-top: 1.5rem;
   }
 
   .fa-plan {
-    gap: 0.75rem;
     padding: 0.25rem;
-    border-radius: 1.25rem;
-  }
-
-  .fa-plan-flame {
-    height: 2rem;
-  }
-
-  .fa-plan-fire {
-    bottom: -1.25rem;
-    height: 2.5rem;
-  }
-
-  .fa-plan-flame-label {
-    gap: 4px;
-    font-size: 0.6rem;
-  }
-
-  .fa-plan-flame-icon {
-    width: 11px;
-    height: 11px;
-  }
-
-  /* Smaller corners on the lit head to suit the narrow card. The tone rules
-     set these too, so this repeats their selector to win by order. */
-  .fa-plan[data-tone] {
-    --fa-art-radius: 18px 18px 0 0 / 18.5px 18.5px 0 0;
-    --fa-art-blur-radius: 14px / 34px;
   }
 
   .fa-plan-head {
     min-height: 0;
-    padding: 0.625rem 0.625rem 0.75rem;
   }
 
   .fa-plan-title {
-    min-height: 3.3rem;
-    font-size: 0.875rem;
-    line-height: 1.1rem;
-    letter-spacing: -0.01em;
+    min-height: 0;
+    font-size: 1.5rem;
   }
 
-  /* Price over caption, and the same height on both cards, so the two heads
-     end level even though only one of them has a caption. */
   .fa-plan-price {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    min-height: 2.4rem;
-    margin-top: 0.75rem;
+    margin-top: 1rem;
   }
 
-  .fa-plan-amount {
-    font-size: 1.25rem;
-    line-height: 1.5rem;
-    letter-spacing: -0.5px;
+  .fa-plan-periods {
+    margin-bottom: 0;
   }
 
-  .fa-plan-caption {
-    margin-left: 0;
-    font-size: 0.62rem;
-    line-height: 0.9rem;
-  }
-
-  .fa-plan-action {
-    gap: 4px;
-    padding-top: 0.75rem;
-  }
-
-  .fa-plan-cta svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .fa-plan-note {
-    padding-top: 4px;
-    font-size: 0.55rem;
-    line-height: 0.8rem;
-  }
-
-  .fa-plan-note-icon {
-    width: 10px;
-    height: 10px;
-    margin-right: 3px;
-    vertical-align: -2px;
-  }
-
-  .fa-plan-panel-head {
-    gap: 6px;
-    padding: 6px 10px 2px;
-    font-size: 0.72rem;
-    line-height: 1rem;
-  }
-
-  .fa-plan-panel-icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .fa-plan-panel-inner {
-    padding: 8px 4px;
-  }
-
-  .fa-plan-group-title {
-    font-size: 0.66rem;
-    line-height: 1rem;
-  }
-
-  .fa-plan-row {
-    gap: 3px;
-    padding: 4px 0;
-    font-size: 0.66rem;
-    line-height: 0.95rem;
-  }
-
-  .fa-plan-tick {
-    width: 14px;
-    height: 14px;
-    margin-top: 1px;
-  }
-
-  .fa-plan-email {
-    margin: 4px 0 0;
-    padding: 6px 2px;
-    font-size: 0.52rem;
-    line-height: 0.8rem;
-  }
-
-  .fa-plan-email-note {
-    font-size: 0.6rem;
-    line-height: 0.85rem;
+  .fa-plan-period {
+    padding-block: 8px;
   }
 }
 
@@ -3567,4 +3603,43 @@ h3 {
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 0 0 1px rgba(16, 42, 28, 0.08),
     0 10px 30px rgba(16, 42, 28, 0.12);
+}
+
+/* ---- Fingers ----
+   On a touch screen the text links in the bar and the footer get a taller
+   area to tap. Only the area grows; nothing visible moves in the bar. */
+@media (pointer: coarse) {
+  .nav-link {
+    padding-block: 11px;
+    margin-block: -11px;
+  }
+
+  .nav-link-active::after {
+    bottom: 5px;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-column {
+    gap: 0;
+  }
+
+  .footer-column-title {
+    margin-bottom: 6px;
+  }
+
+  .footer-social {
+    gap: 4px;
+  }
+
+  .footer-social-link {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
 }

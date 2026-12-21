@@ -5,7 +5,7 @@ import { Blocks } from './blocks.jsx'
 import Inline from './inline.jsx'
 import InkDefs from './ink/defs.jsx'
 import { InkFigure } from './ink/stage.jsx'
-import PaperFooter from './PaperFooter.jsx'
+import Footer from '../components/Footer.jsx'
 import PaperLoading from './PaperLoading.jsx'
 import { POSTS_BY_SLUG, postPath, relatedPosts } from './registry.js'
 import StoryCard from './StoryCard.jsx'
@@ -97,6 +97,7 @@ function PostLayout({ post, content }) {
   const related = relatedPosts(post.slug, 3)
 
   return (
+    <>
     <div className={`desk blog-desk tone-${topic.tone}`}>
       <InkDefs />
       <div ref={barRef} className="read-progress" aria-hidden="true" />
@@ -209,7 +210,7 @@ function PostLayout({ post, content }) {
                   <Inline
                     text={
                       content.cta?.text ||
-                      'Fiberarticle searches arXiv, OpenAlex, Semantic Scholar and Crossref for you, reads the open-access papers, and shows the source behind every line it writes. One payment unlocks all of it, for good.'
+                      'Fiberarticle searches arXiv, OpenAlex, Semantic Scholar and Crossref for you, reads the open-access papers, and shows the source behind every line it writes. Plans start at ₹999 a month.'
                     }
                   />
                 </p>
@@ -235,8 +236,10 @@ function PostLayout({ post, content }) {
         </section>
       ) : null}
 
-      <PaperFooter />
     </div>
+    {/* Outside the desk, so it keeps the site font and looks as it does at home. */}
+    <Footer />
+    </>
   )
 }
 

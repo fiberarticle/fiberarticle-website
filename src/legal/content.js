@@ -25,19 +25,34 @@ export const LEGAL_CONTENT = [
         ],
       },
       {
-        title: 'Full access and payment',
+        title: 'Plans and payment',
         body: [
-          'Every feature of the app is locked until an account buys full access. Full access is a **one-time payment of ₹19,999**. There is no subscription and nothing to renew.',
+          'Every feature of the app is locked until an account has a plan. There are three: **monthly at ₹999 a month**, **yearly at ₹4,799 a year**, and **lifetime access for one payment of ₹19,999**. Every plan opens every feature.',
           {
             list: [
-              'Payment gateway charges (Razorpay\'s fee plus GST on that fee) are added on top and shown as their own line before you pay. The amount at checkout is the full amount you pay.',
-              'Payments are handled by Razorpay, in Indian rupees, from Indian payment methods: UPI, Indian debit and credit cards, netbanking and wallets.',
-              'Access starts as soon as the payment is confirmed and stays on the account that paid for as long as Fiberarticle runs.',
+              'The monthly and yearly prices are the full amount you pay. For lifetime access, payment gateway charges (Razorpay\'s fee plus GST on that fee) are added and shown as their own line before you pay.',
+              'Payments are handled by Razorpay, in Indian rupees, from Indian payment methods. Monthly and yearly plans are paid by UPI Autopay or card. Lifetime access can also be paid by netbanking and wallets.',
+              'Access starts as soon as the payment is confirmed. Lifetime access stays on the account that paid for as long as Fiberarticle runs.',
               'Access belongs to that one account. It cannot be transferred, shared or resold.',
-              'We may change the price for future purchases. A change never affects access you have already bought.',
+              'We may change a price for future purchases. A change never affects lifetime access you have already bought, or the price of a plan you are already subscribed to.',
             ],
           },
           'We can also give full access to an account without a payment, for example as part of a service we do for you. That access follows these same terms.',
+        ],
+      },
+      {
+        title: 'Monthly and yearly plans',
+        body: [
+          {
+            list: [
+              '**Renewal.** A plan renews on its own at the end of every month or year, and Razorpay charges the UPI ID or card you subscribed with. You are told before each charge, and we email you a receipt after it.',
+              '**Research tasks.** A plan includes 30 research tasks a month. A research task is a new research, literature review or article you start from a topic. Resuming or retrying a failed one does not count. Tasks you do not use are not carried over. Lifetime access has no monthly limit.',
+              '**Cancelling.** Cancel anytime in the app, in Settings under Plan. You are not charged again from that moment, and every feature stays open until the end of the time you have paid for.',
+              '**A renewal that fails.** Razorpay tries again for a few days and your features stay open meanwhile. If it still does not go through, the features lock until you subscribe again.',
+              '**Your work.** When a plan ends your work stays saved on your account and opens again with any plan. You can still download or delete your data from Settings.',
+              '**Moving to lifetime access.** You can buy lifetime access at any time. Your plan stops renewing the moment you do. Time left on it is not refunded.',
+            ],
+          },
         ],
       },
       {
@@ -208,12 +223,26 @@ export const LEGAL_CONTENT = [
   {
     slug: 'refund-policy',
     intro:
-      'Full access to Fiberarticle is a one-time payment for a digital service that is switched on the moment you pay. Please read this before you buy.',
+      'Fiberarticle is a digital service that is switched on the moment you pay, by the month, by the year, or once for lifetime access. Please read this before you buy.',
     sections: [
       {
         title: 'All sales are final',
         body: [
-          'We do not offer refunds or cancellations once a payment is complete. This includes not using the service, changing your mind, or the service not being what you hoped for. Take your time with the pricing page and the product before you pay.',
+          'We do not offer refunds once a payment is complete. This includes not using the service, changing your mind, or the service not being what you hoped for. If you want to try Fiberarticle first, start with one month.',
+        ],
+      },
+      {
+        title: 'Cancelling a monthly or yearly plan',
+        body: [
+          'You can cancel anytime in the app: open Settings, then Plan, then press Cancel plan. You do not need to write to us or give a reason.',
+          {
+            list: [
+              'You are not charged again from the moment you cancel.',
+              'Every feature stays open until the end of the month or year you have already paid for.',
+              'The time left is not refunded, in part or in full.',
+              'You can also stop a UPI Autopay from your UPI app. We suggest cancelling in Fiberarticle, so that both sides agree.',
+            ],
+          },
         ],
       },
       {
@@ -221,7 +250,7 @@ export const LEGAL_CONTENT = [
         body: [
           {
             list: [
-              '**You were charged twice.** If the same account was charged more than once for full access, every extra payment is refunded in full.',
+              '**You were charged twice.** If the same account was charged more than once for the same thing, every extra payment is refunded in full. This includes a plan that was charged after you cancelled it in the app.',
               '**You paid but nothing was switched on.** If money left your account and full access was not switched on, write to us with the payment ID. We switch it on, or refund the payment in full if we cannot.',
             ],
           },

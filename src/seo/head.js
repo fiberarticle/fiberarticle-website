@@ -69,12 +69,12 @@ function pricingHead() {
   return {
     title: 'Pricing | Fiberarticle',
     description:
-      'Unlock Fiberarticle with one payment of ₹19,999 to research, review the literature and write articles yourself, or have us do the research and writing for you.',
+      'Fiberarticle plans: ₹999 a month, ₹4,799 a year, or ₹19,999 once for lifetime access. Research, review the literature and write articles yourself, or have us do it for you.',
     canonical: url,
     og: {
       title: 'Pricing | Fiberarticle',
       description:
-        'One payment of ₹19,999 when you drive it yourself. Write to us if you want us to do the work for you.',
+        '₹999 a month, ₹4,799 a year, or ₹19,999 once, forever. Write to us if you want us to do the work for you.',
       type: 'website',
       url,
     },

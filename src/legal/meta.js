@@ -11,8 +11,8 @@ export const LEGAL_META = [
     slug: 'terms',
     title: 'Terms of Service',
     description:
-      'The terms for using Fiberarticle: your account, the one-time payment for full access, fair use, your work and the AI, and the limits of our responsibility.',
-    updated: '2026-09-24',
+      'The terms for using Fiberarticle: your account, the plans and how they renew, fair use, your work and the AI, and the limits of our responsibility.',
+    updated: '2026-12-21',
   },
   {
     slug: 'privacy',
@@ -25,8 +25,8 @@ export const LEGAL_META = [
     slug: 'refund-policy',
     title: 'Refund and Cancellation Policy',
     description:
-      'Full access to Fiberarticle is a one-time payment and all sales are final. The two cases where we do refund, and how to reach us.',
-    updated: '2026-09-24',
+      'How to cancel a monthly or yearly plan anytime, why sales are final, the two cases where we do refund, and how to reach us.',
+    updated: '2026-12-21',
   },
   {
     slug: 'shipping-policy',

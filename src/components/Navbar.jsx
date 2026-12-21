@@ -36,6 +36,8 @@ export default function Navbar() {
   const current = classify(pathname).kind
   const onPaper = surfaceFor(pathname) === 'paper'
   const onHome = current === 'home'
+  // The pricing page is white from top to bottom, so the bar stays light.
+  const onPricing = current === 'pricing'
 
   useEffect(() => {
     const onScroll = () => {
@@ -51,8 +53,8 @@ export default function Navbar() {
   const classes = ['navbar']
   if (scrolled) classes.push('navbar-scrolled')
   if (onPaper) classes.push('navbar-on-paper')
-  if (onHome) classes.push('navbar-home')
-  if (onHome && overLight) classes.push('navbar-light')
+  if (onHome || onPricing) classes.push('navbar-home')
+  if ((onHome && overLight) || onPricing) classes.push('navbar-light')
 
   return (
     <>

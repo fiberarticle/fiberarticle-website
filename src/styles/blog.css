@@ -76,6 +76,8 @@ html[data-surface='paper'] body {
   --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
   --default-font-family: var(--font-display);
   --heading-font-family: var(--font-display);
+  /* The dark footer rises 40px over the desk; keep the last cards clear of it. */
+  padding-bottom: clamp(104px, 11vw, 150px);
 }
 
 .desk ::selection {
