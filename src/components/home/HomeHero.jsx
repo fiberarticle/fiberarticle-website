@@ -75,7 +75,7 @@ export default function HomeHero() {
       <div className="container home-hero-copy">
         <h1 className="home-hero-title">Agentic AI Research Platform</h1>
         <p className="home-hero-lede">
-          AI Agents that research, perform literature reviews, and write
+          AI Agents who researches, performs literature reviews, and writes
           publication-ready manuscripts.
         </p>
         <div className="home-hero-actions">
