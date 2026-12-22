@@ -33,3 +33,8 @@ export const FIT = {
   good: 'Good fit',
   possible: 'Possible fit',
 }
+
+/** The metal a grade is shown in: gold, silver, bronze, stone. */
+export function metal(grade) {
+  return { Q1: 'gold', 'A*': 'gold', Q2: 'silver', A: 'silver', Q3: 'bronze', B: 'bronze' }[grade] || 'stone'
+}

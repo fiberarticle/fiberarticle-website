@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, FilePlus2, RotateCw } from 'lucide-react'
+import { ChevronDown, RotateCw } from 'lucide-react'
 
 import Footer from '../components/Footer.jsx'
 import { headFor } from '../seo/head.js'
@@ -11,7 +11,6 @@ import Hero from './Hero.jsx'
 import HowItWorks from './HowItWorks.jsx'
 import Matching from './Matching.jsx'
 import SourceLogo from './SourceLogo.jsx'
-import Tiles from './Tiles.jsx'
 import VenueCard from './VenueCard.jsx'
 import { findVenues } from './api.js'
 import { plural } from './format.js'
@@ -127,18 +126,6 @@ export default function JournalsFinder() {
 
   const finishScan = useCallback(() => setPhase('results'), [])
 
-  function startOver() {
-    running.current?.abort()
-    setPhase('idle')
-    setAnswer(null)
-    setText('')
-    setPaper(null)
-    setBoxError('')
-    setError('')
-    window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' })
-    document.querySelector('.jf-textarea')?.focus({ preventScroll: true })
-  }
-
   const month = answer?.sources.scopus || ''
   const open = answer?.results.find((venue) => venue.key === openKey) || null
   const showing = phase === 'results' && answer
@@ -176,7 +163,6 @@ export default function JournalsFinder() {
                     Your text is short, so these are rough matches. Add your method and what you found for closer ones.
                   </p>
                 ) : null}
-                {answer.results.length ? <Tiles answer={answer} /> : null}
                 <FilterBar
                   kind={answer.kind}
                   answer={answer}
@@ -201,10 +187,6 @@ export default function JournalsFinder() {
                 <div className="jf-wrap">
                   {answer.results.length ? (
                     <div className="jf-sheets">
-                      <button type="button" className="jf-new" onClick={startOver}>
-                        <FilePlus2 size={22} strokeWidth={1.6} aria-hidden="true" />
-                        Check another paper
-                      </button>
                       {answer.results.map((venue, index) => (
                         <VenueCard
                           key={venue.key}

@@ -1,12 +1,12 @@
 import { Check, Clock3, IndianRupee, Minus, Wallet } from 'lucide-react'
 
-import { FIT, feeWords, listWords, scopusWords, weeksWords } from './format.js'
+import { FIT, feeWords, listWords, metal, scopusWords, weeksWords } from './format.js'
 
 export function GradeTag({ venue }) {
-  if (venue.quartile) return <span className={`jf-tag jf-tag-${venue.quartile.toLowerCase()}`}>{venue.quartile}</span>
-  if (venue.core) return <span className={`jf-tag jf-tag-core-${venue.core.rank === 'A*' ? 'top' : venue.core.rank.toLowerCase()}`}>Rank {venue.core.rank}</span>
-  if (venue.kind === 'conference') return <span className="jf-tag jf-tag-plain">Not ranked</span>
-  return <span className="jf-tag jf-tag-plain">{venue.scopus ? 'No quartile yet' : 'Open access'}</span>
+  if (venue.quartile) return <span className={`jf-tag jf-${metal(venue.quartile)}`}>{venue.quartile}</span>
+  if (venue.core) return <span className={`jf-tag jf-${metal(venue.core.rank)}`}>Rank {venue.core.rank}</span>
+  if (venue.kind === 'conference') return <span className="jf-tag jf-plain">Not ranked</span>
+  return <span className="jf-tag jf-plain">{venue.scopus ? 'No quartile yet' : 'Open access'}</span>
 }
 
 function gradeNote(venue) {

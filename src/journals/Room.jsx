@@ -1,5 +1,14 @@
 import SourceLogo from './SourceLogo.jsx'
 
+function Tick() {
+  return (
+    <svg viewBox="0 0 16 16" width="12" height="12">
+      <circle cx="8" cy="8" r="8" fill="#19a463" />
+      <path d="m4.6 8.2 2.2 2.2 4.4-4.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 /**
  * The room behind the search box: a floor and walls drawn in perspective with
  * a few cards hanging in it, each one a fact the finder shows. Decoration
@@ -34,38 +43,66 @@ export default function Room() {
         </div>
       </div>
 
-      <div className="jf-card3 jf-c-radar">
-        <svg viewBox="0 0 120 120">
-          <g fill="none" stroke="#c9b9ae" strokeWidth="0.8">
-            <path d="M60 14 104 46 87 98 33 98 16 46Z" />
-            <path d="M60 32 87 52 76 84 44 84 33 52Z" />
-            <path d="M60 60V14M60 60 104 46M60 60 87 98M60 60 33 98M60 60 16 46" />
-          </g>
-          <path d="M60 22 92 50 78 86 40 88 28 50Z" fill="#7d8df0" fillOpacity="0.55" />
-          <path d="M60 60 92 50 78 86Z" fill="#58c08a" fillOpacity="0.75" />
-          <path d="M60 60 28 50 60 22Z" fill="#f08bc0" fillOpacity="0.7" />
-        </svg>
+      <div className="jf-card3 jf-c-count">
+        <strong>46,000+</strong>
+        <span>journals and conferences</span>
+        <div>
+          {['gold', 'silver', 'bronze', 'stone'].map((metal, place) => (
+            <i key={metal} className={`jf-tag jf-${metal}`}>
+              Q{place + 1}
+            </i>
+          ))}
+        </div>
       </div>
 
-      <div className="jf-card3 jf-c-fee">
-        <div className="jf-c-fee-face">
-          <span>Author fee</span>
-          <strong>None</strong>
-          <i />
-          <i />
+      <div className="jf-card3 jf-c-match">
+        <div className="jf-c-match-face">
+          <span>Match 1</span>
+          <strong>Very close fit</strong>
         </div>
-        <div className="jf-chip3 jf-chip3-blue">Open access</div>
+        <ul>
+          <li>
+            <Tick /> Scopus indexed
+          </li>
+          <li>
+            <Tick /> Quartile checked
+          </li>
+          <li>
+            <Tick /> Similar papers
+          </li>
+        </ul>
       </div>
 
       <div className="jf-card3 jf-c-scopus">
         <SourceLogo id="scopus" height={26} />
         <span>
-          <svg viewBox="0 0 16 16" width="12" height="12">
-            <circle cx="8" cy="8" r="8" fill="#19a463" />
-            <path d="m4.6 8.2 2.2 2.2 4.4-4.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
-          </svg>
+          <Tick />
           Active
         </span>
+      </div>
+
+      <div className="jf-card3 jf-c-logo jf-c-clarivate">
+        <SourceLogo id="wos" height={19} />
+      </div>
+      <div className="jf-card3 jf-c-logo jf-c-openalex">
+        <SourceLogo id="openalex" height={17} />
+      </div>
+      <div className="jf-card3 jf-c-logo jf-c-doaj">
+        <SourceLogo id="doaj" height={18} />
+      </div>
+
+      <div className="jf-card3 jf-c-cup">
+        <svg viewBox="0 0 48 48">
+          <path d="M14 8h20v11a10 10 0 0 1-20 0Z" fill="#f3c64f" />
+          <path d="M14 8h7v20a10 10 0 0 1-7-9Z" fill="#fbe39a" />
+          <path d="M14 11H8v4a7 7 0 0 0 7 7M34 11h6v4a7 7 0 0 1-7 7" fill="none" stroke="#e0a72c" strokeWidth="2.6" />
+          <path d="M22 28h4v7h-4Z" fill="#dca02a" />
+          <path d="M15 35h18v5H15Z" fill="#b97f1a" />
+        </svg>
+        <div>
+          <strong>A*</strong>
+          <span>Top conferences</span>
+        </div>
       </div>
 
       <div className="jf-card3 jf-c-sheet">
@@ -83,9 +120,8 @@ export default function Room() {
           <circle cx="32" cy="32" r="22" fill="none" stroke="#3aa572" strokeWidth="7" strokeDasharray="88 139" strokeLinecap="round" transform="rotate(-90 32 32)" />
         </svg>
         <div>
-          <i />
-          <i />
-          <i />
+          <span>Usual wait</span>
+          <strong>12 weeks</strong>
         </div>
       </div>
 
@@ -96,9 +132,6 @@ export default function Room() {
       </div>
 
       <div className="jf-coin" />
-      <div className="jf-card3 jf-c-doaj">
-        <SourceLogo id="doaj" height={18} />
-      </div>
     </div>
   )
 }

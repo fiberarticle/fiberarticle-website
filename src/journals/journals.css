@@ -58,8 +58,7 @@
   list-style: none;
 }
 
-.jf button,
-.jf select,
+.jf button:where(:not(.rt-Button)),
 .jf textarea,
 .jf-details button {
   font: inherit;
@@ -67,7 +66,7 @@
   letter-spacing: inherit;
 }
 
-.jf button,
+.jf button:where(:not(.rt-Button)),
 .jf-details button {
   cursor: pointer;
   border: 0;
@@ -323,76 +322,141 @@
   --late: -4s;
 }
 
-.jf-c-radar {
-  left: 1%;
-  bottom: 7%;
-  width: 168px;
-  padding: 16px;
-  background: linear-gradient(150deg, #fdfbf8, #f7eeea);
-  --pose: rotateY(38deg) rotateX(-6deg) rotateZ(-2deg);
+.jf-c-count {
+  left: 2.4%;
+  bottom: 10%;
+  width: 206px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(150deg, #fff, #f8efec);
+  --pose: rotateY(36deg) rotateX(-6deg) rotateZ(-2deg);
   --late: -2.5s;
 }
 
-.jf-c-radar svg {
+.jf-c-count strong {
   display: block;
-  width: 100%;
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #33202b;
 }
 
-.jf-c-fee {
-  right: 3.6%;
-  top: 42%;
-  width: 196px;
+.jf-c-count span {
+  display: block;
+  margin: 5px 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: #65545d;
+}
+
+.jf-c-count div {
+  display: flex;
+  gap: 5px;
+}
+
+.jf-c-count i {
+  padding-inline: 7px;
+  font-size: 0.76rem;
+  font-style: normal;
+}
+
+.jf-c-match {
+  right: 3.4%;
+  top: 43%;
+  width: 206px;
   padding: 9px;
-  background: linear-gradient(140deg, #dbe3fb, #aebbe8);
   --pose: rotateY(-36deg) rotateX(-2deg);
   --late: -6s;
 }
 
-.jf-c-fee-face {
-  height: 146px;
-  padding: 20px;
+.jf-c-match-face {
+  padding: 16px 16px 15px;
   border-radius: 6px;
   color: #fff;
-  background: linear-gradient(145deg, #6f78d8, #474fb4);
+  background: linear-gradient(140deg, #2f9e6b, #14603f);
 }
 
-.jf-c-fee-face span {
-  display: block;
-  font-size: 0.85rem;
-  opacity: 0.9;
+.jf-c-match-face span {
+  font-size: 0.8rem;
+  opacity: 0.92;
 }
 
-.jf-c-fee-face strong {
+.jf-c-match-face strong {
   display: block;
-  font-size: 2.6rem;
-  font-weight: 500;
-  line-height: 1.1;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
-.jf-c-fee-face i {
+.jf .jf-c-match ul {
+  margin: 0;
+  padding: 11px 8px 5px;
+  list-style: none;
+}
+
+.jf-c-match li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #2f2a2c;
+}
+
+.jf-c-logo {
+  padding: 13px 16px;
+}
+
+.jf-c-clarivate {
+  right: 12.4%;
+  top: 33.5%;
+  --pose: rotateY(-28deg) rotateX(8deg);
+  --late: -3.5s;
+}
+
+.jf-c-openalex {
+  left: 10.6%;
+  top: 53%;
+  --pose: rotateY(30deg) rotateX(-4deg);
+  --late: -5.5s;
+}
+
+.jf-c-cup {
+  right: 2.6%;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 11px 12px;
+  --pose: rotateY(-34deg) rotateX(-8deg) rotateZ(2deg);
+  --late: -8s;
+}
+
+.jf-c-cup svg {
+  width: 48px;
+  flex: none;
+}
+
+.jf-c-cup strong {
   display: block;
-  height: 6px;
-  margin-top: 10px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.32);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #6b4e0a;
 }
 
-.jf-c-fee-face i + i {
-  width: 62%;
-}
-
-.jf-chip3-blue {
-  right: -8px;
-  bottom: -18px;
-  color: #fff;
-  background: linear-gradient(180deg, #5b76dc, #3d56b6);
-  transform: translateZ(38px);
+.jf-c-cup span {
+  font-size: 0.78rem;
+  color: #65545d;
+  white-space: nowrap;
 }
 
 .jf-c-scopus {
-  right: 1.6%;
-  top: 17%;
+  right: 1.8%;
+  top: 15%;
   padding: 18px 20px 14px;
   --pose: rotateY(-40deg);
   --late: -1s;
@@ -458,12 +522,18 @@
   flex: 1;
 }
 
-.jf-c-wait i {
+.jf-c-wait span {
+  font-size: 0.78rem;
+  color: #55655c;
+}
+
+.jf-c-wait strong {
   display: block;
-  height: 6px;
-  margin: 7px 0;
-  border-radius: 3px;
-  background: #d9e6dd;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1d5b3c;
 }
 
 .jf-blocks {
@@ -524,7 +594,6 @@
 .jf-c-doaj {
   left: 16.5%;
   top: 13%;
-  padding: 13px 16px;
   --pose: rotateY(24deg) rotateX(12deg);
   --late: -7s;
 }
@@ -555,6 +624,7 @@
 
 .jf-glass {
   position: relative;
+  --box-foot: calc(clamp(18px, 3.4vw, 30px) + 54px);
   padding: clamp(22px, 4.6vw, 40px) clamp(16px, 4vw, 38px) clamp(18px, 3.4vw, 30px);
   border-radius: clamp(24px, 4vw, 32px);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72) 55%, rgba(246, 246, 255, 0.8));
@@ -653,22 +723,70 @@
 }
 
 .jf-field {
-  display: flex;
+  min-height: 176px;
 }
 
-.jf-textarea {
-  display: block;
-  width: 100%;
-  min-height: 176px;
-  padding: 16px 18px;
-  resize: vertical;
+.jf-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid rgba(58, 36, 48, 0.16);
   border-radius: 18px;
   background: #fff;
+}
+
+.jf-box:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(91, 85, 232, 0.2);
+}
+
+.jf-box[data-invalid] {
+  border-color: #c2303a;
+}
+
+/* Opened, it lies over the card down to the search button. Its own place in
+   the card stays kept, so nothing around it moves. */
+.jf-box.is-wide {
+  position: absolute;
+  z-index: 2;
+  inset: 14px 14px var(--box-foot);
+  height: auto;
+  border-radius: 20px;
+  animation: jf-box-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes jf-box-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+.jf-box-text {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.jf-textarea {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 16px 20px 4px 18px;
+  resize: none;
+  border: 0;
+  background: none;
   /* Under 16px, iPhones zoom the whole page when the box is tapped. */
   font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+
+.jf-textarea::-webkit-scrollbar {
+  display: none;
 }
 
 .jf-textarea::placeholder {
@@ -676,18 +794,58 @@
   opacity: 1;
 }
 
-.jf-textarea:focus {
+.jf .jf-textarea:focus {
   outline: none;
-  border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(91, 85, 232, 0.2);
 }
 
-.jf-textarea[aria-invalid] {
-  border-color: #c2303a;
+/* A short thumb, only while the pointer is over the text. */
+.jf-box-thumb {
+  position: absolute;
+  right: 0;
+  width: 14px;
+  height: 30px;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
-.jf .jf-drop,
-.jf .jf-new {
+.jf-box-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0 5px;
+  border-radius: 4px;
+  background: rgba(58, 36, 48, 0.34);
+}
+
+.jf-box-thumb:hover::before {
+  background: rgba(58, 36, 48, 0.58);
+}
+
+.jf-box-text:hover .jf-box-thumb,
+.jf-box-thumb:active {
+  opacity: 1;
+}
+
+.jf .jf-box-size {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 6px;
+  margin: 2px 8px 8px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #65545d;
+}
+
+.jf .jf-box-size:hover {
+  color: #33202b;
+  background: rgba(58, 36, 48, 0.07);
+}
+
+.jf .jf-drop {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -700,17 +858,13 @@
      outside the box, so it shows at half its width. */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='18' fill='none' stroke='%239c8f97' stroke-width='3.2' stroke-dasharray='10 7'/%3E%3C/svg%3E")
     no-repeat;
-}
-
-.jf .jf-drop {
   padding: 16px 12px;
   color: #4b3a43;
   background-color: rgba(255, 255, 255, 0.4);
   transition: background-color 0.15s ease;
 }
 
-.jf button.jf-drop:hover,
-.jf .jf-new:hover {
+.jf button.jf-drop:hover {
   background-color: rgba(255, 255, 255, 0.85);
 }
 
@@ -725,6 +879,13 @@
 /* A phone has nothing to drop, so it is asked to add the file instead. */
 .jf-when-touch {
   display: none;
+}
+
+@media (max-width: 350px) {
+  .jf-c-doaj,
+  .jf-blocks {
+    display: none;
+  }
 }
 
 @media (pointer: coarse) {
@@ -801,38 +962,18 @@
 .jf-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  margin-top: 16px;
+  justify-content: center;
+  margin-top: 18px;
 }
 
-.jf-examples {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
+/* The site's Radix theme is dark, where a waiting button turns black. On this
+   light page it stays green, only paler. */
+.jf .jf-submit:disabled {
+  color: #fff;
+  background-color: var(--accent-9);
+  opacity: 0.72;
 }
 
-.jf-examples-label {
-  font-size: 0.87rem;
-  color: #65545d;
-}
-
-.jf .jf-example {
-  padding: 6px 11px;
-  border-radius: 999px;
-  text-align: left;
-  font-size: 0.87rem;
-  color: #4b3a43;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(58, 36, 48, 0.14);
-}
-
-.jf .jf-example:hover {
-  background: #fff;
-}
-
-.jf .jf-submit,
 .jf-button {
   display: inline-flex;
   align-items: center;
@@ -844,22 +985,6 @@
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s ease;
-}
-
-.jf .jf-submit {
-  flex: none;
-  font-size: 1.02rem;
-  color: #fff;
-  background: #1d1319;
-}
-
-.jf .jf-submit:hover {
-  background: #3b2631;
-}
-
-.jf .jf-submit:disabled {
-  cursor: progress;
-  background: #6d5d66;
 }
 
 .jf-button {
@@ -1043,7 +1168,7 @@
   box-shadow: 0 12px 22px -6px rgba(24, 24, 40, 0.28), 0 0 0 1px #f0f0f2;
 }
 
-/* ------------------------------------------------------------ the tiles */
+/* ------------------------------------------------------------ the matches */
 
 .jf-results {
   padding-top: clamp(28px, 5vw, 56px);
@@ -1061,320 +1186,9 @@
   margin-bottom: 16px;
 }
 
-.jf-tiles {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(12px, 2vw, 22px);
-  padding: clamp(16px, 3vw, 34px);
-  border-radius: clamp(24px, 3vw, 34px);
-  color: #fff;
-  background:
-    radial-gradient(60% 90% at 6% 56%, #05090c 0%, rgba(5, 9, 12, 0) 100%),
-    linear-gradient(105deg, #22313a 0%, #37525f 46%, #4a6775 78%, #587583 100%);
-}
-
-.jf-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.jf-tile figcaption {
-  padding-inline: 4px;
-  font-size: 0.85rem;
-  line-height: 1.35;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(8, 18, 24, 0.5);
-}
-
-.jf-tile figcaption b {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-/* Every size inside a tile is a share of the tile (cqw), so a tile looks the
-   same at 140px and at 300px and nothing can spill. */
-.jf-tile-face {
-  position: relative;
-  container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 23%;
-}
-
-.jf-tile-face small {
-  font-weight: 400;
-}
-
-.jf-tile-clock .jf-tile-face {
-  background: radial-gradient(circle at 50% 50%, #1a0626 0 10%, #3a1164 30%, #6e2ca6 50%, #bd57cf 70%, #ef9be4 92%, #f8c8f0 100%);
-  box-shadow: inset 0 0 14px 3px rgba(255, 214, 250, 0.75);
-}
-
-.jf-tile-clock svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.jf-tile-clock line {
-  stroke: rgba(255, 226, 252, 0.62);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.jf-hand {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 6.5;
-  stroke-linecap: round;
-}
-
-.jf-hub {
-  fill: #2b0c44;
-  stroke: #fff;
-  stroke-width: 4;
-}
-
-.jf-clock-words {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 57cqw;
-  text-align: center;
-  line-height: 1;
-}
-
-.jf-clock-words.is-above {
-  top: 23cqw;
-}
-
-.jf-clock-words strong {
-  display: block;
-  font-size: 14cqw;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.jf-clock-words span {
-  display: block;
-  margin-top: 1.5cqw;
-  font-size: 7.4cqw;
-}
-
-.jf-tile-count .jf-tile-face {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1cqw;
-  text-align: center;
-  background:
-    radial-gradient(44% 20% at 50% 3%, #fdf3a0 0%, rgba(253, 243, 160, 0) 100%),
-    radial-gradient(44% 20% at 50% 97%, #fdf3a0 0%, rgba(253, 243, 160, 0) 100%),
-    radial-gradient(31% 24% at 10% 13%, #b8f32c 20%, rgba(150, 226, 20, 0) 100%),
-    radial-gradient(31% 24% at 90% 13%, #b8f32c 20%, rgba(150, 226, 20, 0) 100%),
-    radial-gradient(31% 24% at 10% 88%, #b8f32c 20%, rgba(150, 226, 20, 0) 100%),
-    radial-gradient(31% 24% at 90% 88%, #b8f32c 20%, rgba(150, 226, 20, 0) 100%),
-    linear-gradient(180deg, #93c81c 0%, #0a1c05 27%, #020a02 50%, #0a1c05 76%, #93c81c 100%);
-  box-shadow: inset 0 0 14px 3px rgba(233, 222, 244, 0.75);
-}
-
-.jf-tile-count strong {
-  font-size: 27cqw;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-
-.jf-count-label {
-  font-size: max(7.2cqw, 11px);
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.jf-count-note {
-  padding-inline: 17cqw;
-  font-size: max(7cqw, 10.5px);
-  line-height: 1.1;
-  color: #b4f7a2;
-}
-
-.jf-tile-years .jf-tile-face {
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(60% 25% at 50% 62%, #62bdff 0%, rgba(70, 160, 246, 0.75) 46%, rgba(40, 90, 150, 0) 100%),
-    linear-gradient(180deg, #1c3d47 0%, #234f6e 60%, #15344f 100%);
-  box-shadow: inset 0 0 14px 3px rgba(150, 202, 255, 0.8);
-}
-
-/* The face is the container, so its own padding cannot be a share of it. */
-.jf-tile-years .jf-tile-face,
-.jf-tile-grades .jf-tile-face {
-  padding: 10% 11% 8%;
-}
-
-.jf-years-head {
-  display: flex;
-  align-items: center;
-  gap: 4cqw;
-  font-size: max(7.2cqw, 11px);
-  line-height: 1.15;
-}
-
-.jf-years-head small {
-  display: block;
-  font-size: max(5.8cqw, 10px);
-}
-
-.jf-years-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 13cqw;
-  height: 13cqw;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.jf-years-icon svg {
-  width: 6.6cqw;
-  height: 6.6cqw;
-}
-
-.jf .jf-years-value {
-  margin-top: 4.5cqw;
-  font-size: 10.5cqw;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.jf-years-value small,
-.jf-grades-value small {
-  font-size: max(6cqw, 10.5px);
-  letter-spacing: 0;
-}
-
-.jf-bars {
-  --foot: max(7cqw, 14px);
-  flex: 1;
-  display: flex;
-  align-items: stretch;
-  gap: 2.6cqw;
-  margin-top: 3cqw;
-}
-
-.jf-bar {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  text-align: center;
-}
-
-.jf-bar i {
-  display: block;
-  flex: none;
-  height: calc((100% - var(--foot)) * var(--share));
-  min-height: 3px;
-  border-radius: 5cqw;
-  background: linear-gradient(180deg, rgba(226, 240, 255, 0.95), rgba(158, 188, 222, 0.85));
-}
-
-.jf-bar i.is-now {
-  background: rgba(196, 218, 244, 0.42);
-}
-
-.jf-bar small {
-  height: var(--foot);
-  padding-top: 1.6cqw;
-  font-size: max(5cqw, 10px);
-  line-height: 1;
-}
-
-/* Too narrow for four digits a bar: 2024 becomes 24. */
-@container (max-width: 150px) {
-  .jf-bar small span {
-    display: none;
-  }
-}
-
-.jf-tile-grades .jf-tile-face {
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(74% 40% at 62% 0%, #1d0410 0%, rgba(40, 4, 14, 0) 100%),
-    linear-gradient(180deg, #7c1014 0%, #d8200c 34%, #e8380f 62%, #e0621c 100%);
-  box-shadow: inset 0 0 14px 3px rgba(255, 172, 150, 0.7);
-}
-
-.jf-grades-label {
-  font-size: max(7.2cqw, 11px);
-  line-height: 1.1;
-}
-
-.jf .jf-grades-value {
-  font-size: 17cqw;
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.jf-grades {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 2.6cqw 1.7cqw;
-  margin-top: auto;
-}
-
-.jf-grades span {
-  display: grid;
-  place-items: center;
-  height: 8.2cqw;
-  border-radius: 4cqw;
-  font-size: max(5cqw, 9px);
-  font-weight: 500;
-  line-height: 1;
-  color: #fff;
-  background: rgba(90, 8, 4, 0.28);
-}
-
-/* On the smallest phones a number would fill its cell; the shade stays. */
-@container (max-width: 100px) {
-  .jf-grades span {
-    font-size: 0;
-  }
-}
-
-.jf-grades span[data-level='1'] {
-  color: #7b1206;
-  background: rgba(255, 238, 230, 0.95);
-}
-
-.jf-grades span[data-level='2'] {
-  color: #6d1006;
-  background: rgba(255, 206, 188, 0.86);
-}
-
-.jf-grades span[data-level='3'] {
-  background: rgba(120, 14, 6, 0.55);
-}
-
-.jf-grades span[data-level='4'] {
-  background: rgba(90, 8, 4, 0.42);
-}
-
 /* ------------------------------------------------------------ the hills */
 
 .jf-hills {
-  margin-top: clamp(16px, 2.4vw, 26px);
   padding: clamp(14px, 4vw, 54px) clamp(12px, 5vw, 72px);
   border-radius: clamp(24px, 3vw, 34px);
   background: #5d9a55 url('/journals/hills.webp') 50% 46% / cover;
@@ -1424,7 +1238,7 @@
 .jf-grade-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: clamp(2px, 1vw, 10px);
+  gap: clamp(7px, 1vw, 12px);
   margin-top: clamp(16px, 2.4vw, 26px);
 }
 
@@ -1456,7 +1270,75 @@
   background: #fff;
 }
 
-.jf .jf-weather :is(button, select):focus-visible {
+/* A grade is a piece of its metal: it lifts under the pointer, a light runs
+   over it, and it sinks when pressed. */
+.jf .jf-grade-row .jf-medal {
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--metal-ink);
+  background: var(--metal);
+  box-shadow:
+    inset 0 0 0 1px var(--metal-edge),
+    inset 0 2px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -3px 5px -2px rgba(60, 40, 10, 0.24),
+    0 5px 12px -5px rgba(2, 22, 12, 0.6);
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1),
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.jf .jf-medal small {
+  font-weight: 500;
+}
+
+.jf .jf-medal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.75) 50%, transparent 64%);
+  transform: translateX(-101%);
+}
+
+.jf .jf-grade-row .jf-medal:hover {
+  background: var(--metal);
+}
+
+@media (hover: hover) {
+  .jf .jf-grade-row .jf-medal:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .jf .jf-medal:hover::after {
+    transform: translateX(101%);
+    transition: transform 0.55s ease;
+  }
+}
+
+.jf .jf-grade-row .jf-medal:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Once some are chosen, the rest step back. */
+.jf .is-chosen .jf-medal {
+  opacity: 0.74;
+}
+
+.jf .jf-grade-row .jf-medal[aria-pressed='true'] {
+  opacity: 1;
+  color: var(--metal-ink);
+  background: var(--metal);
+  box-shadow:
+    inset 0 0 0 1px var(--metal-edge),
+    inset 0 2px 1px rgba(255, 255, 255, 0.75),
+    0 0 0 var(--ring-gap, 2px) rgba(14, 58, 42, 0.95),
+    0 0 0 var(--ring, 4.5px) #fff,
+    0 8px 18px -4px rgba(2, 22, 12, 0.7);
+}
+
+.jf .jf-weather button:focus-visible {
   outline-color: #fff;
 }
 
@@ -1507,45 +1389,179 @@
   font-size: 0.85rem;
 }
 
-.jf-pick-box {
-  position: relative;
-  display: block;
-}
-
-.jf .jf-pick select {
+.jf .jf-pick-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   min-height: 44px;
-  padding: 9px 34px 9px 14px;
-  -webkit-appearance: none;
-  appearance: none;
-  border: 0;
+  padding: 9px 12px 9px 14px;
   border-radius: 12px;
+  text-align: left;
   font-size: 1rem;
-  color: #fff;
-  text-overflow: ellipsis;
   background: rgba(4, 30, 18, 0.42);
-  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.jf-pick option {
-  color: #1c1a1f;
-  background: #fff;
+.jf .jf-pick-box:hover,
+.jf .jf-pick-box[data-state='open'] {
+  background: rgba(4, 30, 18, 0.62);
 }
 
-.jf-pick svg {
-  position: absolute;
-  right: 11px;
-  top: 50%;
-  margin-top: -8px;
-  pointer-events: none;
+.jf-pick-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.jf .jf-clear {
+.jf-pick-icon {
+  display: grid;
+  flex: none;
+  transition: rotate 0.18s ease;
+}
+
+.jf-pick-box[data-state='open'] .jf-pick-icon {
+  rotate: 180deg;
+}
+
+/* The open list. Radix puts it at the end of the page, outside .jf. */
+.jf-menu {
+  z-index: 60;
+  min-width: max(var(--radix-select-trigger-width), 190px);
+  max-width: min(330px, var(--radix-select-content-available-width));
+  overflow: hidden;
+  border-radius: 18px;
+  font-family: var(--font-display);
+  color: #f3f8f3;
+  background: rgba(17, 50, 38, 0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 24px 48px -12px rgba(4, 24, 14, 0.6),
+    0 6px 14px rgba(4, 24, 14, 0.24);
+  transform-origin: var(--radix-select-content-transform-origin);
+  animation: jf-menu-in 0.16s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes jf-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.jf-menu-view {
+  max-height: min(318px, var(--radix-select-content-available-height));
+  padding: 6px;
+}
+
+/* Radix lays the rows out as a table, which would let a long name push the
+   list wider than the screen. */
+.jf-menu-view > div {
+  display: block !important;
+}
+
+.jf-menu-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 40px;
-  margin-top: 12px;
-  font-size: 0.95rem;
+  padding: 8px 38px 8px 12px;
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.97rem;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jf-menu-row[data-highlighted] {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.jf-menu-row[data-state='checked'] {
+  font-weight: 600;
+}
+
+.jf-menu-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(243, 248, 243, 0.72);
+}
+
+.jf-menu-tick {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  display: grid;
+  color: #b4f7a2;
+  transform: translateY(-50%);
+}
+
+/* Only a short thumb, only while the pointer is over the list. */
+.jf-menu-bar {
+  width: 12px;
+  padding: 10px 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.jf-menu-bar[data-state='visible'] {
+  animation: jf-menu-bar-in 0.15s ease;
+}
+
+@keyframes jf-menu-bar-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.jf-menu-thumb {
+  position: relative;
+  cursor: grab;
+}
+
+.jf-menu-thumb::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: calc(var(--at, 0) * (100% - 30px));
+  width: 4px;
+  height: 30px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: background-color 0.15s ease;
+}
+
+.jf-menu-bar:hover .jf-menu-thumb::before {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* While a list is open Radix hides the page's own scrollbar, and the whole
+   page would jump sideways by its width. It still cannot scroll meanwhile. */
+body[data-scroll-locked]:has(.jf) {
+  overflow: visible !important;
+  margin-right: 0 !important;
+}
+
+.jf .jf-toggles .jf-clear {
+  margin-left: auto;
+  padding-inline: 4px;
   text-decoration: underline;
   text-underline-offset: 4px;
+  background: none;
+  transition: opacity 0.15s ease;
+}
+
+.jf .jf-toggles .jf-clear[aria-disabled='true'] {
+  opacity: 0.55;
+  text-decoration: none;
+  cursor: default;
 }
 
 /* ------------------------------------------------------------ the sheets */
@@ -1565,15 +1581,6 @@
 
 .jf-desk.is-busy .jf-sheets {
   opacity: 0.45;
-}
-
-.jf .jf-new {
-  min-height: 180px;
-  padding: 20px;
-  border-radius: 26px;
-  font-weight: 500;
-  color: #5d5652;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='26' fill='none' stroke='%239d9692' stroke-width='3.2' stroke-dasharray='12 9'/%3E%3C/svg%3E");
 }
 
 .jf-sheet {
@@ -1609,40 +1616,40 @@
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.5;
+  color: var(--metal-ink);
+  background: var(--metal);
+  box-shadow: inset 0 0 0 1px var(--metal-edge);
 }
 
-.jf-tag-q1,
-.jf-tag-core-top {
-  color: #6b4e0a;
-  background: linear-gradient(135deg, #fdeeb8, #f3cf6b 45%, #e4b544);
-  box-shadow: inset 0 0 0 1px #d9a92f;
+/* The grades' metals, for the tags and for the buttons that pick a grade. */
+.jf-gold {
+  --metal-ink: #6b4e0a;
+  --metal: linear-gradient(135deg, #fdeeb8, #f3cf6b 45%, #e4b544);
+  --metal-edge: #d9a92f;
 }
 
-.jf-tag-q2,
-.jf-tag-core-a {
-  color: #414149;
-  background: linear-gradient(135deg, #f7f7f9, #dcdce1 45%, #c6c6cd);
-  box-shadow: inset 0 0 0 1px #b2b2bb;
+.jf-silver {
+  --metal-ink: #414149;
+  --metal: linear-gradient(135deg, #f7f7f9, #dcdce1 45%, #c6c6cd);
+  --metal-edge: #b2b2bb;
 }
 
-.jf-tag-q3,
-.jf-tag-core-b {
-  color: #532f10;
-  background: linear-gradient(135deg, #f7dcc2, #e7b487 45%, #d99a64);
-  box-shadow: inset 0 0 0 1px #c98a54;
+.jf-bronze {
+  --metal-ink: #532f10;
+  --metal: linear-gradient(135deg, #f7dcc2, #e7b487 45%, #d99a64);
+  --metal-edge: #c98a54;
 }
 
-.jf-tag-q4,
-.jf-tag-core-c {
-  color: #4a4136;
-  background: linear-gradient(135deg, #f3eee6, #ddd3c4 45%, #d0c4b1);
-  box-shadow: inset 0 0 0 1px #bbad97;
+.jf-stone {
+  --metal-ink: #4a4136;
+  --metal: linear-gradient(135deg, #f3eee6, #ddd3c4 45%, #d0c4b1);
+  --metal-edge: #bbad97;
 }
 
-.jf-tag-plain {
-  color: #3c4c69;
-  background: #e6edf9;
-  box-shadow: inset 0 0 0 1px #b9c9e6;
+.jf-plain {
+  --metal-ink: #3c4c69;
+  --metal: #e6edf9;
+  --metal-edge: #b9c9e6;
 }
 
 .jf-sheet-note {
@@ -2189,10 +2196,20 @@
 
 /* ------------------------------------------------------------ smaller screens */
 
+/* No room beside the glass for these two any more. */
+@media (max-width: 1280px) {
+  .jf-c-clarivate,
+  .jf-c-openalex {
+    display: none;
+  }
+}
+
 @media (max-width: 1180px) {
   .jf-c-rank,
-  .jf-c-fee,
-  .jf-c-radar,
+  .jf-c-match,
+  .jf-c-count,
+  .jf-c-cup,
+  .jf-c-logo,
   .jf-c-scopus {
     scale: 0.82;
   }
@@ -2201,16 +2218,12 @@
     left: 0.6%;
   }
 
-  .jf-c-fee {
+  .jf-c-match {
     right: 0;
   }
 }
 
 @media (max-width: 1000px) {
-  .jf-tiles {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .jf-picks {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2242,8 +2255,8 @@
   }
 
   .jf-c-moon,
-  .jf-c-doaj,
-  .jf-c-radar,
+  .jf-c-cup,
+  .jf-c-wait,
   .jf-coin {
     display: none;
   }
@@ -2269,10 +2282,17 @@
     font-size: 0.66rem;
   }
 
+  .jf-c-doaj {
+    left: 36%;
+    top: 134px;
+    padding: 8px 10px;
+    scale: 0.8;
+  }
+
   .jf-chip3-logo {
     left: 24px;
     bottom: auto;
-    top: -14px;
+    top: -5px;
     padding: 5px 7px;
   }
 
@@ -2283,43 +2303,60 @@
     scale: 1;
   }
 
-  .jf-c-fee {
+  .jf-c-match {
     right: 5%;
     top: auto;
-    bottom: 18px;
-    width: 128px;
+    bottom: 20px;
+    width: 146px;
     padding: 6px;
     scale: 1;
   }
 
-  .jf-c-fee-face {
-    height: 88px;
-    padding: 12px;
+  .jf-c-match-face {
+    padding: 9px 11px 10px;
   }
 
-  .jf-c-fee-face strong {
-    font-size: 1.7rem;
+  .jf-c-match-face span {
+    font-size: 0.7rem;
   }
 
-  .jf-c-fee-face i {
+  .jf-c-match-face strong {
+    font-size: 1.06rem;
+  }
+
+  .jf .jf-c-match ul {
+    padding: 7px 5px 3px;
+  }
+
+  .jf-c-match li {
+    gap: 6px;
+    padding: 1px 0;
+    font-size: 0.72rem;
+  }
+
+  .jf-c-match li:last-child {
     display: none;
   }
 
-  .jf-chip3-blue {
-    right: auto;
-    left: -18px;
-    bottom: -8px;
-  }
-
-  .jf-c-wait {
+  .jf-c-count {
     left: 5%;
     bottom: 26px;
-    width: 150px;
-    padding: 11px;
+    width: 148px;
+    padding: 12px;
   }
 
-  .jf-c-wait svg {
-    width: 46px;
+  .jf-c-count strong {
+    font-size: 1.6rem;
+  }
+
+  .jf-c-count span {
+    margin: 3px 0 8px;
+    font-size: 0.72rem;
+  }
+
+  .jf-c-count i {
+    padding-inline: 5px;
+    font-size: 0.66rem;
   }
 
   .jf-c-sheet {
@@ -2351,12 +2388,18 @@
 }
 
 @media (max-width: 640px) {
+  /* On its own line whatever the number, so the card keeps its height. */
+  .jf .jf-weather-count {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .jf-inputs {
     grid-template-columns: 1fr;
   }
 
-  .jf-textarea {
-    min-height: 148px;
+  .jf-field {
+    min-height: 156px;
   }
 
   .jf .jf-drop {
@@ -2377,17 +2420,13 @@
     padding-right: 48px;
   }
 
-  .jf-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
-
-  .jf .jf-example {
-    min-height: 40px;
+  .jf-glass {
+    --box-foot: calc(clamp(18px, 3.4vw, 30px) + 62px);
   }
 
   .jf .jf-submit {
-    min-height: 54px;
+    flex: 1;
+    height: 48px;
   }
 
   .jf-weather-top {
@@ -2400,6 +2439,8 @@
   }
 
   .jf .jf-grade-row button {
+    --ring-gap: 1px;
+    --ring: 3px;
     flex-direction: column;
     align-items: center;
     padding: 7px 2px;
@@ -2440,10 +2481,6 @@
 
   .jf-picks .jf-pick:nth-child(odd):last-child {
     grid-column: span 2;
-  }
-
-  .jf .jf-new {
-    min-height: 92px;
   }
 
   .jf-sheet {
@@ -2500,21 +2537,22 @@
   .jf-source-logo {
     height: 44px;
   }
-
-  .jf-tile figcaption {
-    font-size: 0.8rem;
-  }
 }
 
 @media (pointer: coarse) {
-  .jf .jf-example,
   .jf .jf-toggles button {
     min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .jf .jf-medal::after {
+    display: none;
+  }
+
   .jf-card3,
+  .jf-menu,
+  .jf-box.is-wide,
   .jf-scan-card.is-running .jf-scan-row {
     animation: none;
   }

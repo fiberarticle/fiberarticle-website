@@ -1,8 +1,9 @@
 import { useId, useState } from 'react'
-import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from 'lucide-react'
 
+import Pick from './Pick.jsx'
 import { SUBJECTS } from './subjects.js'
-import { number } from './format.js'
+import { metal, number } from './format.js'
 
 export const NO_FILTERS = {
   grades: [],
@@ -20,26 +21,6 @@ export function countFilters(filters) {
   return Object.entries(filters).filter(([, value]) => (Array.isArray(value) ? value.length : value)).length
 }
 
-function Pick({ label, value, onChange, options, any }) {
-  const id = useId()
-  return (
-    <div className="jf-pick">
-      <label htmlFor={id}>{label}</label>
-      <span className="jf-pick-box">
-        <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
-          <option value="">{any}</option>
-          {options.map(([key, text]) => (
-            <option key={key} value={key}>
-              {text}
-            </option>
-          ))}
-        </select>
-        <ChevronDown size={16} aria-hidden="true" />
-      </span>
-    </div>
-  )
-}
-
 /** The glass card over the hills. The grade row and every filter ask the
     finder again; the counts beside each grade already respect the others. */
 export default function FilterBar({ kind, answer, filters, onFilters, sort, onSort, busy, month }) {
@@ -49,6 +30,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
   const grades = journal ? ['Q1', 'Q2', 'Q3', 'Q4'] : ['A*', 'A', 'B', 'C']
   const set = (change) => onFilters({ ...filters, ...change })
   const active = countFilters({ ...filters, grades: [] })
+  const filtered = active > 0 || filters.grades.length > 0
   const year = new Date().getFullYear()
 
   function toggleGrade(grade) {
@@ -88,7 +70,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
           </div>
         </div>
 
-        <div className="jf-grade-row" role="group" aria-label={journal ? 'Quartile' : 'Conference rank'}>
+        <div className={`jf-grade-row${filters.grades.length ? ' is-chosen' : ''}`} role="group" aria-label={journal ? 'Quartile' : 'Conference rank'}>
           <button type="button" aria-pressed={!filters.grades.length} onClick={() => set({ grades: [] })}>
             All
             <small>{number(answer.grades.all)}</small>
@@ -97,6 +79,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
             <button
               key={grade}
               type="button"
+              className={`jf-medal jf-${metal(grade)}`}
               aria-pressed={filters.grades.includes(grade)}
               onClick={() => toggleGrade(grade)}
             >
@@ -137,6 +120,16 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
                 </button>
               </>
             ) : null}
+            {/* Always here, only paler with nothing to clear, so the card never
+                changes its height. */}
+            <button
+              type="button"
+              className="jf-clear"
+              aria-disabled={!filtered}
+              onClick={() => filtered && onFilters(NO_FILTERS)}
+            >
+              Clear all filters
+            </button>
           </div>
 
           <div className="jf-picks">
@@ -181,7 +174,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
                 value={filters.publisher}
                 onChange={(value) => set({ publisher: value })}
                 any="Any"
-                options={answer.publishers.map((p) => [p.name, `${p.name} (${p.count})`])}
+                options={answer.publishers.map((p) => [p.name, p.name, p.count])}
               />
             ) : null}
             <Pick
@@ -192,12 +185,6 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
               options={[0, 1, 2, 3, 4].map((ago) => [String(year - ago), String(year - ago)])}
             />
           </div>
-
-          {active || filters.grades.length ? (
-            <button type="button" className="jf-clear" onClick={() => onFilters(NO_FILTERS)}>
-              Clear all filters
-            </button>
-          ) : null}
         </div>
       </div>
     </div>

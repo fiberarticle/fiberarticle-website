@@ -1,30 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { Button } from '@radix-ui/themes'
 import { ArrowRight, Check, FileText, FileUp, LoaderCircle, X } from 'lucide-react'
 
 import Room from './Room.jsx'
-import { MAX_TEXT } from './api.js'
+import TextBox from './TextBox.jsx'
 import { ACCEPT, FileError, readPaper } from './readFile.js'
-
-const EXAMPLES = [
-  {
-    label: 'Fly ash concrete',
-    text: 'Compressive strength and durability of concrete made with fly ash and recycled coarse aggregate, tested after 28 and 90 days of curing. We measured water absorption, chloride penetration and splitting tensile strength for five mixes, and used scanning electron microscopy to explain the change in strength.',
-  },
-  {
-    label: 'Digital payments in rural India',
-    text: 'How UPI and mobile wallets change the savings and spending of rural households in India, from a survey of 600 families and a regression model. We look at income, education, trust and smartphone access, and find which of them decide if a family adopts digital payments.',
-  },
-  {
-    label: 'Cancer scans with deep learning',
-    text: 'A deep learning model that finds breast cancer in mammography images, compared with the reading of radiologists on a public dataset. We use transfer learning with a convolutional neural network, and report sensitivity, specificity and heat maps that show where the tumour is.',
-  },
-]
 
 export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy, error, onSubmit }) {
   const fieldId = useId()
   const errorId = useId()
   const picker = useRef(null)
   const [over, setOver] = useState(false)
+  const [wide, setWide] = useState(false)
   const [reading, setReading] = useState(false)
   const [fileError, setFileError] = useState('')
   const latest = useRef(0)
@@ -69,6 +56,12 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
   const problem = fileError || error
   const what = kind === 'conference' ? 'conferences' : 'journals'
 
+  // The message under the box must be in sight, so an opened box closes.
+  function send() {
+    setWide(false)
+    onSubmit()
+  }
+
   return (
     <section className="jf-hero" aria-label="Search">
       <Room />
@@ -79,7 +72,7 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
           className={`jf-glass${over ? ' is-over' : ''}`}
           onSubmit={(event) => {
             event.preventDefault()
-            onSubmit()
+            send()
           }}
           onDragOver={(event) => {
             event.preventDefault()
@@ -90,13 +83,13 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
           }}
           onDrop={drop}
         >
-          <h1 className="jf-title">Find the right journal for your paper</h1>
+          <h1 className="jf-title">Find the right journals for your manuscript</h1>
           <p className="jf-lead">
-            Tell us what you studied. We match it with real journals and conferences and show the quartile, Scopus
-            status and author fee of each one. Free, with no sign up.
+            Tell us what you have researched. We match it with real journals and conferences and show the quartile,
+            Scopus status and author fee of each one. Free, with no sign up.
           </p>
 
-          <fieldset className="jf-kind">
+          <fieldset className="jf-kind" inert={wide ? '' : undefined}>
             <legend className="jf-hidden">What are you looking for?</legend>
             {[
               ['journal', 'Journals'],
@@ -110,28 +103,16 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
           </fieldset>
 
           <div className="jf-inputs">
-            <div className="jf-field">
-              <label className="jf-hidden" htmlFor={fieldId}>
-                Your topic, title or abstract
-              </label>
-              {/* ph-no-capture keeps an unpublished abstract out of session replay. */}
-              <textarea
-                id={fieldId}
-                className="jf-textarea ph-no-capture"
-                value={text}
-                maxLength={MAX_TEXT}
-                placeholder="Describe your study in a few lines, or paste your title and abstract"
-                aria-describedby={problem ? errorId : undefined}
-                aria-invalid={Boolean(problem) || undefined}
-                onChange={(event) => onText(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-                    event.preventDefault()
-                    onSubmit()
-                  }
-                }}
-              />
-            </div>
+            <TextBox
+              id={fieldId}
+              value={text}
+              onChange={onText}
+              problem={problem}
+              problemId={errorId}
+              wide={wide}
+              onWide={setWide}
+              onSubmit={send}
+            />
 
             <input
               ref={picker}
@@ -152,7 +133,7 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
                 <span className="jf-drop-note">
                   <Check size={14} aria-hidden="true" /> Read on your device
                 </span>
-                <button type="button" className="jf-drop-remove" onClick={forget} aria-label="Remove this paper">
+                <button type="button" className="jf-drop-remove" onClick={forget} aria-label="Remove this file">
                   <X size={16} aria-hidden="true" />
                 </button>
               </div>
@@ -161,6 +142,7 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
                 type="button"
                 className="jf-drop"
                 disabled={reading}
+                inert={wide ? '' : undefined}
                 onClick={() => picker.current?.click()}
               >
                 {reading ? (
@@ -170,11 +152,11 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
                 )}
                 <span className="jf-drop-name">
                   {reading ? (
-                    'Reading your paper'
+                    'Reading your file'
                   ) : (
                     <>
-                      <span className="jf-when-mouse">Drop your paper here</span>
-                      <span className="jf-when-touch">Add your paper</span>
+                      <span className="jf-when-mouse">Drop your file here</span>
+                      <span className="jf-when-touch">Add your file</span>
                     </>
                   )}
                 </span>
@@ -188,28 +170,19 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
           </p>
 
           <div className="jf-actions">
-            <div className="jf-examples">
-              <span className="jf-examples-label">Try one:</span>
-              {EXAMPLES.map((example) => (
-                <button
-                  key={example.label}
-                  type="button"
-                  className="jf-example"
-                  onClick={() => {
-                    onPaper(null)
-                    setFileError('')
-                    onText(example.text)
-                  }}
-                >
-                  {example.label}
-                </button>
-              ))}
-            </div>
-            <button type="submit" className="jf-submit" disabled={busy || reading}>
-              {busy ? <LoaderCircle className="jf-spin" size={18} aria-hidden="true" /> : null}
+            <Button
+              type="submit"
+              className="jf-submit"
+              variant="classic"
+              color="green"
+              size="3"
+              radius="large"
+              loading={busy}
+              disabled={busy || reading}
+            >
               Find {what}
-              {busy ? null : <ArrowRight size={18} aria-hidden="true" />}
-            </button>
+              <ArrowRight size={18} aria-hidden="true" />
+            </Button>
           </div>
         </form>
       </div>
