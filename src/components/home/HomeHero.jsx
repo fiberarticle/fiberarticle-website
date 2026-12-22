@@ -79,11 +79,11 @@ export default function HomeHero() {
           publication-ready manuscripts.
         </p>
         <div className="home-hero-actions">
-          {/* The same green Radix "classic" button as Get started at the
+          {/* The same green Radix "classic" button as Get Started at the
               bottom of the page. */}
           <Button asChild variant="classic" color="green" size="3" radius="large">
             <a href={APP_URL}>
-              Get Fiberarticle
+              Get Started
               <Chevrons />
             </a>
           </Button>

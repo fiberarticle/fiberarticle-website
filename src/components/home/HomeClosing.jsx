@@ -82,7 +82,7 @@ export default function HomeClosing() {
                 green. */}
             <Button asChild variant="classic" color="green" size="3" radius="large">
               <a href={APP_URL}>
-                Get started
+                Get Started
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M3 4.5 L13.4 12 L3 19.5 L3 14.6 L6.6 12 L3 9.4 Z" />
                   <path d="M11.6 4.5 L22 12 L11.6 19.5 L11.6 14.6 L15.2 12 L11.6 9.4 Z" />
