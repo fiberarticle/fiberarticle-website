@@ -15,10 +15,12 @@ import { useModule } from './lib/lazy.js'
 import {
   BLOG_INDEX_KEY,
   BLOG_POST_KEY,
+  JOURNALS_KEY,
   LEGAL_KEY,
   NOT_FOUND_KEY,
   loadBlogIndex,
   loadBlogPost,
+  loadJournals,
   loadLegal,
   loadNotFound,
   surfaceFor,
@@ -118,6 +120,14 @@ function LegalRoute({ slug }) {
   return <Page slug={slug} />
 }
 
+/* The free journal finder. Split out like the blog, and prerendered. */
+function JournalsPage() {
+  const { mod, error } = useModule(JOURNALS_KEY, loadJournals)
+  if (!mod) return <PaperLoading error={error} />
+  const Page = mod.default
+  return <Page />
+}
+
 function BlogPostPage() {
   const { slug } = useParams()
   const known = Boolean(POSTS_BY_SLUG[slug])
@@ -138,6 +148,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/journals-finder" element={<JournalsPage />} />
         <Route path="/blogs" element={<BlogIndexPage />} />
         <Route path="/blogs/:slug" element={<BlogPostPage />} />
         {LEGAL_META.map((page) => (

@@ -9,6 +9,7 @@ export default {
   blurb:
     'Why UGC discontinued the CARE list, what its suggestive parameters ask, and how to check a journal yourself without a list.',
   date: '2026-10-21',
+  updated: '2026-12-23',
   minutes: 9,
   keywords: [
     'UGC CARE list',

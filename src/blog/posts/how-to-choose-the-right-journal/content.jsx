@@ -195,7 +195,7 @@ export default {
           ],
           tone: 'green',
         },
-        'Publishers also offer journal finders. You paste in your title and abstract, and tools such as Elsevier JournalFinder and the Springer Nature Journal Suggester suggest matching journals from their own lists. They only recommend journals from their own publisher, so use them for ideas, not as the final word.',
+        'Publishers also offer journal finders. You paste in your title and abstract, and tools such as Elsevier JournalFinder and the Springer Nature Journal Suggester suggest matching journals from their own lists. They only recommend journals from their own publisher, so use them for ideas, not as the final word. Our own free [journal finder](/journals-finder/) looks across publishers and shows the quartile, Scopus status and author fee beside each match.',
       ],
     },
     {
@@ -245,7 +245,7 @@ export default {
     },
     {
       q: 'Can Fiberarticle choose a journal for me?',
-      a: 'No. It does not recommend journals or submit papers. It shows the Scimago quartile of the journals behind the papers it finds and can filter a search by quartile, which helps you see where strong work on your topic is published.',
+      a: 'It can suggest, but the choice is yours. The free [journal finder](/journals-finder/) takes your abstract and lists journals and conferences that print similar work, with quartile, Scopus status and author fee. It does not submit papers. In the app, you can also filter a paper search by quartile to see where strong work on your topic is published.',
     },
   ],
 

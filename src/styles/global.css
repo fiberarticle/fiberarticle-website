@@ -1612,6 +1612,21 @@ h3 {
   color: var(--white);
 }
 
+/* One link has a shorter name for phones, where three have to share the bar. */
+.nav-label-short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .nav-label-long {
+    display: none;
+  }
+
+  .nav-label-short {
+    display: inline;
+  }
+}
+
 .nav-link-active::after {
   content: '';
   position: absolute;

@@ -12,11 +12,13 @@ export const loadBlogIndex = () => import('./blog/BlogIndex.jsx')
 export const loadBlogPost = () => import('./blog/BlogPost.jsx')
 export const loadNotFound = () => import('./blog/NotFound.jsx')
 export const loadLegal = () => import('./legal/LegalPage.jsx')
+export const loadJournals = () => import('./journals/JournalsFinder.jsx')
 
 export const BLOG_INDEX_KEY = 'page:blog-index'
 export const BLOG_POST_KEY = 'page:blog-post'
 export const NOT_FOUND_KEY = 'page:not-found'
 export const LEGAL_KEY = 'page:legal'
+export const JOURNALS_KEY = 'page:journals'
 
 export function postKey(slug) {
   return `post:${slug}`
@@ -37,6 +39,7 @@ export function classify(pathname) {
 
   if (path === '/') return { kind: 'home' }
   if (path === '/pricing') return { kind: 'pricing' }
+  if (path === '/journals-finder') return { kind: 'journals' }
   if (path === '/blogs') return { kind: 'blogs' }
 
   const match = path.match(/^\/blogs\/([a-z0-9-]+)$/)
@@ -48,9 +51,11 @@ export function classify(pathname) {
   return { kind: 'missing' }
 }
 
-/** Blog and policy pages sit on paper; everything else keeps the dark site. */
+/** Blog and policy pages sit on paper, the journal finder on plain light grey;
+    everything else keeps the dark site. */
 export function surfaceFor(pathname) {
   const { kind } = classify(pathname)
+  if (kind === 'journals') return 'light'
   return kind === 'blogs' || kind === 'post' || kind === 'legal' || kind === 'missing'
     ? 'paper'
     : 'dark'
@@ -70,6 +75,10 @@ export function preloadForPath(pathname) {
       preloadModule(postKey(route.slug), POSTS_BY_SLUG[route.slug].load),
       ...relatedPosts(route.slug, 3).map(preloadHero),
     ])
+  }
+
+  if (route.kind === 'journals') {
+    return preloadModule(JOURNALS_KEY, loadJournals)
   }
 
   if (route.kind === 'legal') {
@@ -93,6 +102,7 @@ export function publicRoutes() {
   return [
     { path: '/', prerender: false, priority: '1.0' },
     { path: '/pricing/', prerender: false, priority: '0.8' },
+    { path: '/journals-finder/', prerender: true, priority: '0.9' },
     { path: '/blogs/', prerender: true, priority: '0.9' },
     ...POSTS.map((post) => ({
       path: postPath(post.slug),

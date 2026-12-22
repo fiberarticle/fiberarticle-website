@@ -9,6 +9,7 @@ export default {
   blurb:
     'Scope, indexing, quartiles and fees, and the warning signs of predatory journals that promise publication in seven days.',
   date: '2025-11-18',
+  updated: '2026-12-23',
   minutes: 9,
   keywords: [
     'how to choose a journal',

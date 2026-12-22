@@ -145,6 +145,12 @@ export const LEGAL_CONTENT = [
         ],
       },
       {
+        title: 'The free journal finder',
+        body: [
+          'The journal finder on this website works without an account. If you add a PDF or Word file, it is read inside your browser and is not uploaded. The text in the box is sent to our server, matched once with our list of journals, and then dropped. We do not save it, write it in our logs, send it to an AI model or pass it to anyone, and it is hidden from session recordings. To stop misuse, the server keeps a scrambled form of your IP address in memory for a short time.',
+        ],
+      },
+      {
         title: 'How the AI sees your work',
         body: [
           'To answer a question or write a draft, Fiberarticle sends your text and the relevant parts of papers to an AI model. That model is the one you choose in Settings: Fiberarticle AI (run through our AI provider), a provider you connect with your own key, or a model running on your own machine. If you add your own key, we store it encrypted and use it only for your requests.',

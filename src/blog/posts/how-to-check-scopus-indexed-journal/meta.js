@@ -9,6 +9,7 @@ export default {
   blurb:
     'How to check a journal on Scopus by ISSN, read its coverage years, and spot discontinued, hijacked and fake Scopus journals.',
   date: '2026-10-22',
+  updated: '2026-12-23',
   minutes: 11,
   keywords: [
     'how to check Scopus indexed journal',

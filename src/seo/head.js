@@ -3,6 +3,7 @@ import { POSTS, POSTS_BY_SLUG, postPath } from '../blog/registry.js'
 import { TOPICS_BY_ID } from '../blog/topics.js'
 import { postText, stripInline, wordCount } from '../blog/text.js'
 import { LEGAL_META_BY_SLUG, legalPath } from '../legal/meta.js'
+import { FAQ } from '../journals/faq.js'
 
 /**
  * The <head> of every page, described as plain data. The same description is
@@ -78,6 +79,56 @@ function pricingHead() {
       type: 'website',
       url,
     },
+  }
+}
+
+function journalsHead() {
+  const url = absolute('/journals-finder/')
+  const title = 'Free Journal Finder: Scopus and Q1 to Q4 Journals | Fiberarticle'
+  const description =
+    'Paste your abstract or add your paper and get matching journals and conferences, with quartile, Scopus status, author fee and waiting time. Free, no sign up.'
+
+  return {
+    title,
+    description,
+    canonical: url,
+    og: {
+      title: 'Free Journal and Conference Finder',
+      description,
+      type: 'website',
+      url,
+      image: `${ORIGIN}/journals/og.jpg`,
+      imageAlt: 'The Fiberarticle journal finder: a glass search box with cards for quartile, Scopus status and author fee floating around it',
+    },
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Fiberarticle Journal Finder',
+        url,
+        description,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        inLanguage: 'en-IN',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+        publisher: ORGANIZATION,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+      breadcrumbs([
+        ['Home', '/'],
+        ['Journal finder', '/journals-finder/'],
+      ]),
+    ],
   }
 }
 
@@ -232,6 +283,7 @@ export function headFor(pathname, content) {
   const route = classify(pathname)
   if (route.kind === 'home') return homeHead()
   if (route.kind === 'pricing') return pricingHead()
+  if (route.kind === 'journals') return journalsHead()
   if (route.kind === 'blogs') return blogIndexHead()
   if (route.kind === 'post') return postHead(route.slug, content)
   if (route.kind === 'legal') return legalHead(route.slug)

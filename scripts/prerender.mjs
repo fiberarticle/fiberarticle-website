@@ -17,11 +17,11 @@
  *
  * It also writes 404.html (the safety net for any other address, which the
  * router turns into the right page or the "slipped off the table" page),
- * sitemap.xml and robots.txt, and refuses to finish if any blog page carries
+ * sitemap.xml and robots.txt, and refuses to finish if any rendered page carries
  * an em dash, an en dash or an emoji.
  */
 
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -65,12 +65,24 @@ function checkStyle(path, html) {
   if (problems.length) fail(`${path} contains ${problems.join(' and ')}.`)
 }
 
+/* The journal finder's styles are split out with its code. Its page arrives
+   already drawn, so the sheet has to be linked in the HTML or the page would
+   first show without any styling. */
+const finderStyles = readdirSync(join(dist, 'assets')).filter((name) => /^JournalsFinder-.*\.css$/.test(name))
+if (finderStyles.length !== 1) fail(`expected one JournalsFinder stylesheet, found ${finderStyles.length}.`)
+
 function page(pathname, { body = '', content } = {}) {
   const head = headToHtml(headFor(pathname, content))
   const surface = surfaceFor(pathname)
   return template
     .replace(HEAD, `<!--head-start-->\n    ${head}\n    <!--head-end-->`)
-    .replace(HTML_TAG, surface === 'paper' ? '<html lang="en" class="dark" data-surface="paper">' : HTML_TAG)
+    .replace(HTML_TAG, surface === 'dark' ? HTML_TAG : `<html lang="en" class="dark" data-surface="${surface}">`)
+    .replace(
+      '</head>',
+      classify(pathname).kind === 'journals'
+        ? `  <link rel="stylesheet" crossorigin href="/assets/${finderStyles[0]}">\n  </head>`
+        : '</head>',
+    )
     .replace(ROOT, `<div id="root">${body}</div>`)
 }
 

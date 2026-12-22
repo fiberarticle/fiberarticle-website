@@ -25,6 +25,7 @@ export function Brand({ height = 30, style = {} }) {
 const LINKS = [
   { to: '/pricing/', label: 'Pricing', kinds: ['pricing'] },
   { to: '/blogs/', label: 'Blogs', kinds: ['blogs', 'post'] },
+  { to: '/journals-finder/', label: 'Journal finder', short: 'Finder', kinds: ['journals'] },
 ]
 
 export default function Navbar() {
@@ -36,8 +37,8 @@ export default function Navbar() {
   const current = classify(pathname).kind
   const onPaper = surfaceFor(pathname) === 'paper'
   const onHome = current === 'home'
-  // The pricing page is white from top to bottom, so the bar stays light.
-  const onPricing = current === 'pricing'
+  // These pages are light from top to bottom, so the bar stays light too.
+  const onLight = current === 'pricing' || current === 'journals'
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,8 +54,8 @@ export default function Navbar() {
   const classes = ['navbar']
   if (scrolled) classes.push('navbar-scrolled')
   if (onPaper) classes.push('navbar-on-paper')
-  if (onHome || onPricing) classes.push('navbar-home')
-  if ((onHome && overLight) || onPricing) classes.push('navbar-light')
+  if (onHome || onLight) classes.push('navbar-home')
+  if ((onHome && overLight) || onLight) classes.push('navbar-light')
 
   return (
     <>
@@ -76,7 +77,14 @@ export default function Navbar() {
                   to={link.to}
                   aria-current={active ? 'page' : undefined}
                 >
-                  {link.label}
+                  {link.short ? (
+                    <>
+                      <span className="nav-label-long">{link.label}</span>
+                      <span className="nav-label-short">{link.short}</span>
+                    </>
+                  ) : (
+                    link.label
+                  )}
                 </Link>
               )
             })}
