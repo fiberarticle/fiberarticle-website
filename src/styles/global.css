@@ -1612,21 +1612,6 @@ h3 {
   color: var(--white);
 }
 
-/* One link has a shorter name for phones, where three have to share the bar. */
-.nav-label-short {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .nav-label-long {
-    display: none;
-  }
-
-  .nav-label-short {
-    display: inline;
-  }
-}
-
 .nav-link-active::after {
   content: '';
   position: absolute;
@@ -1680,17 +1665,26 @@ h3 {
   }
 }
 
-/* On the narrowest phones the logo, both links and the button cannot share
-   one line with the name spelled out, so the logo mark stands alone. The link
-   keeps its accessible name either way. */
-@media (max-width: 479px) {
+/* With three links spelled out, the logo mark stands alone on phones. The link
+   home keeps its accessible name either way. */
+@media (max-width: 559px) {
   .brand-word {
     display: none;
   }
 
-  /* A slimmer button and tighter gaps keep the two outer columns equal on
-     a phone, so the links stay on the true centre instead of being nudged
-     right by a button wider than its share. */
+  .navbar-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nav-center {
+    justify-content: center;
+  }
+}
+
+/* A slimmer button without its arrows, smaller links and tighter gaps, so
+   every name is shown in full. The links take the middle of what is left
+   between the logo and the button. */
+@media (max-width: 479px) {
   .navbar-inner {
     column-gap: 8px;
   }
@@ -1699,10 +1693,52 @@ h3 {
     gap: 14px;
   }
 
+  .nav-link {
+    font-size: 0.875rem;
+  }
+
   .navbar .nav-cta {
     padding-left: 10px;
     padding-right: 10px;
-    gap: 4px;
+  }
+
+  .navbar .nav-cta svg {
+    display: none;
+  }
+}
+
+@media (max-width: 379px) {
+  .navbar-inner {
+    width: calc(100% - 16px);
+    column-gap: 6px;
+  }
+
+  .nav-center {
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 339px) {
+  .navbar-inner {
+    padding: 0 7px;
+  }
+
+  .nav-center {
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 0.78125rem;
+  }
+
+  .navbar .nav-cta {
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 0.78125rem;
   }
 }
 
@@ -1710,14 +1746,6 @@ h3 {
    width instead of letting it spill past the end of the bar. */
 .navbar .nav-cta {
   white-space: nowrap;
-}
-
-/* The smallest phones (320 wide) drop the arrows from the button, which is
-   what lets the links keep to the centre there too. */
-@media (max-width: 359px) {
-  .navbar .nav-cta svg {
-    display: none;
-  }
 }
 
 /* ------------------------------------------------------------

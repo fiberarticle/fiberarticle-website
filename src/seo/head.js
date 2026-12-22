@@ -126,7 +126,7 @@ function journalsHead() {
       },
       breadcrumbs([
         ['Home', '/'],
-        ['Journal finder', '/journals-finder/'],
+        ['Journal Finder', '/journals-finder/'],
       ]),
     ],
   }

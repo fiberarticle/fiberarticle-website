@@ -25,7 +25,7 @@ export function Brand({ height = 30, style = {} }) {
 const LINKS = [
   { to: '/pricing/', label: 'Pricing', kinds: ['pricing'] },
   { to: '/blogs/', label: 'Blogs', kinds: ['blogs', 'post'] },
-  { to: '/journals-finder/', label: 'Journal finder', short: 'Finder', kinds: ['journals'] },
+  { to: '/journals-finder/', label: 'Journal Finder', kinds: ['journals'] },
 ]
 
 export default function Navbar() {
@@ -77,14 +77,7 @@ export default function Navbar() {
                   to={link.to}
                   aria-current={active ? 'page' : undefined}
                 >
-                  {link.short ? (
-                    <>
-                      <span className="nav-label-long">{link.label}</span>
-                      <span className="nav-label-short">{link.short}</span>
-                    </>
-                  ) : (
-                    link.label
-                  )}
+                  {link.label}
                 </Link>
               )
             })}

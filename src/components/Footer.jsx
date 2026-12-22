@@ -11,7 +11,7 @@ const COLUMNS = [
   {
     title: 'Product',
     links: [
-      { to: '/journals-finder/', label: 'Journal finder' },
+      { to: '/journals-finder/', label: 'Journal Finder' },
       { to: '/pricing/', label: 'Pricing' },
       { to: '/blogs/', label: 'Blogs' },
       { href: APP_URL, label: 'Sign up' },
