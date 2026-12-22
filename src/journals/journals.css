@@ -241,17 +241,6 @@
     -5px 5px 0 -1px rgba(203, 188, 194, 0.85),
     0 34px 44px -14px rgba(108, 72, 88, 0.36);
   transform: var(--pose);
-  animation: jf-drift 9s ease-in-out infinite alternate;
-  animation-delay: var(--late, 0s);
-}
-
-@keyframes jf-drift {
-  from {
-    transform: var(--pose);
-  }
-  to {
-    transform: translateY(-12px) var(--pose);
-  }
 }
 
 .jf-chip3 {
@@ -319,7 +308,6 @@
   border-radius: 6px;
   filter: drop-shadow(0 20px 16px rgba(140, 92, 20, 0.3));
   --pose: rotateY(38deg);
-  --late: -4s;
 }
 
 .jf-c-count {
@@ -329,7 +317,6 @@
   padding: 18px 18px 16px;
   background: linear-gradient(150deg, #fff, #f8efec);
   --pose: rotateY(36deg) rotateX(-6deg) rotateZ(-2deg);
-  --late: -2.5s;
 }
 
 .jf-c-count strong {
@@ -366,7 +353,6 @@
   width: 206px;
   padding: 9px;
   --pose: rotateY(-36deg) rotateX(-2deg);
-  --late: -6s;
 }
 
 .jf-c-match-face {
@@ -413,14 +399,12 @@
   right: 12.4%;
   top: 33.5%;
   --pose: rotateY(-28deg) rotateX(8deg);
-  --late: -3.5s;
 }
 
 .jf-c-openalex {
   left: 10.6%;
   top: 53%;
   --pose: rotateY(30deg) rotateX(-4deg);
-  --late: -5.5s;
 }
 
 .jf-c-cup {
@@ -431,7 +415,6 @@
   gap: 8px;
   padding: 11px 18px 11px 12px;
   --pose: rotateY(-34deg) rotateX(-8deg) rotateZ(2deg);
-  --late: -8s;
 }
 
 .jf-c-cup svg {
@@ -459,7 +442,6 @@
   top: 15%;
   padding: 18px 20px 14px;
   --pose: rotateY(-40deg);
-  --late: -1s;
 }
 
 .jf-c-scopus span {
@@ -479,7 +461,6 @@
   padding: 18px;
   background: linear-gradient(150deg, #cfe9fb, #fff 72%);
   --pose: rotateX(56deg) rotateZ(-13deg);
-  --late: -3s;
 }
 
 .jf-c-sheet b,
@@ -510,7 +491,6 @@
   width: 186px;
   padding: 14px;
   --pose: rotateX(58deg) rotateZ(9deg);
-  --late: -5s;
 }
 
 .jf-c-wait svg {
@@ -595,7 +575,6 @@
   left: 16.5%;
   top: 13%;
   --pose: rotateY(24deg) rotateX(12deg);
-  --late: -7s;
 }
 
 /* ------------------------------------------------------------ the glass */
@@ -2243,15 +2222,11 @@ body[data-scroll-locked]:has(.jf) {
 }
 
 /* On a phone the room keeps to the space above and below the glass, with
-   fewer cards, and holds still: it saves battery and keeps typing smooth. */
+   fewer cards. */
 @media (max-width: 860px) {
   .jf-hero {
     min-height: 0;
     padding: 190px 0 150px;
-  }
-
-  .jf-card3 {
-    animation: none;
   }
 
   .jf-c-moon,
@@ -2550,7 +2525,6 @@ body[data-scroll-locked]:has(.jf) {
     display: none;
   }
 
-  .jf-card3,
   .jf-menu,
   .jf-box.is-wide,
   .jf-scan-card.is-running .jf-scan-row {
