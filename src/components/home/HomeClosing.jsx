@@ -70,9 +70,12 @@ export default function HomeClosing() {
         <div className="home-closing-copy">
           <h2 className="home-closing-title">Your idea deserves to reach the world</h2>
           <p className="home-closing-lede">
-            Research can feel lonely: hundreds of papers, long nights, a deadline
-            that won’t move. Fiberarticle works beside you, finding, reading and
-            writing with you, so you reach the finish line sooner and prouder.
+            Research can often feel overwhelming, with hundreds of papers to go
+            through, long hours of experiments, and deadlines to meet. Fiberarticle
+            AI agents work alongside you throughout the research process, helping
+            you study relevant papers, understand existing research and results,
+            and write your manuscript more efficiently, so you can complete your
+            research sooner and with greater confidence.
           </p>
           <div className="home-closing-actions">
             {/* The same Radix "classic" button as Sign up in the navbar, in
