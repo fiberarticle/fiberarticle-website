@@ -126,14 +126,38 @@ function drawPixels(canvas) {
 
 export default function HomeAgents() {
   const pixRef = useRef(null)
+  const gridRef = useRef(null)
 
   useEffect(() => {
     const canvas = pixRef.current
     if (!canvas) return undefined
-    const draw = () => drawPixels(canvas)
+    // Phones send a resize each time the address bar slides in or out, in the
+    // middle of a scroll. The squares only change with the width.
+    let width = 0
+    const draw = () => {
+      if (canvas.clientWidth === width) return
+      width = canvas.clientWidth
+      drawPixels(canvas)
+    }
     draw()
     window.addEventListener('resize', draw)
     return () => window.removeEventListener('resize', draw)
+  }, [])
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return undefined
+    // Unpack each picture as soon as it is here, so none is left to do while
+    // scrolling. A failed one keeps its place and is simply not shown.
+    for (const img of grid.querySelectorAll('img')) img.decode?.().catch(() => {})
+    if (typeof IntersectionObserver === 'undefined') return undefined
+    // The magnifying glass rests until the cards are close to the screen.
+    const seen = new IntersectionObserver(
+      ([entry]) => grid.classList.toggle('is-away', !entry.isIntersecting),
+      { rootMargin: '25% 0px' },
+    )
+    seen.observe(grid)
+    return () => seen.disconnect()
   }, [])
 
   return (
@@ -152,7 +176,7 @@ export default function HomeAgents() {
           </div>
         </div>
 
-        <div className="home-agents-grid">
+        <div ref={gridRef} className="home-agents-grid">
           {CARDS.map(({ Art, colour, title, points }) => (
             <article key={title} className="home-agent" style={{ '--agent-colour': colour }}>
               <div className="home-agent-art">

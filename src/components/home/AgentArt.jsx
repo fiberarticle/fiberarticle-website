@@ -10,8 +10,10 @@
 const BASE = '/agent-cards'
 const logo = (name) => `${BASE}/logos/${name}`
 
+/* Never lazy: these load with the page, behind the top of it, so every card is
+   already drawn when a visitor scrolls down to it. */
 function Img({ src, alt = '', ...rest }) {
-  return <img src={src} alt={alt} loading="lazy" decoding="async" draggable="false" {...rest} />
+  return <img src={src} alt={alt} fetchpriority="low" decoding="async" draggable="false" {...rest} />
 }
 
 /* x and y are the tile's centre; w is the logo's width. */

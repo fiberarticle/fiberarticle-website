@@ -11,7 +11,6 @@ export default function SourceLogo({ id, height = 20 }) {
       alt={name}
       width={Math.round((logo.width / logo.height) * height)}
       height={height}
-      loading="lazy"
       decoding="async"
     />
   )

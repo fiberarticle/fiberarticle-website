@@ -3077,8 +3077,6 @@ h3 {
 .home-agent-art {
   position: relative;
   container-type: inline-size;
-  /* Off screen the picture is not painted and the lens stops moving. */
-  content-visibility: auto;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 14px;
@@ -3263,6 +3261,10 @@ h3 {
   box-shadow: 0 1.4cqw 2.4cqw -0.6cqw rgba(40, 30, 20, 0.5);
   transform: rotate(-45deg) translateY(calc((var(--size) / 2 - 0.5) * 1cqw));
   transform-origin: 50% 0;
+}
+
+.home-agents-grid.is-away .agent-lens {
+  animation-play-state: paused;
 }
 
 @keyframes agent-lens-read {

@@ -25,7 +25,7 @@ function Row({ hidden = false }) {
             alt={hidden ? '' : name}
             className="home-trusted-logo"
             style={{ '--logo-scale': scale }}
-            loading="lazy"
+            fetchpriority="low"
             decoding="async"
           />
           {label ? <span className="home-trusted-label">{label}</span> : null}
