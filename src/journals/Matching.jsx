@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { number } from './format.js'
 
 const ROWS = 4
-const RUN = 3000
+// From the click to the results. A slow answer still gets time to be seen.
+const SHOW = 6000
+const LEAST = 2600
 
 /* Shapes for the pills until the answer arrives. Only their length is ever
    seen: text left of the line is drawn as dots. */
@@ -29,18 +31,27 @@ function Pills({ rows, plain }) {
 
 /**
  * Plays while the finder works. The names that come out on the right are the
- * real answer, and a tick means the name is on the Scopus list. It runs for
- * three seconds once the answer is in, then hands over to the results.
+ * real answer, and a tick means the name is on the Scopus list. It stays for
+ * six seconds however quick the answer is, then hands over to the results.
  */
 export default function Matching({ answer, onDone }) {
   const [step, setStep] = useState(0)
+  const [run, setRun] = useState(SHOW)
+  const began = useRef(0)
+
+  useEffect(() => {
+    began.current = performance.now()
+  }, [])
 
   useEffect(() => {
     if (!answer) return undefined
+    const left = Math.max(LEAST, SHOW - (performance.now() - began.current))
+    setRun(left)
     const timers = [
-      setTimeout(() => setStep(1), 200),
-      setTimeout(() => setStep(2), 1500),
-      setTimeout(onDone, RUN),
+      setTimeout(() => setStep(1), left * 0.1),
+      setTimeout(() => setStep(2), left * 0.42),
+      setTimeout(() => setStep(3), left * 0.72),
+      setTimeout(onDone, left),
     ]
     return () => timers.forEach(clearTimeout)
   }, [answer, onDone])
@@ -55,21 +66,23 @@ export default function Matching({ answer, onDone }) {
     )
   }, [answer])
 
-  const plural = answer?.kind === 'conference' ? 'conferences' : 'journals'
+  const meeting = answer?.kind === 'conference'
   const said = !answer
     ? 'Reading your text'
     : step < 1
       ? 'Text read'
       : step < 2
-        ? `${number(answer.in_field)} ${plural} in your field`
-        : 'Scopus status checked'
+        ? `${number(answer.in_field)} ${meeting ? 'conferences' : 'journals'} in your field`
+        : step < 3
+          ? 'Scopus status checked'
+          : `${meeting ? 'Ranks' : 'Quartiles'} checked`
 
   return (
     <section className="jf-scan" aria-label="Matching">
       <p className="jf-hidden" role="status">
         {said}
       </p>
-      <div className={`jf-scan-card${answer ? ' is-running' : ''}`} aria-hidden="true">
+      <div className={`jf-scan-card${answer ? ' is-running' : ''}`} style={{ '--run': `${run}ms` }} aria-hidden="true">
         <div className="jf-scan-glow" />
         <div className="jf-scan-side jf-scan-before">
           <Pills rows={rows} />

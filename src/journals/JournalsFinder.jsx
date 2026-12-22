@@ -108,7 +108,7 @@ export default function JournalsFinder() {
     if (found === null) {
       setPhase('idle')
       window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' })
-    } else if (found && calm()) setPhase('results')
+    }
   }
 
   // Filters and sorting keep the text that was searched, not half-typed edits.
