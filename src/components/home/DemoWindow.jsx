@@ -103,8 +103,8 @@ function Squares({ field, className }) {
   )
 }
 
-/* The product demo in a browser window of clear glass: one edge that catches
-   the light in colours, and nothing filled in, so the page shows through. */
+/* The product demo in a browser window of clear glass: one thin edge and
+   nothing filled in, so the page shows through. */
 export default function DemoWindow() {
   // The screenshots stay mounted and keep cross-fading until the video is
   // demonstrably playing, so a blocked autoplay, a codec gap or a failed

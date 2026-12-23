@@ -137,6 +137,8 @@
 }
 
 html {
+  /* No blue flash under a finger; each control answers a touch by itself. */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
@@ -2563,7 +2565,10 @@ h3 {
 
 .home-hero {
   position: relative;
+  /* Closed at the sides only. Cut at the bottom too, the window's soft shadow
+     would end there in a hard line. */
   overflow: hidden;
+  overflow: clip visible;
   padding: clamp(112px, 14vw, 150px) 0 clamp(48px, 6vw, 72px);
 }
 
@@ -2663,8 +2668,8 @@ h3 {
   }
 }
 
-/* Clear glass: no fill at all. A hairline and a soft shadow give it its
-   shape, and the ring over them catches the light. */
+/* Clear glass: no fill at all. One hairline and a soft shadow give it its
+   shape. */
 .demo-window {
   --rim: clamp(8px, 1.35vw, 18px);
   --bar: clamp(26px, 3.7vw, 42px);
@@ -2672,45 +2677,21 @@ h3 {
   padding: 0 var(--rim) var(--rim);
   border-radius: clamp(20px, 2.9vw, 38px);
   box-shadow:
-    0 0 0 0.7px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.13),
     0 1px 1px rgba(0, 0, 0, 0.06),
     0 9px 16px -12px rgba(0, 0, 0, 0.2),
     0 38px 54px -36px rgba(0, 0, 0, 0.4);
 }
 
-.demo-window::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 2.6px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(
-    from 300deg,
-    #fff 0 3%,
-    #8fd0ff 6%,
-    #b39bff 9%,
-    #ff9ecb 12%,
-    #ffd27d 15%,
-    #fff 20%,
-    rgba(20, 20, 20, 0.15) 30%,
-    #fff 38% 48%,
-    #ffc97a 52%,
-    #ff94c4 55%,
-    #a992ff 58%,
-    #84cbff 61%,
-    #fff 66%,
-    rgba(20, 20, 20, 0.15) 78%,
-    #fff 88%
-  );
-  /* Only the ring is painted: the whole box less the box inside the padding. */
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+/* A smaller window casts a smaller shadow. */
+@media (max-width: 700px) {
+  .demo-window {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.13),
+      0 1px 1px rgba(0, 0, 0, 0.06),
+      0 6px 10px -8px rgba(0, 0, 0, 0.18),
+      0 18px 26px -18px rgba(0, 0, 0, 0.34);
+  }
 }
 
 .demo-bar {
@@ -2752,15 +2733,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 62%;
-  padding: 0 clamp(12px, 2vw, 30px);
-  border-radius: 99px;
   font-size: clamp(9.5px, 0.95vw, 13px);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   color: #3d434e;
-  box-shadow: 0 0 0 0.8px rgba(0, 0, 0, 0.16);
 }
 
 .demo-screen {
@@ -3779,4 +3756,11 @@ h3 {
     min-width: 40px;
     min-height: 40px;
   }
+}
+
+/* Holds a page's place while its code arrives, in the colour the finder's
+   room begins with. */
+.page-wait {
+  min-height: 100svh;
+  background: linear-gradient(180deg, #d3cac1 0%, #ddd3ca 26%, #eaddd8 50%, #efdadd 70%, #e8cdd6 100%);
 }
