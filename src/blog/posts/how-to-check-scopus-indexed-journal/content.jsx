@@ -197,7 +197,7 @@ export default {
           tone: 'green',
         },
         'Quartiles are where "Q1" claims come from. Q1 means the top quarter of a subject category by SJR, so an email that says "Q1 journal" without naming the category tells you very little. Check it yourself on SCImago.',
-        'Whether a genuine journal suits your paper is a separate question. Our guide on [how to choose the right journal](/blogs/how-to-choose-the-right-journal/) covers it, and the free [journal finder](/journals-finder/) lists journals that print work like yours, with their Scopus status.',
+        'Whether a genuine journal suits your paper is a separate question. Our guide on [how to choose the right journal](/blogs/how-to-choose-the-right-journal/) covers it, and our [journal finder](/journals-finder/), part of the yearly plan, lists journals that print work like yours, with their Scopus status.',
       ],
     },
     {

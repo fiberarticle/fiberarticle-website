@@ -27,7 +27,7 @@ export const LEGAL_CONTENT = [
       {
         title: 'Plans and payment',
         body: [
-          'Every feature of the app is locked until an account has a plan. There are three: **monthly at ₹999 a month**, **yearly at ₹4,799 a year**, and **lifetime access for one payment of ₹19,999**. Every plan opens every feature.',
+          'Every feature of the app is locked until an account has a plan. There are three: **monthly at ₹999 a month**, **yearly at ₹4,799 a year**, and **lifetime access for one payment of ₹19,999**. Every plan opens every feature of the app. The Journal Finder on this website is separate: **only the yearly plan includes it**. The monthly plan, lifetime access and access we give without a payment do not.',
           {
             list: [
               'The monthly and yearly prices are the full amount you pay. For lifetime access, payment gateway charges (Razorpay\'s fee plus GST on that fee) are added and shown as their own line before you pay.',
@@ -50,7 +50,8 @@ export const LEGAL_CONTENT = [
               '**Cancelling.** Cancel anytime in the app, in Settings under Plan. You are not charged again from that moment, and every feature stays open until the end of the time you have paid for.',
               '**A renewal that fails.** Razorpay tries again for a few days and your features stay open meanwhile. If it still does not go through, the features lock until you subscribe again.',
               '**Your work.** When a plan ends your work stays saved on your account and opens again with any plan. You can still download or delete your data from Settings.',
-              '**Moving to lifetime access.** You can buy lifetime access at any time. Your plan stops renewing the moment you do. Time left on it is not refunded.',
+              '**Moving from monthly to yearly.** You can do this at any time. The year starts the moment you pay, and your monthly plan stops renewing. Time left on it is not refunded.',
+              '**Moving to lifetime access.** You can buy lifetime access at any time. Your plan stops renewing the moment you do. Time left on it is not refunded. Lifetime access does not include the Journal Finder; if you were on the yearly plan, it stays open until the end of the year you have paid for.',
             ],
           },
         ],
@@ -145,9 +146,9 @@ export const LEGAL_CONTENT = [
         ],
       },
       {
-        title: 'The free journal finder',
+        title: 'The Journal Finder',
         body: [
-          'The journal finder on this website works without an account. If you add a PDF or Word file, it is read inside your browser and is not uploaded. The text in the box is sent to our server, matched once with our list of journals, and then dropped. We do not save it, write it in our logs, send it to an AI model or pass it to anyone, and it is hidden from session recordings. To stop misuse, the server keeps a scrambled form of your IP address in memory for a short time.',
+          'To use the Journal Finder on this website you sign in to your Fiberarticle account. On each search our server checks who you are and whether your yearly plan is running. If you add a PDF or Word file, it is read inside your browser and is not uploaded. The text in the box is sent to our server, matched once with our list of journals, and then dropped. We do not save it, write it in our logs, send it to an AI model or pass it to anyone, and it is hidden from session recordings. To stop misuse, the server keeps a scrambled form of your IP address in memory for a short time.',
         ],
       },
       {

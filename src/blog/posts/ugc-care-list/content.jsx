@@ -165,7 +165,7 @@ export default {
             },
           },
         },
-        'Our guide on [how to choose the right journal](/blogs/how-to-choose-the-right-journal/) lists more red flags of predatory journals. To find genuine ones on your topic, try the free [journal finder](/journals-finder/).',
+        'Our guide on [how to choose the right journal](/blogs/how-to-choose-the-right-journal/) lists more red flags of predatory journals. To find genuine ones on your topic, try our [journal finder](/journals-finder/), which is part of the yearly plan.',
       ],
     },
     {

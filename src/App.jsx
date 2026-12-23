@@ -120,7 +120,7 @@ function LegalRoute({ slug }) {
   return <Page slug={slug} />
 }
 
-/* The free journal finder. Split out like the blog, and prerendered. */
+/* The journal finder. Split out like the blog, and prerendered. */
 function JournalsPage() {
   const { mod, error } = useModule(JOURNALS_KEY, loadJournals)
   // Its code is fetched ahead (Navbar.jsx). In the rare moment it is not here

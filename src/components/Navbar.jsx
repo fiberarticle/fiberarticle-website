@@ -25,27 +25,8 @@ export function Brand({ height = 30, style = {} }) {
 const LINKS = [
   { to: '/pricing/', label: 'Pricing', kinds: ['pricing'] },
   { to: '/blogs/', label: 'Blogs', kinds: ['blogs', 'post'] },
-  { to: '/journals-finder/', label: 'Journal Finder', free: true, kinds: ['journals'] },
+  { to: '/journals-finder/', label: 'Journal Finder', kinds: ['journals'] },
 ]
-
-/* A paper tag with cut ends, stuck on the last two letters of a link. It is
-   sized and placed in ems, so it stays on them at every text size. */
-function FreeTag({ label }) {
-  return (
-    <>
-      {label.slice(0, -2)}
-      <span className="nav-free">
-        {label.slice(-2)}
-        <svg viewBox="0 0 54 24" role="img" aria-label="free">
-          <path d="M1 1.5L53 1.5L49.6 4.1L53 6.8L49.6 9.4L53 12L49.6 14.6L53 17.3L49.6 19.9L53 22.5L1 22.5L4.4 19.9L1 17.3L4.4 14.6L1 12L4.4 9.4L1 6.8L4.4 4.1L1 1.5Z" />
-          <text x="27.3" y="17.1" textAnchor="middle">
-            FREE
-          </text>
-        </svg>
-      </span>
-    </>
-  )
-}
 
 export default function Navbar() {
   const { pathname } = useLocation()
@@ -106,7 +87,7 @@ export default function Navbar() {
                   onPointerEnter={() => preloadForPath(link.to)?.catch(() => {})}
                   aria-current={active ? 'page' : undefined}
                 >
-                  {link.free ? <FreeTag label={link.label} /> : link.label}
+                  {link.label}
                 </Link>
               )
             })}

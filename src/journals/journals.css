@@ -1,4 +1,4 @@
-/* The free journal finder, /journals-finder/. Everything is scoped under
+/* The journal finder, /journals-finder/. Everything is scoped under
    .jf (the page) or .jf-details (the dialog, which the browser lifts out of
    the page). Sizes flow with the screen from 320px up; anything that can hold
    a long name wraps instead of spilling. */
@@ -1952,6 +1952,60 @@ body[data-scroll-locked]:has(.jf) {
   border-radius: 14px;
   color: #5b4304;
   background: #fff3d3;
+}
+
+/* The plan, in place of a search. */
+.jf-unlock {
+  width: min(460px, calc(100vw - 24px));
+}
+
+.jf-unlock h2 {
+  margin-bottom: 10px;
+  padding-right: 44px;
+}
+
+.jf-unlock .jf-unlock-price {
+  margin-top: 20px;
+  color: var(--soft);
+}
+
+.jf-unlock .jf-unlock-price strong {
+  margin-right: 4px;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.jf-unlock .jf-unlock-list {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 24px;
+}
+
+.jf-unlock-list li {
+  display: flex;
+  gap: 9px;
+}
+
+.jf-unlock-list svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--yes);
+}
+
+.jf-unlock .jf-unlock-buy:not(.jf-button) {
+  width: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.jf-unlock .jf-unlock-small {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--faint);
 }
 
 .jf-details-links {

@@ -1,9 +1,11 @@
+import { YEARLY_PRICE } from './plan.js'
+
 /** Shown on the page and given to search engines (src/seo/head.js), from one
     copy, so the two can never say different things. */
 export const FAQ = [
   {
     q: 'Is the journal finder free?',
-    a: 'Yes. There is no sign up, no payment and no limit on normal use.',
+    a: `No. It comes with the yearly plan of Fiberarticle, ${YEARLY_PRICE} a year. The monthly plan and lifetime access do not include it.`,
   },
   {
     q: 'Do you keep my abstract or my paper?',

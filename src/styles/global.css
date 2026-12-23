@@ -1614,37 +1614,6 @@ h3 {
   color: var(--white);
 }
 
-.nav-free {
-  position: relative;
-}
-
-.nav-free svg {
-  position: absolute;
-  left: 0.04em;
-  bottom: calc(50% + 0.035em);
-  width: 1.92em;
-  height: 0.855em;
-  overflow: visible;
-  pointer-events: none;
-  transform: rotate(5deg);
-  transform-origin: 0 100%;
-}
-
-.nav-free path {
-  fill: #db1f6f;
-  stroke: #db1f6f;
-  stroke-width: 0.7;
-  stroke-linejoin: round;
-}
-
-.nav-free text {
-  font-family: var(--font-display);
-  font-size: 14.2px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  fill: #fff;
-}
-
 .nav-link-active::after {
   content: '';
   position: absolute;

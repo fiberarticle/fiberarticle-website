@@ -206,9 +206,10 @@ function Plan({ tone, flame, title, periods, price, caption, action, note, panel
   )
 }
 
-/* What both plans you drive yourself cover. extra is the one line in which
-   they differ: how many research tasks you get. */
-function SelfPlan({ extra }) {
+/* What both plans you drive yourself cover. They differ in how many research
+   tasks you get (extra) and in the journal finder on this website, which only
+   the yearly plan opens. */
+function SelfPlan({ extra, finder }) {
   return (
     <>
     <section className="fa-plan-group">
@@ -235,12 +236,29 @@ function SelfPlan({ extra }) {
             </span>
           </li>
         ))}
+        {finder ? (
+          <li className="fa-plan-row">
+            <Check className="fa-plan-tick" aria-hidden="true" />
+            <span>
+              <strong className="fa-plan-feature" style={{ color: '#50c158' }}>
+                Journal Finder:
+              </strong>{' '}
+              yearly plan only.
+            </span>
+          </li>
+        ) : null}
       </ul>
     </section>
 
       <section className="fa-plan-group">
       <h3 className="fa-plan-group-title">Not included</h3>
       <ul className="fa-plan-list">
+        {finder ? null : (
+          <li className="fa-plan-row fa-plan-row-out">
+            <X className="fa-plan-tick" aria-hidden="true" />
+            Journal Finder (yearly plan only)
+          </li>
+        )}
         {SELF_EXCLUDED.map((item) => (
           <li key={item} className="fa-plan-row fa-plan-row-out">
             <X className="fa-plan-tick" aria-hidden="true" />
@@ -320,7 +338,7 @@ export default function Pricing() {
               panelIcon={RefreshCw}
               panelLabel="What you get"
             >
-              <SelfPlan extra={['30 research tasks', 'a month.']} />
+              <SelfPlan extra={['30 research tasks', 'a month.']} finder={period === 'yearly'} />
             </Plan>
           </motion.div>
 

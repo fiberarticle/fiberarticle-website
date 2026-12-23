@@ -70,7 +70,7 @@ const CARDS = [
     points: [
       'Use your own API key with any supported provider',
       'Or run a model locally on your machine',
-      'Every plan opens every feature',
+      'Every plan opens every feature of the app',
     ],
   },
 ]

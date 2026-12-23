@@ -84,16 +84,16 @@ function pricingHead() {
 
 function journalsHead() {
   const url = absolute('/journals-finder/')
-  const title = 'Free Journal Finder: Scopus and Q1 to Q4 Journals | Fiberarticle'
+  const title = 'Journal Finder: Scopus and Q1 to Q4 Journals | Fiberarticle'
   const description =
-    'Paste your abstract or add your paper and get matching journals and conferences, with quartile, Scopus status, author fee and waiting time. Free, no sign up.'
+    'Paste your abstract or add your paper and get matching journals and conferences, with quartile, Scopus status, author fee and waiting time. Part of the yearly plan.'
 
   return {
     title,
     description,
     canonical: url,
     og: {
-      title: 'Free Journal and Conference Finder',
+      title: 'Journal and Conference Finder',
       description,
       type: 'website',
       url,
@@ -111,8 +111,8 @@ function journalsHead() {
         operatingSystem: 'Any',
         browserRequirements: 'Requires JavaScript',
         inLanguage: 'en-IN',
-        isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+        isAccessibleForFree: false,
+        offers: { '@type': 'Offer', price: '4799', priceCurrency: 'INR', description: 'Yearly plan' },
         publisher: ORGANIZATION,
       },
       {

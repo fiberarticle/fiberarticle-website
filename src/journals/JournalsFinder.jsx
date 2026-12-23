@@ -11,10 +11,12 @@ import Hero from './Hero.jsx'
 import HowItWorks from './HowItWorks.jsx'
 import Matching from './Matching.jsx'
 import SourceLogo from './SourceLogo.jsx'
+import Unlock from './Unlock.jsx'
 import VenueCard from './VenueCard.jsx'
-import { findVenues } from './api.js'
+import { findVenues, getStanding } from './api.js'
 import { plural } from './format.js'
 import { FAQ } from './faq.js'
+import { keepDraft, takeDraft } from './plan.js'
 import { SOURCES } from './sources.js'
 import './journals.css'
 
@@ -67,11 +69,40 @@ export default function JournalsFinder() {
   const [boxError, setBoxError] = useState('')
   const [error, setError] = useState('')
   const [openKey, setOpenKey] = useState(null)
+  // Only the yearly plan opens the finder. Anyone else sees the plan instead
+  // of a search: locked is what their account is (see Unlock.jsx).
+  const [checking, setChecking] = useState(false)
+  const [locked, setLocked] = useState(null)
 
   const stage = useRef(null)
   const running = useRef(null)
 
   useEffect(() => () => running.current?.abort(), [])
+
+  // Back from paying or signing in: what they had typed is still here.
+  useEffect(() => {
+    const draft = takeDraft()
+    if (!draft) return
+    setKind(draft.kind === 'conference' ? 'conference' : 'journal')
+    setText(draft.text)
+    setPaper(draft.paper || null)
+  }, [])
+
+  /* True when this account may search. If not, the plan comes up. */
+  const unlocked = useCallback(async (fail) => {
+    setChecking(true)
+    fail('')
+    try {
+      const standing = await getStanding()
+      if (standing === 'open') return true
+      setLocked(standing)
+    } catch (problem) {
+      fail(problem.message)
+    } finally {
+      setChecking(false)
+    }
+    return false
+  }, [])
 
   /* The answer, null when it failed, undefined when a newer search took over. */
   const ask = useCallback(async (search, fail) => {
@@ -89,14 +120,17 @@ export default function JournalsFinder() {
       return found
     } catch (problem) {
       if (control.signal.aborted) return undefined
-      fail(problem.message)
+      // Signed out or the plan ran out while the page was open.
+      if (problem.status === 401 || problem.status === 402) await unlocked(fail)
+      else fail(problem.message)
       return null
     } finally {
       if (running.current === control) setBusy(false)
     }
-  }, [])
+  }, [unlocked])
 
   async function search(nextKind = kind) {
+    if (checking || !(await unlocked(setBoxError))) return
     if (text.trim().split(/\s+/).length < 4) {
       setBoxError(TOO_SHORT)
       return
@@ -149,7 +183,7 @@ export default function JournalsFinder() {
           }}
           paper={paper}
           onPaper={setPaper}
-          busy={phase === 'matching'}
+          busy={checking || phase === 'matching'}
           error={boxError}
           onSubmit={() => search()}
         />
@@ -273,6 +307,7 @@ export default function JournalsFinder() {
         </section>
       </main>
       <Footer />
+      <Unlock standing={locked} onLeave={() => keepDraft({ kind, text, paper })} onClose={() => setLocked(null)} />
       <Details venue={open} sources={answer?.sources || {}} onClose={() => setOpenKey(null)} />
     </>
   )

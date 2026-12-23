@@ -12,7 +12,7 @@ export const LEGAL_META = [
     title: 'Terms of Service',
     description:
       'The terms for using Fiberarticle: your account, the plans and how they renew, fair use, your work and the AI, and the limits of our responsibility.',
-    updated: '2026-12-21',
+    updated: '2026-12-23',
   },
   {
     slug: 'privacy',
