@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Button } from '@radix-ui/themes'
 
-import { classify, surfaceFor } from '../routes.js'
+import { classify, preloadForPath, surfaceFor } from '../routes.js'
 
 export function Brand({ height = 30, style = {} }) {
   return (
@@ -59,6 +59,14 @@ export default function Navbar() {
   // These pages are light from top to bottom, so the bar stays light too.
   const onLight = current === 'pricing' || current === 'journals'
 
+  // The finder is split out of the main bundle. Its code comes in once the
+  // page is up, so a tap on the link opens it at once.
+  useEffect(() => {
+    const fetchAhead = () => preloadForPath('/journals-finder/')?.catch(() => {})
+    const timer = setTimeout(fetchAhead, 2500)
+    return () => clearTimeout(timer)
+  }, [])
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8)
@@ -94,6 +102,8 @@ export default function Navbar() {
                   key={link.to}
                   className={`nav-link${active ? ' nav-link-active' : ''}`}
                   to={link.to}
+                  onPointerDown={() => preloadForPath(link.to)?.catch(() => {})}
+                  onPointerEnter={() => preloadForPath(link.to)?.catch(() => {})}
                   aria-current={active ? 'page' : undefined}
                 >
                   {link.free ? <FreeTag label={link.label} /> : link.label}

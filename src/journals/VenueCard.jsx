@@ -21,7 +21,7 @@ export default function VenueCard({ venue, place, month, onOpen }) {
   const indexed = venue.scopus || venue.scopus_year
   const first = venue.papers[0]
   return (
-    <article className="jf-sheet">
+    <article className="jf-sheet" style={{ '--turn': place - 1 }}>
       <p className="jf-sheet-tags">
         <GradeTag venue={venue} />
         <span className="jf-sheet-note">{gradeNote(venue)}</span>

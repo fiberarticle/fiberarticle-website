@@ -123,7 +123,9 @@ function LegalRoute({ slug }) {
 /* The free journal finder. Split out like the blog, and prerendered. */
 function JournalsPage() {
   const { mod, error } = useModule(JOURNALS_KEY, loadJournals)
-  if (!mod) return <PaperLoading error={error} />
+  // Its code is fetched ahead (Navbar.jsx). In the rare moment it is not here
+  // yet, the page's own colour waits rather than a card that flashes past.
+  if (!mod) return error ? <PaperLoading error={error} /> : <div className="page-wait" />
   const Page = mod.default
   return <Page />
 }

@@ -135,6 +135,23 @@
   }
 }
 
+/* Under a finger a control gives way a little. This takes the place of the
+   phone's own blue flash, which is turned off for the whole site. */
+.jf :is(.jf-kind-option span, .jf-drop, .jf-box-size, .jf-more, .jf-pick-box, .jf-toggles button, .jf-button),
+.jf-details :is(button, .jf-button, .jf-checks a) {
+  touch-action: manipulation;
+  transition:
+    transform 0.14s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.jf .jf-kind-option:active span,
+.jf :is(.jf-drop, .jf-box-size, .jf-more, .jf-pick-box, .jf-toggles button, .jf-button):active,
+.jf-details :is(button, .jf-button, .jf-checks a):active {
+  transform: scale(0.965);
+}
+
 /* ------------------------------------------------------------ the room */
 
 .jf-hero {
@@ -797,8 +814,10 @@
   background: rgba(58, 36, 48, 0.34);
 }
 
-.jf-box-thumb:hover::before {
-  background: rgba(58, 36, 48, 0.58);
+@media (hover: hover) {
+  .jf-box-thumb:hover::before {
+    background: rgba(58, 36, 48, 0.58);
+  }
 }
 
 .jf-box-text:hover .jf-box-thumb,
@@ -819,9 +838,11 @@
   color: #65545d;
 }
 
-.jf .jf-box-size:hover {
-  color: #33202b;
-  background: rgba(58, 36, 48, 0.07);
+@media (hover: hover) {
+  .jf .jf-box-size:hover {
+    color: #33202b;
+    background: rgba(58, 36, 48, 0.07);
+  }
 }
 
 .jf .jf-drop {
@@ -843,8 +864,10 @@
   transition: background-color 0.15s ease;
 }
 
-.jf button.jf-drop:hover {
-  background-color: rgba(255, 255, 255, 0.85);
+@media (hover: hover) {
+  .jf button.jf-drop:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
 }
 
 .jf-drop-name {
@@ -971,8 +994,10 @@
   background: #ececee;
 }
 
-.jf-button:hover {
-  background: #e0dfe3;
+@media (hover: hover) {
+  .jf-button:hover {
+    background: #e0dfe3;
+  }
 }
 
 .jf .jf-button-dark,
@@ -981,9 +1006,11 @@
   background: #1c1a1f;
 }
 
-.jf .jf-button-dark:hover,
-.jf-details .jf-button-dark:hover {
-  background: #3a3740;
+@media (hover: hover) {
+  .jf .jf-button-dark:hover,
+  .jf-details .jf-button-dark:hover {
+    background: #3a3740;
+  }
 }
 
 /* ------------------------------------------------------------ the scan */
@@ -1240,8 +1267,10 @@
   font-weight: 400;
 }
 
-.jf .jf-grade-row button:hover {
-  background: rgba(255, 255, 255, 0.14);
+@media (hover: hover) {
+  .jf .jf-grade-row button:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
 }
 
 .jf .jf-grade-row button[aria-pressed='true'] {
@@ -1346,8 +1375,10 @@
   background: rgba(4, 30, 18, 0.42);
 }
 
-.jf .jf-toggles button:hover {
-  background: rgba(4, 30, 18, 0.62);
+@media (hover: hover) {
+  .jf .jf-toggles button:hover {
+    background: rgba(4, 30, 18, 0.62);
+  }
 }
 
 .jf .jf-toggles button[aria-pressed='true'] {
@@ -1382,9 +1413,14 @@
   transition: background-color 0.15s ease;
 }
 
-.jf .jf-pick-box:hover,
 .jf .jf-pick-box[data-state='open'] {
   background: rgba(4, 30, 18, 0.62);
+}
+
+@media (hover: hover) {
+  .jf .jf-pick-box:hover {
+    background: rgba(4, 30, 18, 0.62);
+  }
 }
 
 .jf-pick-value {
@@ -1517,8 +1553,10 @@
   transition: background-color 0.15s ease;
 }
 
-.jf-menu-bar:hover .jf-menu-thumb::before {
-  background: rgba(255, 255, 255, 0.78);
+@media (hover: hover) {
+  .jf-menu-bar:hover .jf-menu-thumb::before {
+    background: rgba(255, 255, 255, 0.78);
+  }
 }
 
 /* While a list is open Radix hides the page's own scrollbar, and the whole
@@ -1562,6 +1600,41 @@ body[data-scroll-locked]:has(.jf) {
   opacity: 0.45;
 }
 
+/* The cards come in one after another, first match first. Their places are
+   kept from the start, so nothing on the page jumps. After a filter the list
+   is only refreshed, so it is quicker. */
+.jf-sheets {
+  --pace: 120ms;
+  --wait: 260ms;
+}
+
+.jf-sheets.is-refined {
+  --pace: 40ms;
+  --wait: 0ms;
+}
+
+.jf-sheets .jf-sheet {
+  animation: jf-sheet-in 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+  animation-delay: calc(var(--wait) + var(--turn) * var(--pace));
+}
+
+@keyframes jf-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+}
+
+@keyframes jf-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.jf-results .jf-hills {
+  animation: jf-fade-in 0.4s ease backwards;
+}
+
 .jf-sheet {
   position: relative;
   display: flex;
@@ -1575,10 +1648,12 @@ body[data-scroll-locked]:has(.jf) {
   transition: box-shadow 0.16s ease;
 }
 
-.jf-sheet:hover {
-  box-shadow:
-    0 0 0 1px rgba(70, 58, 52, 0.08),
-    0 12px 26px -8px rgba(70, 58, 52, 0.32);
+@media (hover: hover) {
+  .jf-sheet:hover {
+    box-shadow:
+      0 0 0 1px rgba(70, 58, 52, 0.08),
+      0 12px 26px -8px rgba(70, 58, 52, 0.32);
+  }
 }
 
 .jf-sheet-tags {
@@ -1815,8 +1890,10 @@ body[data-scroll-locked]:has(.jf) {
   background: #f1f1f3;
 }
 
-.jf-details .jf-details-close:hover {
-  background: #e4e3e7;
+@media (hover: hover) {
+  .jf-details .jf-details-close:hover {
+    background: #e4e3e7;
+  }
 }
 
 .jf-details h2 {
@@ -1919,8 +1996,10 @@ body[data-scroll-locked]:has(.jf) {
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.jf-details .jf-checks a:hover {
-  background: #f8f8f9;
+@media (hover: hover) {
+  .jf-details .jf-checks a:hover {
+    background: #f8f8f9;
+  }
 }
 
 .jf-checks .jf-logo {
@@ -2092,8 +2171,10 @@ body[data-scroll-locked]:has(.jf) {
   box-shadow: 0 0 0 1px #e6e5e9;
 }
 
-.jf-source-list a:hover {
-  box-shadow: 0 0 0 1px #bdbac6;
+@media (hover: hover) {
+  .jf-source-list a:hover {
+    box-shadow: 0 0 0 1px #bdbac6;
+  }
 }
 
 .jf-source-list strong {
@@ -2523,6 +2604,10 @@ body[data-scroll-locked]:has(.jf) {
 @media (prefers-reduced-motion: reduce) {
   .jf .jf-medal::after {
     display: none;
+  }
+
+  .jf-sheets .jf-sheet {
+    animation-name: jf-fade-in;
   }
 
   .jf-menu,

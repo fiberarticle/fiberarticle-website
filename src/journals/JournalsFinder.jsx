@@ -59,6 +59,9 @@ export default function JournalsFinder() {
   const [phase, setPhase] = useState('idle')
   const [answer, setAnswer] = useState(null)
   const [searched, setSearched] = useState(null)
+  // Counts the answers, so each one's cards come in afresh.
+  const [batch, setBatch] = useState(0)
+  const [refined, setRefined] = useState(false)
   const [busy, setBusy] = useState(false)
   // One message sits under the box, the other above the results.
   const [boxError, setBoxError] = useState('')
@@ -81,6 +84,7 @@ export default function JournalsFinder() {
       const found = await findVenues(toRequest(search), control.signal)
       if (control.signal.aborted) return undefined
       setAnswer(found)
+      setBatch((count) => count + 1)
       setSearched(search)
       return found
     } catch (problem) {
@@ -101,6 +105,7 @@ export default function JournalsFinder() {
     setFilters(NO_FILTERS)
     setSort('fit')
     setAnswer(null)
+    setRefined(false)
     setError('')
     setPhase('matching')
     requestAnimationFrame(() => stage.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }))
@@ -116,6 +121,7 @@ export default function JournalsFinder() {
     const next = { ...searched, filters, sort, ...change }
     if (change.filters) setFilters(change.filters)
     if (change.sort) setSort(change.sort)
+    setRefined(true)
     ask(next, setError)
   }
 
@@ -186,7 +192,7 @@ export default function JournalsFinder() {
               <div className={`jf-desk${busy ? ' is-busy' : ''}`}>
                 <div className="jf-wrap">
                   {answer.results.length ? (
-                    <div className="jf-sheets">
+                    <div key={batch} className={`jf-sheets${refined ? ' is-refined' : ''}`}>
                       {answer.results.map((venue, index) => (
                         <VenueCard
                           key={venue.key}

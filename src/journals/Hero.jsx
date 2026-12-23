@@ -86,7 +86,7 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
           <h1 className="jf-title">Find the right journals for your manuscript</h1>
           <p className="jf-lead">
             Tell us what you have researched. We match it with real journals and conferences and show the quartile,
-            Scopus status and author fee of each one. Free, with no sign up.
+            Scopus status and author fee of each one.
           </p>
 
           <fieldset className="jf-kind" inert={wide ? '' : undefined}>
