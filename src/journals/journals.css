@@ -137,7 +137,7 @@
 
 /* Under a finger a control gives way a little. This takes the place of the
    phone's own blue flash, which is turned off for the whole site. */
-.jf :is(.jf-kind-option span, .jf-drop, .jf-box-size, .jf-more, .jf-pick-box, .jf-toggles button, .jf-button),
+.jf :is(.jf-drop, .jf-box-size, .jf-more, .jf-pick-box, .jf-toggles button, .jf-button),
 .jf-details :is(button, .jf-button, .jf-checks a) {
   touch-action: manipulation;
   transition:
@@ -146,7 +146,6 @@
     color 0.15s ease;
 }
 
-.jf .jf-kind-option:active span,
 .jf :is(.jf-drop, .jf-box-size, .jf-more, .jf-pick-box, .jf-toggles button, .jf-button):active,
 .jf-details :is(button, .jf-button, .jf-checks a):active {
   transform: scale(0.965);
@@ -668,8 +667,12 @@
   color: #55434d;
 }
 
+/* One dark pill lies under the two names and slides to the chosen one. Two
+   pills fading in and out would both be half grey on the way. */
 .jf .jf-kind {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   width: fit-content;
   margin: 22px auto 14px;
   padding: 4px;
@@ -678,9 +681,24 @@
   background: rgba(58, 36, 48, 0.09);
 }
 
+.jf-kind::before {
+  content: '';
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 999px;
+  background: #2a1b24;
+  transition: transform 0.26s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.jf-kind[data-kind='conference']::before {
+  transform: translateX(100%);
+}
+
 .jf-kind-option {
   position: relative;
+  text-align: center;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .jf-kind-option input {
@@ -699,12 +717,19 @@
   border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 500;
+  white-space: nowrap;
   color: #55434d;
+  transition: color 0.16s ease 0.04s;
+}
+
+@media (max-width: 360px) {
+  .jf-kind-option span {
+    padding-inline: 14px;
+  }
 }
 
 .jf-kind-option input:checked + span {
   color: #fff;
-  background: #2a1b24;
 }
 
 .jf-kind-option input:focus-visible + span {
@@ -1011,6 +1036,11 @@
   .jf-details .jf-button-dark:hover {
     background: #3a3740;
   }
+}
+
+/* Wide enough for "Find conferences", so it keeps its size either way. */
+.jf .jf-submit {
+  min-width: 194px;
 }
 
 /* ------------------------------------------------------------ the scan */
@@ -2604,6 +2634,10 @@ body[data-scroll-locked]:has(.jf) {
 @media (prefers-reduced-motion: reduce) {
   .jf .jf-medal::after {
     display: none;
+  }
+
+  .jf-kind::before {
+    transition: none;
   }
 
   .jf-sheets .jf-sheet {

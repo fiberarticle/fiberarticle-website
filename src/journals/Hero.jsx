@@ -89,7 +89,7 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
             Scopus status and author fee of each one.
           </p>
 
-          <fieldset className="jf-kind" inert={wide ? '' : undefined}>
+          <fieldset className="jf-kind" data-kind={kind} inert={wide ? '' : undefined}>
             <legend className="jf-hidden">What are you looking for?</legend>
             {[
               ['journal', 'Journals'],
