@@ -2534,7 +2534,7 @@ h3 {
 
 .home-hero {
   position: relative;
-  /* Closed at the sides only. Cut at the bottom too, the window's soft shadow
+  /* Closed at the sides only. Cut at the bottom too, the frame's soft shadow
      would end there in a hard line. */
   overflow: hidden;
   overflow: clip visible;
@@ -2610,14 +2610,10 @@ h3 {
   pointer-events: none;
 }
 
-.demo-squares .is-bent {
-  filter: blur(0.6px);
-}
-
 .demo-squares-wide {
-  left: -13%;
-  top: -5.5%;
-  width: 126%;
+  left: -12.963%;
+  top: -6.49%;
+  width: 125.926%;
 }
 
 .demo-squares-phone {
@@ -2631,90 +2627,47 @@ h3 {
 
   .demo-squares-phone {
     display: block;
-    left: -5.6%;
-    top: -9%;
-    width: 111.2%;
+    left: -5.714%;
+    top: -11.9%;
+    width: 111.429%;
   }
 }
 
-/* Clear glass: no fill at all. One hairline and a soft shadow give it its
-   shape. */
-.demo-window {
-  --rim: clamp(8px, 1.35vw, 18px);
-  --bar: clamp(26px, 3.7vw, 42px);
+/* A thin frame drawn in tiny squares. Its picture holds one pixel for each
+   square, 216 across, and is scaled up without smoothing. The padding is two
+   squares wide at every size, so none is ever cut. */
+.demo-frame {
+  --bend: clamp(15px, 2.15vw, 31px);
+  --thick: calc(100% / 108);
   position: relative;
-  padding: 0 var(--rim) var(--rim);
-  border-radius: clamp(20px, 2.9vw, 38px);
+  padding: var(--thick);
+  border-radius: var(--bend);
+  background: url('/hero/frame.webp') 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.13),
-    0 1px 1px rgba(0, 0, 0, 0.06),
-    0 9px 16px -12px rgba(0, 0, 0, 0.2),
-    0 38px 54px -36px rgba(0, 0, 0, 0.4);
+    0 10px 18px -12px rgba(0, 0, 0, 0.22),
+    0 40px 56px -36px rgba(0, 0, 0, 0.42);
 }
 
-/* A smaller window casts a smaller shadow. */
+/* On a phone the squares would shrink to dust, so there are fewer of them,
+   117 across, and a smaller shadow. */
 @media (max-width: 700px) {
-  .demo-window {
+  .demo-frame {
+    --thick: calc(200% / 117);
+    background-image: url('/hero/frame-phone.webp');
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.13),
-      0 1px 1px rgba(0, 0, 0, 0.06),
-      0 6px 10px -8px rgba(0, 0, 0, 0.18),
-      0 18px 26px -18px rgba(0, 0, 0, 0.34);
+      0 6px 10px -8px rgba(0, 0, 0, 0.2),
+      0 20px 28px -18px rgba(0, 0, 0, 0.36);
   }
-}
-
-.demo-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(var(--bar) + var(--rim) * 0.9);
-}
-
-.demo-dots {
-  position: absolute;
-  left: clamp(3px, 0.5vw, 7px);
-  display: flex;
-  gap: clamp(5px, 0.6vw, 8px);
-}
-
-.demo-dots i {
-  width: clamp(8px, 0.95vw, 12px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow:
-    inset 0 0 0 0.5px rgba(0, 0, 0, 0.18),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.14),
-    inset 0 2px 2px rgba(255, 255, 255, 0.55),
-    0 1px 2px rgba(0, 0, 0, 0.22);
-}
-
-.demo-dots i:nth-child(2) {
-  background: #febc2e;
-}
-
-.demo-dots i:nth-child(3) {
-  background: #28c840;
-}
-
-.demo-address {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: clamp(9.5px, 0.95vw, 13px);
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  color: #3d434e;
 }
 
 .demo-screen {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: clamp(12px, 1.55vw, 21px);
+  border-radius: calc(var(--bend) - clamp(5px, 0.7vw, 10px));
   background: #f4f2ed;
+  image-rendering: auto;
   line-height: 0;
 }
 

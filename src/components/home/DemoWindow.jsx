@@ -8,11 +8,11 @@ function pick(chance) {
   return chance > 0.16 ? '#fca91e' : '#c98b4a'
 }
 
-/* Small squares scattered round the window in a few loose groups, some here,
+/* Small squares scattered round the frame in a few loose groups, some here,
    some there, never the same on both sides. The sequence is seeded, so the
    picture is the same on every visit and on the prerendered page.
    groups: [centre x, centre y, reach x, reach y, how full]. */
-function scatter({ cell, size, groups, singles, seed, hides, pane }) {
+function scatter({ cell, size, groups, singles, seed, hides }) {
   let state = seed
   const next = () => (state = (state * 16807) % 2147483647) / 2147483647
   const squares = []
@@ -31,80 +31,68 @@ function scatter({ cell, size, groups, singles, seed, hides, pane }) {
         const dy = (y - cy) / ry
         const far = Math.hypot(dx, dy) * (1 + 0.32 * Math.sin(3 * Math.atan2(dy, dx) + bend))
         if (far > 1 || next() > full * (1 - far * 0.75)) continue
-        put(x, y, 0.34 + next() * 0.56)
+        put(x, y, 0.36 + next() * 0.56)
       }
     }
   }
   for (const [x, y] of singles) put(x, y, 0.5 + next() * 0.4)
-  return pane ? squares.map((square) => throughGlass(square, pane)) : squares
+  return squares
 }
 
-/* A square behind the clear frame is seen through its rounded edge, which
-   pulls it wide. Drawn that way once, rather than with a live filter that
-   would run again on every frame of the video above it. */
-function throughGlass(square, { left, right, top, bottom, thick }) {
-  const { x, y } = square
-  if (y < top || y > bottom) return square
-  if (x >= left && x < left + thick) return { ...square, x: left + 4, width: thick - 4, bent: true }
-  if (x <= right && x > right - thick) return { ...square, x: right - thick, width: thick - 4, bent: true }
-  return square
-}
-
-/* Drawn against a window 1080 wide that starts at 140, 36. */
+/* Drawn against a frame 1080 by 616 that starts at 140, 40. */
 const WIDE = {
   width: 1360,
-  height: 770,
+  height: 696,
   squares: scatter({
     cell: 11,
     size: 7,
     seed: 11,
     groups: [
-      [118, 70, 78, 58, 0.62],
-      [84, 560, 52, 74, 0.5],
-      [1268, 300, 62, 120, 0.5],
-      [1100, 742, 86, 24, 0.55],
+      [146, 64, 96, 58, 0.62],
+      [84, 492.8, 52, 70, 0.5],
+      [1250, 258.72, 74, 112, 0.5],
+      [1120, 650, 96, 40, 0.58],
     ],
     singles: [
-      [36, 190], [70, 250], [108, 330], [30, 420], [250, 18], [330, 30], [930, 16], [1240, 40],
-      [1316, 96], [1300, 480], [1252, 560], [1330, 640], [420, 752], [760, 748], [1230, 712],
+      [36, 190], [70, 250], [104, 330], [30, 420], [250, 14], [330, 26], [930, 12], [1240, 30],
+      [1316, 96], [1300, 470], [1262, 540], [1330, 596], [420, 680], [760, 676], [1250, 646],
     ],
-    // Nothing behind the three dots or the video itself.
-    hides: (x, y) => (x > 138 && x < 232 && y > 38 && y < 92) || (x > 158 && x < 1200 && y > 92 && y < 700),
-    pane: { left: 140, right: 1220, top: 60, bottom: 690, thick: 18 },
+    // Nothing behind the frame.
+    hides: (x, y) => x > 133 && x < 1220 && y > 33 && y < 656,
   }),
 }
 
+/* And here a frame 350 by 202 that starts at 20, 24. */
 const PHONE = {
   width: 390,
-  height: 290,
+  height: 256,
   squares: scatter({
     cell: 6,
     size: 4,
     seed: 7,
     groups: [
-      [40, 14, 40, 13, 0.6],
-      [362, 120, 16, 34, 0.5],
-      [300, 276, 46, 10, 0.55],
+      [40, 12, 40, 13, 0.6],
+      [376, 104, 14, 34, 0.6],
+      [300, 240, 46, 11, 0.55],
     ],
     singles: [
-      [110, 8], [150, 14], [330, 10], [8, 110], [6, 190], [14, 236], [384, 210], [120, 278], [60, 274],
+      [110, 8], [150, 14], [330, 10], [8, 96], [6, 160], [12, 206], [384, 180], [120, 246], [60, 240],
     ],
-    hides: (x, y) => x > 22 && x < 366 && y > 24 && y < 254,
+    hides: (x, y) => x > 15 && x < 371 && y > 19 && y < 227,
   }),
 }
 
 function Squares({ field, className }) {
   return (
     <svg className={`demo-squares ${className}`} viewBox={`0 0 ${field.width} ${field.height}`} aria-hidden="true">
-      {field.squares.map(({ bent, ...square }) => (
-        <rect key={`${square.x} ${square.y} ${square.fill}`} className={bent ? 'is-bent' : undefined} {...square} />
+      {field.squares.map((square) => (
+        <rect key={`${square.x} ${square.y} ${square.fill}`} {...square} />
       ))}
     </svg>
   )
 }
 
-/* The product demo in a browser window of clear glass: one thin edge and
-   nothing filled in, so the page shows through. */
+/* The product demo in a thin frame made of tiny squares, dark brown to gold. */
 export default function DemoWindow() {
   // The screenshots stay mounted and keep cross-fading until the video is
   // demonstrably playing, so a blocked autoplay, a codec gap or a failed
@@ -116,22 +104,7 @@ export default function DemoWindow() {
       <Squares field={WIDE} className="demo-squares-wide" />
       <Squares field={PHONE} className="demo-squares-phone" />
 
-      <div className="demo-window">
-        <div className="demo-bar" aria-hidden="true">
-          <span className="demo-dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="demo-address">
-            <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.7">
-              <rect x="3" y="7" width="10" height="7" rx="1.8" />
-              <path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" />
-            </svg>
-            app.fiberarticle.com
-          </span>
-        </div>
-
+      <div className="demo-frame">
         <div className={`demo-screen${playing ? ' is-video' : ''}`}>
           <div className="hero-slideshow" aria-hidden="true">
             {['image-1', 'image-2', 'image-3'].map((name) => (
