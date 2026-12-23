@@ -2620,81 +2620,163 @@ h3 {
   margin-top: clamp(40px, 6vw, 64px);
 }
 
-/* MacBook split into a fixed base lip and a hinged lid (sliced from the
-   1920x1080 device.webp at the hinge, y=1010). The lid swings open on load.
-   Lid is 93.519% of the device height, base lip the remaining 6.481%. */
-.hero-device {
+/* ---- The demo window ---- */
+
+.demo {
   position: relative;
   z-index: 4;
-  width: min(1120px, 100%);
+  width: min(1080px, 100%);
   margin: 0 auto;
-  aspect-ratio: 1920 / 1080;
-  perspective: 2200px;
 }
 
-/* Hinged lid: rotates about its bottom edge (the hinge). */
-.hero-device-lid {
+.demo-squares {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 93.519%;
-  transform-origin: bottom center;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-/* Fixed silver base lip, in front of the hinge. */
-.hero-device-base {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 6.481%;
-  z-index: 3;
+  height: auto;
+  overflow: visible;
   pointer-events: none;
-  user-select: none;
 }
 
-.hero-device-frame {
+.demo-squares .is-bent {
+  filter: blur(0.6px);
+}
+
+.demo-squares-wide {
+  left: -13%;
+  top: -5.5%;
+  width: 126%;
+}
+
+.demo-squares-phone {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .demo-squares-wide {
+    display: none;
+  }
+
+  .demo-squares-phone {
+    display: block;
+    left: -5.6%;
+    top: -9%;
+    width: 111.2%;
+  }
+}
+
+/* Clear glass: no fill at all. A hairline and a soft shadow give it its
+   shape, and the ring over them catches the light. */
+.demo-window {
+  --rim: clamp(8px, 1.35vw, 18px);
+  --bar: clamp(26px, 3.7vw, 42px);
+  position: relative;
+  padding: 0 var(--rim) var(--rim);
+  border-radius: clamp(20px, 2.9vw, 38px);
+  box-shadow:
+    0 0 0 0.7px rgba(0, 0, 0, 0.2),
+    0 1px 1px rgba(0, 0, 0, 0.06),
+    0 9px 16px -12px rgba(0, 0, 0, 0.2),
+    0 38px 54px -36px rgba(0, 0, 0, 0.4);
+}
+
+.demo-window::before {
+  content: '';
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
+  padding: 2.6px;
+  border-radius: inherit;
   pointer-events: none;
-  user-select: none;
+  background: conic-gradient(
+    from 300deg,
+    #fff 0 3%,
+    #8fd0ff 6%,
+    #b39bff 9%,
+    #ff9ecb 12%,
+    #ffd27d 15%,
+    #fff 20%,
+    rgba(20, 20, 20, 0.15) 30%,
+    #fff 38% 48%,
+    #ffc97a 52%,
+    #ff94c4 55%,
+    #a992ff 58%,
+    #84cbff 61%,
+    #fff 66%,
+    rgba(20, 20, 20, 0.15) 78%,
+    #fff 88%
+  );
+  /* Only the ring is painted: the whole box less the box inside the padding. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
-/* Screen rect, relative to the lid slice (height 1010). The black panel is
-   extended down to the hinge so the transparent gap between the screen and
-   the base lip can't leak the beam behind it; the video keeps its own size. */
-.hero-device-screen {
+.demo-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--bar) + var(--rim) * 0.9);
+}
+
+.demo-dots {
   position: absolute;
-  left: 10.21%;
-  /* A touch above the bezel opening so the page beam cannot leak through
-     the frame's transparent cutout around the camera notch. */
-  top: 11%;
-  width: 79.53%;
-  height: 89.3%;
-  z-index: 1;
-  overflow: hidden;
-  background: #000;
-  line-height: 0;
-  /* Softly rounded glass corners, like a real laptop screen. */
-  border-radius: clamp(4px, 0.7vw, 12px);
+  left: clamp(3px, 0.5vw, 7px);
+  display: flex;
+  gap: clamp(5px, 0.6vw, 8px);
 }
 
-/* Temporary product slideshow inside the laptop screen (until the demo
-   video is ready). Three screenshots stacked and cross-faded on a 6s loop:
-   each holds ~1.5s then hands over with a 0.5s fade, so there is never a
-   black gap between slides. Staggered animation-delays, base opacity 0. */
+.demo-dots i {
+  width: clamp(8px, 0.95vw, 12px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.18),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.14),
+    inset 0 2px 2px rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.demo-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.demo-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.demo-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 62%;
+  padding: 0 clamp(12px, 2vw, 30px);
+  border-radius: 99px;
+  font-size: clamp(9.5px, 0.95vw, 13px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: #3d434e;
+  box-shadow: 0 0 0 0.8px rgba(0, 0, 0, 0.16);
+}
+
+.demo-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.55vw, 21px);
+  background: #f4f2ed;
+  line-height: 0;
+}
+
+/* Three screenshots stacked and cross-faded on a loop, shown until the video
+   plays. */
 .hero-slideshow {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: #000;
-  border-radius: clamp(4px, 0.7vw, 12px);
 }
 
 .hero-slide {
@@ -2702,14 +2784,7 @@ h3 {
   inset: 0;
   width: 100%;
   height: 100%;
-  /* contain, not cover: the whole 16:9 screenshot stays visible. The screen
-     opening is a touch taller than 16:9, so a thin black band top/bottom
-     reads as bezel rather than cropping the image. */
-  object-fit: contain;
-  /* Top-anchored: any letterbox from the aspect mismatch collects at the
-     bottom, so the whole screenshot (including its bottom rows) stays
-     visible instead of being split above and below. */
-  object-position: center top;
+  object-fit: cover;
   opacity: 0;
   will-change: opacity;
   animation: heroSlideFade 30s ease-in-out infinite;
@@ -2758,23 +2833,18 @@ h3 {
 }
 
 /* ------------------------------------------------------------------
-   Product demo video inside the laptop screen.
+   Product demo video inside the window.
 
    It sits above the screenshot slideshow and fades in only once the
    element reports it is actually playing (.is-video on the screen), so a
-   blocked autoplay or a slow network shows the screenshots instead of a
-   black rectangle. Same fit rules as the slides: contain + top anchored,
-   so the whole 16:9 frame stays visible and the aspect mismatch collects
-   as bezel at the bottom. */
+   blocked autoplay or a slow network shows the screenshots instead of an
+   empty window. */
 .hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center top;
-  background: #000;
-  border-radius: clamp(4px, 0.7vw, 12px);
+  object-fit: cover;
   opacity: 0;
   /* Promote once, so the cross-over from slideshow to video cannot cause a
      repaint of the whole hero on a phone. */
@@ -2784,23 +2854,14 @@ h3 {
   z-index: 2;
 }
 
-.hero-device-screen.is-video .hero-video {
+.demo-screen.is-video .hero-video {
   opacity: 1;
 }
 
 /* Once the video is up, stop animating the slides underneath it: the
    keyframes would keep compositing behind an opaque video for nothing. */
-.hero-device-screen.is-video .hero-slideshow {
+.demo-screen.is-video .hero-slideshow {
   display: none;
-}
-
-@media (max-width: 600px) {
-  .hero-device {
-    /* A little smaller than full width on phones, centred, so it does not
-       dominate the screen. */
-    width: 92%;
-    margin-top: 12px;
-  }
 }
 
 /* ---- Trusted by ---- */
