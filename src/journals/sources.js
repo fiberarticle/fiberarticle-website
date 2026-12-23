@@ -31,9 +31,3 @@ export const SOURCES = {
     gives: 'Its list is not open to reuse, so each journal has a button to check it there.',
   },
 }
-
-/** Where the finder learned what each journal publishes. Not one of the lists
-    a fact is checked against, so it is kept apart from them. */
-export const LEARNED_FROM = {
-  openalex: { name: 'OpenAlex', logo: { src: `${LOGOS}/openalex.webp`, width: 900, height: 164 } },
-}

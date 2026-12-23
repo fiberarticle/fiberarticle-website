@@ -57,7 +57,7 @@ html[data-surface='paper'] body {
 
 html[data-surface='light'],
 html[data-surface='light'] body {
-  background: #f4f4f5;
+  background: #fff;
 }
 
 /* ------------------------------------------------------------ desk */

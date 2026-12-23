@@ -51,7 +51,7 @@ export function classify(pathname) {
   return { kind: 'missing' }
 }
 
-/** Blog and policy pages sit on paper, the journal finder on plain light grey;
+/** Blog and policy pages sit on paper, the journal finder on plain white;
     everything else keeps the dark site. */
 export function surfaceFor(pathname) {
   const { kind } = classify(pathname)

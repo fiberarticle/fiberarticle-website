@@ -94,8 +94,8 @@ export default function Footer() {
               <span className="footer-brand-word">Fiberarticle</span>
             </Link>
             <p className="footer-about-text">
-              An Agentic AI that researches, performs literature reviews, and
-              writes publication-ready manuscripts.
+              AI Agents who researches, performs literature reviews, and writes
+              publication-ready manuscripts.
             </p>
           </div>
 

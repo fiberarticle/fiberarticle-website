@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@radix-ui/themes'
 import { ArrowRight, Check, FileText, FileUp, LoaderCircle, X } from 'lucide-react'
 
-import Room from './Room.jsx'
+import Around from './Around.jsx'
 import TextBox from './TextBox.jsx'
 import { ACCEPT, FileError, readPaper } from './readFile.js'
 
@@ -64,9 +64,8 @@ export default function Hero({ kind, onKind, text, onText, paper, onPaper, busy,
 
   return (
     <section className="jf-hero" aria-label="Search">
-      <Room />
-
       <div className="jf-hero-inner">
+        <Around />
         <div className="jf-glass-halo" aria-hidden="true" />
         <form
           className={`jf-glass${over ? ' is-over' : ''}`}

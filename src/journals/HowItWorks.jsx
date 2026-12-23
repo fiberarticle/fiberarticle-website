@@ -2,20 +2,19 @@ import SourceLogo from './SourceLogo.jsx'
 
 /* Five white cards, each with a small drawing of the step it explains. */
 
+/* The top of a real article written by Fiberarticle, 800 by 700. */
+const PAPER = '/journals/paper.webp'
+
 function Describe() {
   return (
     <div className="jf-art jf-art-text">
       <div className="jf-art-bar">
         <b>Your study</b>
-        <i />
-        <i />
-        <i />
       </div>
       <p>
         We tested how <mark>fly ash changes the strength of recycled concrete</mark> after 28 and 90 days of curing.
+        Mixes with 10, 20 and 30 percent fly ash were compared for strength, water absorption and chloride penetration.
       </p>
-      <span />
-      <span />
     </div>
   )
 }
@@ -92,34 +91,48 @@ function Proof() {
             <stop offset="0" stopColor="#cfe2ff" stopOpacity="0.2" />
             <stop offset="1" stopColor="#a9ccff" stopOpacity="0.65" />
           </radialGradient>
-          <linearGradient id="jf-lens" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5b5f66" />
-            <stop offset="1" stopColor="#17181b" />
+          <linearGradient id="jf-grip">
+            <stop offset="0" stopColor="#5d5550" />
+            <stop offset="0.55" stopColor="#2f2926" />
+            <stop offset="1" stopColor="#1d1917" />
           </linearGradient>
+          <linearGradient id="jf-collar">
+            <stop offset="0" stopColor="#8f867e" />
+            <stop offset="0.38" stopColor="#e9e4de" />
+            <stop offset="0.7" stopColor="#a39a91" />
+            <stop offset="1" stopColor="#6f675f" />
+          </linearGradient>
+          <radialGradient id="jf-glass-shade" cy="56%">
+            <stop offset="0.78" stopColor="#1e1814" stopOpacity="0" />
+            <stop offset="1" stopColor="#1e1814" stopOpacity="0.26" />
+          </radialGradient>
+          <clipPath id="jf-glass-clip">
+            <circle r="37" />
+          </clipPath>
         </defs>
         <path d="M56 190a154 154 0 0 1 308 0Z" fill="url(#jf-arc)" stroke="#6ba5f5" strokeWidth="1.2" />
         <path d="M88 190a122 122 0 0 1 244 0Z" fill="#fff" fillOpacity="0.4" stroke="#a9ccff" strokeWidth="1" />
-        <g style={{ filter: 'drop-shadow(0 6px 12px rgba(70, 86, 116, .22))' }}>
-          <path d="M136 56h112l38 38v100H136Z" fill="#fff" />
-          <path d="M248 56v32c0 4 2 6 6 6h32Z" fill="#eceff4" />
+        <g style={{ filter: 'drop-shadow(0 6px 12px rgba(70, 86, 116, .28))' }}>
+          <rect x="120" y="42" width="186" height="190" rx="1.5" fill="#f4f5f7" transform="rotate(3.4 213 150)" />
+          <rect x="118" y="38" width="186" height="190" rx="1.5" fill="#fff" />
         </g>
-        <g fill="#e8ebf0">
-          <rect x="152" y="74" width="42" height="6" rx="3" />
-          <rect x="198" y="74" width="34" height="6" rx="3" />
-          <rect x="152" y="92" width="70" height="6" rx="3" />
-          <rect x="196" y="112" width="74" height="6" rx="3" />
-          <rect x="196" y="130" width="56" height="6" rx="3" />
-          <rect x="152" y="148" width="118" height="6" rx="3" />
-          <rect x="152" y="166" width="86" height="6" rx="3" />
-        </g>
-        <g transform="rotate(38 146 116)">
-          <rect x="139" y="142" width="14" height="46" rx="6" fill="url(#jf-lens)" />
-          <circle cx="146" cy="116" r="27" fill="#fff" fillOpacity="0.72" stroke="#c9ced6" strokeWidth="5" />
-          <circle cx="146" cy="116" r="27" fill="none" stroke="#8b919b" strokeWidth="1" />
-        </g>
-        <g fill="#fff">
-          <path d="m96 118 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
-          <path d="m318 96 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
+        <image href={PAPER} x="118" y="38" width="186" height="162.75" />
+
+        {/* The magnifying glass of the home page (.agent-lens in global.css),
+            in the same colours and proportions. It holds the page once more,
+            2.3 times larger, exactly over the spot it covers. */}
+        <g transform="translate(141 105)">
+          <g transform="rotate(-45)" style={{ filter: 'drop-shadow(0 3px 4px rgba(40, 30, 20, .42))' }}>
+            <path d="M-4.3 38h8.6v37a4.3 4.3 0 0 1-8.6 0Z" fill="url(#jf-grip)" />
+            <rect x="-4.3" y="38" width="8.6" height="7.4" rx="1.2" fill="url(#jf-collar)" />
+          </g>
+          <circle r="39" fill="#fff" />
+          <g clipPath="url(#jf-glass-clip)">
+            <image href={PAPER} width="186" height="162.75" transform="scale(2.3) translate(-23 -67)" />
+            <circle r="39" fill="url(#jf-glass-shade)" />
+          </g>
+          <circle r="37.25" fill="none" stroke="#3b3532" strokeWidth="3.5" />
+          <circle r="35.1" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.8" />
         </g>
       </svg>
     </div>
@@ -131,36 +144,28 @@ function Sealed() {
     <div className="jf-art">
       <svg viewBox="0 0 420 190" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <radialGradient id="jf-wax" cx="38%" cy="32%" r="75%">
-            <stop offset="0" stopColor="#f2616a" />
-            <stop offset="0.6" stopColor="#d32a35" />
-            <stop offset="1" stopColor="#a5141f" />
-          </radialGradient>
           <linearGradient id="jf-inside" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#e6f0ff" />
             <stop offset="1" stopColor="#9fc6fb" />
           </linearGradient>
         </defs>
         <path d="M94 94 210 22l116 72v96H94Z" fill="url(#jf-inside)" stroke="#dfe5ee" />
-        <g style={{ filter: 'drop-shadow(0 3px 6px rgba(70, 86, 116, .18))' }}>
-          <rect x="126" y="54" width="168" height="120" rx="7" fill="#fff" transform="rotate(-4 210 110)" />
-        </g>
-        <g fill="#e8ebf0" transform="rotate(-4 210 110)">
-          <rect x="142" y="70" width="86" height="6" rx="3" />
-          <rect x="142" y="86" width="132" height="6" rx="3" />
-          <rect x="142" y="102" width="112" height="6" rx="3" />
+        <g transform="rotate(-4 210 110)" style={{ filter: 'drop-shadow(0 3px 6px rgba(70, 86, 116, .26))' }}>
+          <rect x="122" y="42" width="176" height="150" rx="1.5" fill="#fff" />
+          <image href={PAPER} x="122" y="42" width="176" height="154" />
         </g>
         <g style={{ filter: 'drop-shadow(0 -2px 8px rgba(70, 86, 116, .16))' }}>
           <path d="M94 94 200 160q10 6 20 0L326 94v100H94Z" fill="#fff" stroke="#eceff4" />
         </g>
         <path d="M94 194 186 146M326 194 234 146" stroke="#eceff4" strokeWidth="1.5" />
-        <g style={{ filter: 'drop-shadow(0 4px 5px rgba(140, 20, 30, .35))' }}>
-          <path
-            fill="url(#jf-wax)"
-            d="M210 126c7-3 12 2 18 4s8 8 8 14 5 10 2 17-9 7-13 12-11 4-17 3-12 1-16-4-9-8-8-15-3-12 2-18 11-6 14-9 6-3 10-4Z"
-          />
-          <path d="M203 151v-4a7 7 0 0 1 14 0v4m-16 0h18v13h-18Z" fill="none" stroke="#8f0f19" strokeWidth="2.4" strokeLinejoin="round" />
-        </g>
+        <image
+          href="/journals/seal.webp"
+          x="177"
+          y="116"
+          width="68"
+          height="68"
+          style={{ filter: 'drop-shadow(0 4px 4px rgba(70, 12, 18, .42))' }}
+        />
       </svg>
     </div>
   )

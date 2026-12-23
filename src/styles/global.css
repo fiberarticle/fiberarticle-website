@@ -2603,7 +2603,7 @@ h3 {
   margin: 0 auto;
 }
 
-.demo-squares {
+.squares {
   position: absolute;
   height: auto;
   overflow: visible;
@@ -3656,9 +3656,8 @@ h3 {
   }
 }
 
-/* Holds a page's place while its code arrives, in the colour the finder's
-   room begins with. */
+/* Holds a page's place while its code arrives, on the finder's white. */
 .page-wait {
   min-height: 100svh;
-  background: linear-gradient(180deg, #d3cac1 0%, #ddd3ca 26%, #eaddd8 50%, #efdadd 70%, #e8cdd6 100%);
+  background: #fff;
 }

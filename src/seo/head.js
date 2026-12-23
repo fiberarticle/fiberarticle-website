@@ -3,7 +3,6 @@ import { POSTS, POSTS_BY_SLUG, postPath } from '../blog/registry.js'
 import { TOPICS_BY_ID } from '../blog/topics.js'
 import { postText, stripInline, wordCount } from '../blog/text.js'
 import { LEGAL_META_BY_SLUG, legalPath } from '../legal/meta.js'
-import { FAQ } from '../journals/faq.js'
 
 /**
  * The <head> of every page, described as plain data. The same description is
@@ -53,12 +52,12 @@ function homeHead() {
   return {
     title: 'Fiberarticle',
     description:
-      'An Agentic AI that researches, performs literature reviews, and writes publication-ready manuscripts.',
+      'AI Agents who researches, performs literature reviews, and writes publication-ready manuscripts.',
     canonical: ORIGIN,
     og: {
       title: 'Fiberarticle',
       description:
-        'An Agentic AI that researches, performs literature reviews, and writes publication-ready manuscripts.',
+        'AI Agents who researches, performs literature reviews, and writes publication-ready manuscripts.',
       type: 'website',
       url: ORIGIN,
     },
@@ -98,7 +97,7 @@ function journalsHead() {
       type: 'website',
       url,
       image: `${ORIGIN}/journals/og.jpg`,
-      imageAlt: 'The Fiberarticle journal finder: a glass search box with cards for quartile, Scopus status and author fee floating around it',
+      imageAlt: 'The Fiberarticle journal finder: find the right journals for your manuscript',
     },
     jsonLd: [
       {
@@ -114,15 +113,6 @@ function journalsHead() {
         isAccessibleForFree: false,
         offers: { '@type': 'Offer', price: '4799', priceCurrency: 'INR', description: 'Yearly plan' },
         publisher: ORGANIZATION,
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQ.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
-        })),
       },
       breadcrumbs([
         ['Home', '/'],

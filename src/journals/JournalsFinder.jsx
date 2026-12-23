@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ChevronDown, RotateCw } from 'lucide-react'
+import { RotateCw } from 'lucide-react'
 
 import Footer from '../components/Footer.jsx'
 import { headFor } from '../seo/head.js'
@@ -15,7 +14,6 @@ import Unlock from './Unlock.jsx'
 import VenueCard from './VenueCard.jsx'
 import { findVenues, getStanding } from './api.js'
 import { plural } from './format.js'
-import { FAQ } from './faq.js'
 import { keepDraft, takeDraft } from './plan.js'
 import { SOURCES } from './sources.js'
 import './journals.css'
@@ -282,27 +280,6 @@ export default function JournalsFinder() {
               2025, so it is not used here. Fiberarticle is independent. It is not connected with or endorsed by any of
               these organisations, and their names and logos belong to them.
             </p>
-          </div>
-        </section>
-
-        <section className="jf-faq" aria-labelledby="jf-faq-title">
-          <div className="jf-wrap jf-faq-inner">
-            <h2 id="jf-faq-title">Before you send your paper</h2>
-            <div>
-              {FAQ.map((item) => (
-                <details key={item.q}>
-                  <summary>
-                    {item.q}
-                    <ChevronDown size={18} aria-hidden="true" />
-                  </summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-              <p className="jf-small">
-                Read more: <Link to="/blogs/how-to-choose-the-right-journal/">how to choose the right journal</Link> and{' '}
-                <Link to="/blogs/how-to-check-scopus-indexed-journal/">how to check if a journal is in Scopus</Link>.
-              </p>
-            </div>
           </div>
         </section>
       </main>
