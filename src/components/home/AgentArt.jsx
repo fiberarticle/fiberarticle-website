@@ -16,7 +16,7 @@ function Img({ src, alt = '', ...rest }) {
   return <img src={src} alt={alt} fetchpriority="low" decoding="async" draggable="false" {...rest} />
 }
 
-/* x and y are the tile's centre; w is the logo's width. */
+/* x and y are the logo's centre; w is its width. */
 const place = ({ x, y, w, r = 0 }) => ({
   left: `${x}cqw`,
   top: `${y}cqw`,
@@ -25,19 +25,17 @@ const place = ({ x, y, w, r = 0 }) => ({
 })
 
 const INDEXES = [
-  { file: 'arxiv.svg', name: 'arXiv', x: 23, y: 15, w: 28, r: -6 },
-  { file: 'crossref.svg', name: 'Crossref', x: 73, y: 21, w: 34, r: 5 },
-  { file: 'openalex.webp', name: 'OpenAlex', x: 27, y: 37.5, w: 33, r: 4 },
-  { file: 'semantic-scholar.svg', name: 'Semantic Scholar', x: 63, y: 54, w: 53, r: -4 },
+  { file: 'arxiv.svg', name: 'arXiv', x: 26, y: 15.5, w: 37, r: -7 },
+  { file: 'crossref.svg', name: 'Crossref', x: 72, y: 20, w: 44, r: 6 },
+  { file: 'openalex.webp', name: 'OpenAlex', x: 29.5, y: 36, w: 43, r: 5 },
+  { file: 'semantic-scholar.svg', name: 'Semantic Scholar', x: 61, y: 53.5, w: 66, r: -5 },
 ]
 
 export function ResearcherArt() {
   return (
     <div className="agent-stage" role="img" aria-label="The four indexes searched: arXiv, Crossref, OpenAlex and Semantic Scholar">
       {INDEXES.map(({ file, name, ...at }) => (
-        <span key={name} className="agent-tile" style={place(at)}>
-          <Img src={logo(file)} />
-        </span>
+        <Img key={name} className="agent-mark" src={logo(file)} style={place(at)} />
       ))}
     </div>
   )

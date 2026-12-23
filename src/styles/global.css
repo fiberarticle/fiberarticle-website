@@ -3120,26 +3120,6 @@ h3 {
   user-select: none;
 }
 
-/* Logo tiles: solid white cards, laid down at slight angles. */
-.agent-tile {
-  position: absolute;
-  padding: 4cqw 4.6cqw;
-  border-radius: 3.4cqw;
-  background: #fff;
-  box-shadow: var(--lift);
-  transform: translate(-50%, -50%) rotate(var(--r));
-  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.agent-tile img {
-  width: var(--w);
-  height: auto;
-}
-
-.home-agent:hover .agent-tile {
-  transform: translate(-50%, -50%) rotate(0deg);
-}
-
 /* Paper pages */
 .agent-page {
   position: absolute;
@@ -3372,10 +3352,6 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .agent-lens {
     animation: none;
-  }
-
-  .agent-tile {
-    transition: none;
   }
 }
 
