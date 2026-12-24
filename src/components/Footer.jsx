@@ -14,7 +14,7 @@ const COLUMNS = [
       { to: '/journals-finder/', label: 'Journal Finder' },
       { to: '/pricing/', label: 'Pricing' },
       { to: '/blogs/', label: 'Blogs' },
-      { href: APP_URL, label: 'Sign up' },
+      { href: APP_URL, label: 'Sign up', memberLabel: 'Home' },
     ],
   },
   {
@@ -110,7 +110,14 @@ export default function Footer() {
                     </Link>
                   ) : (
                     <a key={link.label} className="footer-link" href={link.href}>
-                      {link.label}
+                      {link.memberLabel ? (
+                        <>
+                          <span className="for-guests">{link.label}</span>
+                          <span className="for-members">{link.memberLabel}</span>
+                        </>
+                      ) : (
+                        link.label
+                      )}
                     </a>
                   ),
                 )}

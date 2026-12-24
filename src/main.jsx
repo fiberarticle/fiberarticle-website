@@ -6,10 +6,12 @@ import '@radix-ui/themes/styles.css'
 import Root from './Root.jsx'
 import { preloadForPath } from './routes.js'
 import { startAnalytics } from './lib/analytics.js'
+import { watchSignIn } from './lib/signedIn.js'
 import './styles/global.css'
 import './styles/blog.css'
 
 startAnalytics()
+watchSignIn()
 
 const container = document.getElementById('root')
 

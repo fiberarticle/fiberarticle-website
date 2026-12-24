@@ -104,7 +104,8 @@ export default function Navbar() {
               radius="large"
             >
               <a href="https://app.fiberarticle.com">
-                Sign up
+                <span className="for-guests">Sign up</span>
+                <span className="for-members">Home</span>
                 <svg
                   width="17"
                   height="17"

@@ -3661,3 +3661,14 @@ h3 {
   min-height: 100svh;
   background: #fff;
 }
+
+/* Words for people who are signed in to the app and for everyone else
+   (src/lib/signedIn.js). */
+.for-members,
+[data-signed-in] .for-guests {
+  display: none;
+}
+
+[data-signed-in] .for-members {
+  display: inline;
+}
