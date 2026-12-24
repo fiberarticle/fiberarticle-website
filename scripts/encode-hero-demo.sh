@@ -1,47 +1,49 @@
 #!/usr/bin/env bash
-# Encodes the Remotion master into the two web copies the hero <video> uses,
-# plus the poster the fallback shows before the first frame decodes.
+# Encodes the Remotion master into the web copies the hero <video> uses, plus
+# the poster shown before the first frame decodes.
 #
-#   usage: bash scripts/encode-hero-demo.sh [path-to-master.mp4]
+#   usage: bash scripts/encode-hero-demo.sh path-to-master.mp4 [name]
 #
-# The master is visually lossless (CRF 16) and far too heavy to ship. The web
-# copy keeps the full 2560x1440 frame — the hero is a Retina laptop screen, so
-# downscaling shows — but drops to ~1.5 Mbps, which faststart can begin playing
-# on the first few hundred KB.
+# demo.mp4        2560x1440 at 60 fps, for laptops, desktops and TVs
+# demo-1080.mp4   1920x1080 at 60 fps, for phones, and for every screen whose
+#                 decoder stops below 1440p at 60 fps (many TVs). A phone shows
+#                 the frame at most 1300 real pixels wide, so nothing is lost.
 #
-# H.264 only, deliberately. VP9/AV1 compress this better, but H.264 is the one
-# codec with hardware decoding on every phone and laptop, and a 1440p loop that
-# falls back to a software decoder is exactly the stutter this is meant to
-# avoid. No audio track at all: the film is silent, and a missing track is one
-# less thing for iOS autoplay to object to.
+# H.264 only, deliberately: it is the one codec with hardware decoding on every
+# phone and laptop. No audio track at all: the film is silent, and a missing
+# track is one less thing for iOS autoplay to object to.
 #
-# Colour handling is not optional here. The Remotion master comes out as
-# yuvj420p / full range with a BT.601 (bt470bg) matrix tag. Browsers ignore the
-# full-range flag on H.264 and expand the picture as if it were 16-235, which
-# pushes the product UI — 92% of its pixels sit above Y=235 — straight into
-# clipped white: Chrome decoded the master's (247,244,239) page background as
-# (255,255,250). So the web copy is converted to what every decoder assumes,
-# BT.709 limited range, and tagged as such.
+# The master comes out of Remotion as full range with a BT.601 matrix tag.
+# Browsers ignore the full-range flag on H.264 and would push the light page
+# background into clipped white, so the web copies are converted to what every
+# decoder assumes, BT.709 limited range, and tagged as such.
 set -euo pipefail
 
-SRC="${1:-$HOME/Downloads/Fiberarticle_Product_Demo.mp4}"
+SRC="${1:?give the master file}"
+NAME="${2:-demo}"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/public/hero"
-
 [ -f "$SRC" ] || { echo "master not found: $SRC" >&2; exit 1; }
 mkdir -p "$OUT"
 
-echo "==> demo.mp4 (H.264 high, BT.709 limited range, faststart, no audio)"
-ffmpeg -y -hide_banner -loglevel error -i "$SRC" \
-  -vf "scale=in_color_matrix=bt470bg:out_color_matrix=bt709:in_range=full:out_range=limited" \
-  -c:v libx264 -profile:v high -level 5.0 -preset slow -tune animation -crf 29 \
-  -maxrate 6M -bufsize 12M \
-  -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-  -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709:fullrange=off" \
-  -g 150 -keyint_min 150 -sc_threshold 0 \
-  -movflags +faststart -an "$OUT/demo.mp4"
+# zscale, not scale: swscale's shortcut for this step turned the page green and
+# three shades darker.
+COLOUR="matrixin=470bg:rangein=full:matrix=709:range=limited:primariesin=709:transferin=709:primaries=709:transfer=709"
 
-echo "==> demo-poster.webp (first frame of the dashboard)"
-ffmpeg -y -hide_banner -loglevel error -ss 1.2 -i "$SRC" -frames:v 1 \
-  -c:v libwebp -quality 82 "$OUT/demo-poster.webp"
+encode() { # file, size, level, crf, maxrate
+  ffmpeg -y -hide_banner -loglevel error -i "$SRC" \
+    -vf "zscale=w=${2%:*}:h=${2#*:}:filter=lanczos:$COLOUR" \
+    -c:v libx264 -profile:v high -level "$3" -preset slow -tune animation -crf "$4" \
+    -maxrate "$5" -bufsize "$6" \
+    -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709:fullrange=off" \
+    -g 120 -keyint_min 60 -movflags +faststart -an "$OUT/$1"
+}
 
-ls -lh "$OUT/demo.mp4" "$OUT/demo-poster.webp"
+encode "$NAME.mp4" 2560:1440 5.1 25 10M 12M &
+encode "$NAME-1080.mp4" 1920:1080 4.2 25 6M 8M &
+wait
+
+ffmpeg -y -hide_banner -loglevel error -i "$SRC" -frames:v 1 \
+  -c:v libwebp -quality 84 "$OUT/$NAME-poster.webp"
+
+ls -lh "$OUT/$NAME".mp4 "$OUT/$NAME"-*

@@ -17,3 +17,6 @@ npm-debug.log*
 # Heavy PNG source screenshots. Only the compressed WebP versions are
 # shipped to the site, so the large originals are kept out of the repo.
 public/product-screenshots/*.png
+
+# The film (video/): what Remotion makes
+video/out/

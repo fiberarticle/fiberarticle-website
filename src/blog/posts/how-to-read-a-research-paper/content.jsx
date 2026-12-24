@@ -178,7 +178,7 @@ export default {
         },
         'Write the note on the day you read the paper. A note written a week later is usually written from memory, and memory is exactly what the note was meant to replace.',
         'The last habit matters more than it looks. Copied lines without quotation marks are how careful students end up with plagiarism in their drafts, as [how to avoid plagiarism](/blogs/how-to-avoid-plagiarism/) explains. And if you use the same headings for every paper, your notes become a table almost by themselves, which is exactly what a [literature review matrix](/blogs/literature-review-matrix/) is.',
-        '[Fiberarticle](https://app.fiberarticle.com)\'s Extract tool builds that kind of table for you. You name the columns you care about, such as method, dataset or accuracy, and it fills each cell from the paper along with a supporting quote, so every value can be checked against the source.',
+        '[Fiberarticle](https://app.fiberarticle.com)\'s Literature Reviewer builds that kind of table for you. It reads each paper it selects and fills in the method, the dataset, the results and the limitations, one row for each paper, so every value can be checked against the source.',
       ],
     },
     {

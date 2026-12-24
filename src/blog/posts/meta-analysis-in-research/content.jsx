@@ -287,7 +287,7 @@ export default {
   ],
 
   cta: {
-    title: 'Pull the numbers out of every paper',
-    text: 'Fiberarticle finds papers across arXiv, OpenAlex, Semantic Scholar and Crossref, and its Extract builds a table with your own columns across the papers you choose, with a short supporting quote from the paper for every cell, and exports it as CSV. One payment unlocks all of it, for good.',
+    title: 'Get every paper into one table',
+    text: 'Fiberarticle finds papers across arXiv, OpenAlex, Semantic Scholar and Crossref, and its Literature Reviewer puts the methods, metrics and results of each paper it reads into one evidence matrix that exports as CSV. One payment unlocks all of it, for good.',
   },
 }

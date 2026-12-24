@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 import {
-  AssistantArt,
+  AgentArt,
   FullTextArt,
   ModelArt,
   ResearcherArt,
@@ -44,13 +44,13 @@ const CARDS = [
     ],
   },
   {
-    Art: AssistantArt,
+    Art: AgentArt,
     colour: '#4f90e4',
-    title: 'Cited answers from the best papers',
+    title: 'Any research task, start to finish',
     points: [
-      'AI Assistant answers any research question in plain language',
-      'Each answer links to the papers it drew on',
-      'Says so when the evidence is thin',
+      'Agent searches papers and answers with citations you can open',
+      'Makes tables, figures and code, and shows you every step',
+      'Works with your own PDFs, data files and pictures',
     ],
   },
   {
@@ -171,7 +171,7 @@ export default function HomeAgents() {
             </h2>
             <p className="home-agents-lede">
               Your agentic research team: one finds papers, one reviews them, one
-              writes, one answers.
+              writes, one does any task you give it.
             </p>
           </div>
         </div>

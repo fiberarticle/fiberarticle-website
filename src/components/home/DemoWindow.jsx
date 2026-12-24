@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import Squares from '../Squares.jsx'
 import { scatter } from '../../lib/scatter.js'
@@ -46,12 +46,65 @@ const PHONE = {
   }),
 }
 
+const FULL = '/hero/demo.mp4'
+const LIGHTER = '/hero/demo-1080.mp4'
+
 /* The product demo in a thin frame made of tiny squares, dark brown to gold. */
 export default function DemoWindow() {
-  // The screenshots stay mounted and keep cross-fading until the video is
-  // demonstrably playing, so a blocked autoplay, a codec gap or a failed
-  // fetch never leaves an empty window.
+  const video = useRef(null)
+  // The first frame of the film lies under it until it is demonstrably
+  // playing, so the start is not visible and nobody waits before an empty
+  // window. Only when no copy can be played do the screenshots take over.
   const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    const el = video.current
+    if (!el) return undefined
+    // It may have started before this script was there.
+    if (!el.paused && el.readyState >= 3) setPlaying(true)
+
+    // Battery savers and some TVs do not start a video by themselves. The
+    // first touch, click, key or return to the page does it.
+    const start = () => {
+      if (el.paused) el.play().catch(() => {})
+    }
+    const back = () => document.visibilityState === 'visible' && start()
+    start()
+    const wakes = ['pointerdown', 'touchend', 'keydown']
+    wakes.forEach((name) => window.addEventListener(name, start, { passive: true }))
+    document.addEventListener('visibilitychange', back)
+
+    // Some devices say that they can play the large copy and then drop its
+    // frames. They get the lighter one, from the same place in the film.
+    let before = null
+    const watch = setInterval(() => {
+      const now = el.getVideoPlaybackQuality?.()
+      if (!now || el.paused || document.visibilityState !== 'visible') {
+        before = null
+        return
+      }
+      if (before) {
+        const shown = now.totalVideoFrames - before.totalVideoFrames
+        const lost = now.droppedVideoFrames - before.droppedVideoFrames
+        if (shown > 60 && lost / shown > 0.2 && el.currentSrc.endsWith(FULL)) {
+          clearInterval(watch)
+          const at = el.currentTime
+          el.src = LIGHTER
+          el.currentTime = at
+          el.play().catch(() => {})
+          return
+        }
+      }
+      before = now
+    }, 2500)
+
+    return () => {
+      clearInterval(watch)
+      wakes.forEach((name) => window.removeEventListener(name, start))
+      document.removeEventListener('visibilitychange', back)
+    }
+  }, [])
 
   return (
     <div className="demo">
@@ -59,19 +112,25 @@ export default function DemoWindow() {
       <Squares field={PHONE} className="demo-squares-phone" />
 
       <div className="demo-frame">
-        <div className={`demo-screen${playing ? ' is-video' : ''}`}>
-          <div className="hero-slideshow" aria-hidden="true">
-            {['image-1', 'image-2', 'image-3'].map((name) => (
-              <img key={name} className="hero-slide" src={`/product-screenshots/${name}.webp`} alt="" />
-            ))}
-          </div>
+        <div className={`demo-screen${playing && !failed ? ' is-video' : ''}`}>
+          {failed ? (
+            <div className="hero-slideshow" aria-hidden="true">
+              {['image-1', 'image-2', 'image-3'].map((name) => (
+                <img key={name} className="hero-slide" src={`/product-screenshots/${name}.webp`} alt="" />
+              ))}
+            </div>
+          ) : (
+            <img className="hero-first" src="/hero/demo-poster.webp" alt="" fetchPriority="high" decoding="async" />
+          )}
 
           {/* Looping silently, with no controls. muted + playsInline are what
-              let iOS and Android autoplay it at all; one H.264 source on
-              purpose, since it has hardware decoding on every device. */}
+              let iOS and Android autoplay it at all. H.264 has hardware
+              decoding on every device. The codec names let a browser skip a
+              copy that its decoder cannot play, before it loads anything:
+              avc1.640033 is 1440p at 60 frames, avc1.64002a is 1080p at 60. */}
           <video
+            ref={video}
             className="hero-video"
-            src="/hero/demo.mp4"
             poster="/hero/demo-poster.webp"
             autoPlay
             muted
@@ -79,11 +138,15 @@ export default function DemoWindow() {
             playsInline
             preload="auto"
             disablePictureInPicture
+            disableRemotePlayback
             aria-hidden="true"
             tabIndex={-1}
             onPlaying={() => setPlaying(true)}
-            onError={() => setPlaying(false)}
-          />
+          >
+            <source src={LIGHTER} type='video/mp4; codecs="avc1.64002a"' media="(max-width: 767px)" />
+            <source src={FULL} type='video/mp4; codecs="avc1.640033"' />
+            <source src={LIGHTER} type="video/mp4" onError={() => setFailed(true)} />
+          </video>
         </div>
       </div>
     </div>

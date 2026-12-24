@@ -49,18 +49,17 @@ const SELF_INCLUDED = [
   ['AI Researcher:', 'finds the right papers from 200 million+ across scholarly indexes.', '#fca91e'],
   ['AI Literature Reviewer:', 'builds your evidence matrix and shows the gaps to work on.', '#50c158'],
   ['AI Article Writer:', 'researches your topic, then writes a full manuscript.', '#ff7db1'],
-  ['AI Assistant:', 'answers your research questions with citations from real papers.', '#4f90e4'],
+  ['AI Agent:', 'does any research task you give it, from one question to tables, figures and code.', '#4f90e4'],
   [null, 'Format to your journal’s template and export to Word, PDF or LaTeX.'],
   [null, 'Use our AI, your own API key or a local model.'],
 ]
 
-/* Deliberately the same four jobs the other card promises, so the two lists
-   read against each other and the difference is concrete rather than vague. */
+/* Jobs the other card promises and the app does not do, so the two lists read
+   against each other. Scripts, figures and tables are not here any more: the
+   Agent makes them. */
 const SELF_EXCLUDED = [
   'Dataset collection and processing',
-  'Programming and scripts',
   'Implementations and evaluations',
-  'Figures and tables generation',
 ]
 
 /* Deliberately all in "we", so the difference from the first plan is obvious

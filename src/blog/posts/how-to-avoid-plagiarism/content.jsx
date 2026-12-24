@@ -68,7 +68,7 @@ export default {
           style: 'check',
         },
         'It feels slow for the first hour. After that it saves time, because you never have to hunt for a source again.',
-        'If you are taking notes from many papers, [Fiberarticle](https://app.fiberarticle.com) can help. Its Extract feature builds a table with columns you choose, up to 20 of them across up to 50 papers, and gives a short supporting quote from the paper for each cell, so every note arrives with its source. You can export the table as CSV.',
+        'If you are taking notes from many papers, [Fiberarticle](https://app.fiberarticle.com) can help. Its Literature Reviewer fills an evidence matrix with one row for each paper it reads, so every note stays beside its source. You can export the matrix as CSV.',
       ],
     },
     {

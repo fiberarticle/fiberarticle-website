@@ -83,6 +83,14 @@ function page(pathname, { body = '', content } = {}) {
         ? `  <link rel="stylesheet" crossorigin href="/assets/${finderStyles[0]}">\n  </head>`
         : '</head>',
     )
+    // The first frame of the demo film comes with the page, so that the window
+    // is filled at once and the film starts from the same picture.
+    .replace(
+      '</head>',
+      pathname === '/'
+        ? '  <link rel="preload" as="image" type="image/webp" href="/hero/demo-poster.webp" fetchpriority="high">\n  </head>'
+        : '</head>',
+    )
     .replace(ROOT, `<div id="root">${body}</div>`)
 }
 

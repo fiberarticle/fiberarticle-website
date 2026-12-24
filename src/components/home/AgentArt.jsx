@@ -94,14 +94,11 @@ export function ReviewerArt() {
   )
 }
 
-export function AssistantArt() {
+export function AgentArt() {
   return (
-    <div className="agent-stage">
-      <Img
-        className="agent-chat"
-        src={`${BASE}/assistant-chat.webp`}
-        alt="A question about retrieval augmented generation, answered with two numbered sources"
-      />
+    <div className="agent-stage" role="img" aria-label="A question to the Agent, and the chart it made from six published studies">
+      <Img className="agent-question" src={`${BASE}/agent-question.webp`} />
+      <Img className="agent-chart" src={`${BASE}/agent-chart.webp`} />
     </div>
   )
 }

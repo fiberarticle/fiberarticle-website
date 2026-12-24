@@ -174,7 +174,7 @@ export default {
       caption: 'the same table, on a screen, ready to export',
       body: [
         'You do not need special software. A spreadsheet in Excel or Google Sheets works well: freeze the top row, turn on text wrapping, and use filters to show one theme at a time. Some people keep the matrix in a notes app such as Notion or Obsidian, or use tags and notes inside a reference manager like Zotero.',
-        'Research tools can also build a first draft for you. [Fiberarticle](https://app.fiberarticle.com)\'s Literature Reviewer reads each paper it selects and fills an evidence matrix with the contribution, methodology, models, dataset, tools, metrics, results, limitations, unresolved problems, assumptions, missing evaluations and opportunities, and it tells you whether it read the full text or only the abstract. Its Extract feature lets you set your own columns, up to twenty across up to fifty papers, with a short supporting quote from the paper for every cell. Both export as CSV, so the table opens straight in your spreadsheet.',
+        'Research tools can also build a first draft for you. [Fiberarticle](https://app.fiberarticle.com)\'s Literature Reviewer reads each paper it selects and fills an evidence matrix with the contribution, methodology, models, dataset, tools, metrics, results, limitations, unresolved problems, assumptions, missing evaluations and opportunities, and it tells you whether it read the full text or only the abstract. It exports as CSV, so the table opens straight in your spreadsheet.',
         'Treat any automatic draft as a starting point. Check the cells against the papers, especially where only the abstract was available, and keep a column for your own comments, because the thinking in a review is still yours.',
         'Meera\'s matrix now has eighty-four rows. At her next review meeting Professor Rathore asked about standardised reading tests again. She filtered one column and answered in ten seconds.',
       ],
@@ -211,6 +211,6 @@ export default {
 
   cta: {
     title: 'Get a first draft of your matrix',
-    text: 'Fiberarticle\'s Literature Reviewer fills an evidence matrix for the papers it reads, and Extract builds a table with your own columns and a supporting quote for every cell. Both export as CSV. One payment unlocks all of it, for good.',
+    text: 'Fiberarticle\'s Literature Reviewer fills an evidence matrix for the papers it reads, from methods and datasets to limitations and gaps, and exports it as CSV. One payment unlocks all of it, for good.',
   },
 }

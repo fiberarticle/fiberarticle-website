@@ -110,7 +110,7 @@ export default {
           ],
           tone: 'green',
         },
-        'A [literature review matrix](/blogs/literature-review-matrix/) makes step two much faster. Esther added a column called "variables measured" and filled it for every paper. Tools such as Fiberarticle\'s Extract can draft a table like this across many papers, with a short supporting quote for each cell, but she still checked every cell against the paper before drawing an arrow from it.',
+        'A [literature review matrix](/blogs/literature-review-matrix/) makes step two much faster. Esther added a column called "variables measured" and filled it for every paper. Tools such as Fiberarticle\'s Literature Reviewer can draft a table of methods, data and results across many papers, but she still checked every cell against the paper before drawing an arrow from it.',
         {
           note: 'one of her boxes, network signal, came from her own pilot visits rather than from a paper: two shopkeepers said they stopped using UPI because payments failed during the monsoon. Experience from your setting is a fair source, as long as you say so in the narrative.',
           label: 'remember',
@@ -225,6 +225,6 @@ export default {
 
   cta: {
     title: 'See which variables your papers have already measured',
-    text: 'Fiberarticle\'s Extract builds a table with your own columns across the papers you choose, with a short supporting quote from the paper for every cell, and exports it as CSV. One payment unlocks all of it, for good.',
+    text: 'Fiberarticle\'s Literature Reviewer reads the papers it selects and fills an evidence matrix with the methods, datasets, metrics and results of each, and exports it as CSV. One payment unlocks all of it, for good.',
   },
 }
