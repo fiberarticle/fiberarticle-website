@@ -1,47 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Maximize2, Minimize2 } from 'lucide-react'
 
 import { MAX_TEXT } from './api.js'
-
-const THUMB = 30
+import useThumb from './useThumb.js'
 
 /** The box for the abstract. It keeps one size; "Expand" opens it over the
     rest of the glass card, which stays exactly as large as it was. */
 export default function TextBox({ id, value, onChange, problem, problemId, wide, onWide, onSubmit }) {
-  const area = useRef(null)
-  const thumb = useRef(null)
-  const [scrolls, setScrolls] = useState(false)
-
-  function follow() {
-    const { scrollTop, scrollHeight, clientHeight } = area.current
-    const room = scrollHeight - clientHeight
-    setScrolls(room > 2)
-    thumb.current.style.top = `${(scrollTop / Math.max(1, room)) * (clientHeight - THUMB - 16) + 8}px`
-  }
-
-  useLayoutEffect(follow, [value, wide])
-
-  useEffect(() => {
-    if (typeof ResizeObserver === 'undefined') return undefined
-    const watch = new ResizeObserver(follow)
-    watch.observe(area.current)
-    return () => watch.disconnect()
-  }, [])
-
-  function drag(event) {
-    event.preventDefault()
-    const text = area.current
-    const from = { y: event.clientY, top: text.scrollTop }
-    const each = (text.scrollHeight - text.clientHeight) / Math.max(1, text.clientHeight - THUMB - 16)
-    const grip = event.currentTarget
-    grip.setPointerCapture(event.pointerId)
-    grip.onpointermove = (move) => {
-      text.scrollTop = from.top + (move.clientY - from.y) * each
-    }
-    grip.onlostpointercapture = () => {
-      grip.onpointermove = null
-    }
-  }
+  const { area, follow, thumb } = useThumb({ length: 30, inset: 8, again: `${wide} ${value}` })
 
   return (
     <div className="jf-field">
@@ -70,7 +35,7 @@ export default function TextBox({ id, value, onChange, problem, problemId, wide,
               if (event.key === 'Escape' && wide) onWide(false)
             }}
           />
-          <span ref={thumb} className="jf-box-thumb" hidden={!scrolls} aria-hidden="true" onPointerDown={drag} />
+          <span {...thumb} />
         </div>
         <button
           type="button"

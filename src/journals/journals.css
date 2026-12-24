@@ -412,19 +412,18 @@
   outline: none;
 }
 
-/* A short thumb, only while the pointer is over the text. */
-.jf-box-thumb {
+/* A short thumb, only while the pointer is over what scrolls (useThumb.js). */
+.jf-thumb {
   position: absolute;
   right: 0;
   width: 14px;
-  height: 30px;
   cursor: grab;
   touch-action: none;
   opacity: 0;
   transition: opacity 0.15s ease;
 }
 
-.jf-box-thumb::before {
+.jf-thumb::before {
   content: '';
   position: absolute;
   inset: 0 5px;
@@ -433,13 +432,14 @@
 }
 
 @media (hover: hover) {
-  .jf-box-thumb:hover::before {
+  .jf-thumb:hover::before {
     background: rgba(58, 36, 48, 0.58);
   }
 }
 
-.jf-box-text:hover .jf-box-thumb,
-.jf-box-thumb:active {
+.jf-box-text:hover .jf-thumb,
+.jf-details:hover .jf-thumb,
+.jf-thumb:active {
   opacity: 1;
 }
 
@@ -897,8 +897,6 @@
 /* A grade is a piece of its metal: it lifts under the pointer, a light runs
    over it, and it sinks when pressed. */
 .jf .jf-grade-row .jf-medal {
-  position: relative;
-  overflow: hidden;
   font-weight: 600;
   color: var(--metal-ink);
   background: var(--metal);
@@ -921,8 +919,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.75) 50%, transparent 64%);
-  transform: translateX(-101%);
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, 0.75) 50%, transparent 55%) 100% 0 / 300% 100%
+    no-repeat;
 }
 
 .jf .jf-grade-row .jf-medal:hover {
@@ -936,8 +935,8 @@
   }
 
   .jf .jf-medal:hover::after {
-    transform: translateX(101%);
-    transition: transform 0.55s ease;
+    background-position: 0 0;
+    transition: background-position 0.55s ease;
   }
 }
 
@@ -954,12 +953,90 @@
   opacity: 1;
   color: var(--metal-ink);
   background: var(--metal);
-  box-shadow:
-    inset 0 0 0 1px var(--metal-edge),
-    inset 0 2px 1px rgba(255, 255, 255, 0.75),
-    0 0 0 var(--ring-gap, 2px) rgba(14, 58, 42, 0.95),
-    0 0 0 var(--ring, 4.5px) #fff,
-    0 8px 18px -4px rgba(2, 22, 12, 0.7);
+}
+
+.jf .jf-grade-row button,
+.jf .jf-toggles button {
+  position: relative;
+}
+
+.jf-tick {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  background: #15803d;
+  animation: jf-tick-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.jf-tick svg {
+  width: 62%;
+  height: 62%;
+}
+
+/* Smaller where the letters come close to the corner. */
+.jf-toggles .jf-tick {
+  top: 7px;
+  right: 8px;
+  width: 15px;
+  height: 15px;
+}
+
+/* On a phone "All" has a row of its own, so the grades under it are wide
+   enough to hold a tick beside their letters. */
+@media (max-width: 560px) {
+  .jf-grade-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .jf .jf-grade-row > :first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .jf-grade-row .jf-medal .jf-tick {
+    top: 5px;
+    right: 5px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .jf .jf-toggles button:not(.jf-clear) {
+    padding-inline: 21px;
+  }
+
+  .jf-toggles .jf-tick {
+    top: 6px;
+    right: 6px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .jf .jf-grade-row .jf-medal {
+    padding-right: 11px;
+  }
+
+  .jf-grade-row .jf-medal .jf-tick {
+    top: 4px;
+    right: 4px;
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@keyframes jf-tick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
 }
 
 .jf .jf-weather button:focus-visible {
@@ -984,7 +1061,7 @@
 
 .jf .jf-toggles button {
   min-height: 42px;
-  padding: 8px 16px;
+  padding: 8px 27px;
   border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 500;
@@ -1200,9 +1277,7 @@ body[data-scroll-locked]:has(.jf) {
 /* ------------------------------------------------------------ the sheets */
 
 .jf-desk {
-  margin-top: clamp(24px, 4vw, 48px);
-  padding: clamp(28px, 5vw, 64px) 0;
-  background: #ede9e6;
+  padding: clamp(24px, 4vw, 48px) 0 0;
 }
 
 .jf-sheets {
@@ -1259,16 +1334,16 @@ body[data-scroll-locked]:has(.jf) {
   border-radius: 26px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(70, 58, 52, 0.05),
-    0 2px 5px rgba(70, 58, 52, 0.16);
+    0 0 0 1px #e6e5e9,
+    0 2px 6px rgba(38, 32, 40, 0.06);
   transition: box-shadow 0.16s ease;
 }
 
 @media (hover: hover) {
   .jf-sheet:hover {
     box-shadow:
-      0 0 0 1px rgba(70, 58, 52, 0.08),
-      0 12px 26px -8px rgba(70, 58, 52, 0.32);
+      0 0 0 1px #dcdbe0,
+      0 12px 26px -10px rgba(38, 32, 40, 0.24);
   }
 }
 
@@ -1472,9 +1547,7 @@ body[data-scroll-locked]:has(.jf) {
   max-height: min(860px, calc(100dvh - 32px));
   margin: auto;
   padding: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   border: 0;
   border-radius: 28px;
   background: #fff;
@@ -1483,6 +1556,30 @@ body[data-scroll-locked]:has(.jf) {
 
 .jf-details::backdrop {
   background: rgba(38, 32, 40, 0.52);
+}
+
+.jf-details-scroll {
+  max-height: inherit;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A phone's own bar is already thin and fades by itself, so it stays there. */
+@media (hover: hover) {
+  .jf-details-scroll {
+    scrollbar-width: none;
+  }
+
+  .jf-details-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .jf-details .jf-thumb {
+    display: none;
+  }
 }
 
 .jf-details-body {
@@ -1944,8 +2041,6 @@ body[data-scroll-locked]:has(.jf) {
   }
 
   .jf .jf-grade-row button {
-    --ring-gap: 1px;
-    --ring: 3px;
     flex-direction: column;
     align-items: center;
     padding: 7px 2px;

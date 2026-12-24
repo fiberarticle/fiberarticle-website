@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { Check, SlidersHorizontal } from 'lucide-react'
 
 import Pick from './Pick.jsx'
 import { SUBJECTS } from './subjects.js'
@@ -19,6 +19,17 @@ export const NO_FILTERS = {
 
 export function countFilters(filters) {
   return Object.entries(filters).filter(([, value]) => (Array.isArray(value) ? value.length : value)).length
+}
+
+/** The tick inside the corner of a chosen button. It takes no room of its own,
+    so no button changes its size when it is chosen. */
+function Tick({ on }) {
+  if (!on) return null
+  return (
+    <span className="jf-tick" aria-hidden="true">
+      <Check size={12} strokeWidth={3.4} />
+    </span>
+  )
 }
 
 /** The glass card over the hills. The grade row and every filter ask the
@@ -74,6 +85,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
           <button type="button" aria-pressed={!filters.grades.length} onClick={() => set({ grades: [] })}>
             All
             <small>{number(answer.grades.all)}</small>
+            <Tick on={!filters.grades.length} />
           </button>
           {grades.map((grade) => (
             <button
@@ -85,6 +97,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
             >
               {grade}
               <small>{number(answer.grades[grade] || 0)}</small>
+              <Tick on={filters.grades.includes(grade)} />
             </button>
           ))}
         </div>
@@ -105,11 +118,13 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
           <div className="jf-toggles">
             <button type="button" aria-pressed={filters.scopus} onClick={() => set({ scopus: !filters.scopus })}>
               In Scopus ({month})
+              <Tick on={filters.scopus} />
             </button>
             {journal ? (
               <>
                 <button type="button" aria-pressed={filters.no_fee} onClick={() => set({ no_fee: !filters.no_fee, max_fee: '' })}>
                   No author fee
+                  <Tick on={filters.no_fee} />
                 </button>
                 <button
                   type="button"
@@ -117,6 +132,7 @@ export default function FilterBar({ kind, answer, filters, onFilters, sort, onSo
                   onClick={() => set({ open_access: !filters.open_access })}
                 >
                   Open access
+                  <Tick on={filters.open_access} />
                 </button>
               </>
             ) : null}

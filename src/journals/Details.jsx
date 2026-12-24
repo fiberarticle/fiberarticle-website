@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 
+import CardScroll from './CardScroll.jsx'
 import { GradeTag } from './VenueCard.jsx'
 import SourceLogo from './SourceLogo.jsx'
 import { FIT, feeWords, listWords, scopusWords, weeksWords } from './format.js'
@@ -46,7 +47,6 @@ export default function Details({ venue, sources, onClose }) {
     if (!venue || !box) return undefined
     const opener = document.activeElement
     box.showModal()
-    box.scrollTop = 0
     const { style } = document.documentElement
     const before = style.overflow
     style.overflow = 'hidden'
@@ -81,7 +81,7 @@ export default function Details({ venue, sources, onClose }) {
         if (event.target === dialog.current) onClose()
       }}
     >
-      <div className="jf-details-body">
+      <CardScroll>
         <button type="button" className="jf-details-close" onClick={onClose} aria-label="Close">
           <X size={20} aria-hidden="true" />
         </button>
@@ -209,7 +209,7 @@ export default function Details({ venue, sources, onClose }) {
             </div>
           </>
         ) : null}
-      </div>
+      </CardScroll>
     </dialog>
   )
 }

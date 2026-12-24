@@ -206,7 +206,7 @@ export default function HowItWorks() {
   return (
     <section className="jf-how" aria-labelledby="jf-how-title">
       <div className="jf-wrap">
-        <h2 id="jf-how-title">How the finder works</h2>
+        <h2 id="jf-how-title">How this feature works</h2>
         <ul className="jf-bento">
           {CARDS.map(({ art: Art, title, text, wide }) => (
             <li key={title} className={wide ? 'is-wide' : undefined}>

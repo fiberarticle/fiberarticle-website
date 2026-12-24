@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Button } from '@radix-ui/themes'
 import { ArrowRight, Check, X } from 'lucide-react'
 
+import CardScroll from './CardScroll.jsx'
 import { BUY_URL, SIGN_IN_URL, YEARLY_PRICE } from './plan.js'
 
 const INCLUDED = [
@@ -55,7 +56,7 @@ export default function Unlock({ standing, onLeave, onClose }) {
         if (event.target === dialog.current) onClose()
       }}
     >
-      <div className="jf-details-body">
+      <CardScroll>
         <button type="button" className="jf-details-close" onClick={onClose} aria-label="Close">
           <X size={20} aria-hidden="true" />
         </button>
@@ -97,7 +98,7 @@ export default function Unlock({ standing, onLeave, onClose }) {
             ) : null}
           </>
         )}
-      </div>
+      </CardScroll>
     </dialog>
   )
 }
